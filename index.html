@@ -1586,14 +1586,14 @@ document.addEventListener('error', e => {
 function cardHTML(p, idx = 0, o = {}) {
   const d = pctOff(p);
   const bundleTag = p.isBundle ? `<span class="b-bundle">${svgI('gift')}Bundle${p.type ? ' · ' + esc(p.type.replace(/\s*bundle/i, '')) : ''}</span>` : '';
-  return `<div class="pcell rv" data-rv="${o.rv || p.enter}" style="--d:${o.delay != null ? o.delay : idx * 90}">
+  return `<div class="pcell rv" data-rv="${(() => { const r = o.rv || p.enter; return (r === 'clip' || r === 'wipe') ? 'up' : r; })()}" style="--d:${o.delay != null ? o.delay : idx * 90}">
   <article class="pcard hz-${p.hover}" data-id="${p.id}" aria-label="${esc(p.name)}">
     <div class="pmedia">
       <button type="button" class="pimg" data-action="qv" data-id="${p.id}" aria-label="Quick view: ${esc(p.name)}">
         <img class="fade" src="${p.image}" alt="${esc(p.alt)}" width="${p.w}" height="${p.h}" loading="lazy" decoding="async" style="object-position:${p.pos}">
       </button>
       <span class="gloss" aria-hidden="true"></span>
-      <div class="badges">${d ? `<span class="b-disc">-${d}%</span>` : ''}${p.badge ? `<span class="b-offer${/limited/i.test(p.badge) ? ' ltd' : ''}">${esc(p.badge)}</span>` : ''}</div>
+      <div class="badges">${d ? `<span class="b-disc">-${d}%</span>` : ''}${p.badge ? `<span class="b-offer${/limited/i.test(p.badge) ? ' ltd' : ''}">${esc(p.badge)}</span>` : ''}${o.tag ? `<span class="b-offer ltd">${esc(o.tag)}</span>` : ''}</div>
       ${bundleTag}
       <button type="button" class="wish" data-action="wish" data-id="${p.id}" aria-pressed="false" aria-label="Add ${esc(p.name)} to wishlist">${svgI('heart')}</button>
     </div>
@@ -1651,10 +1651,16 @@ function getList() {
 }
 function renderShop() {
   const list = getList(), grid = $('#pgrid');
-  grid.innerHTML = list.length ? list.map((p, i) => cardHTML(p, i, { delay: i * 80 })).join('')
+  // A collection with a single product gets one suggested neighbour (closest price), so it never sits alone
+  const extra = (list.length === 1 && state.filter !== 'all' && !state.query.trim())
+    ? PRODUCTS.filter(p => p.id !== list[0].id).sort((a, b) => Math.abs(a.price - list[0].price) - Math.abs(b.price - list[0].price))[0] : null;
+  const shown = extra ? [...list, extra] : list;
+  grid.innerHTML = list.length ? shown.map((p, i) => cardHTML(p, i, { delay: i * 80, tag: p === extra ? 'You may also like' : '' })).join('')
     : `<div class="empty-res"><h3>No matches found</h3><p>Try a different search or browse every collection.</p><button class="btn btn-primary" data-action="reset-filters">Show all products</button></div>`;
   // No lonely last product on desktop (3 columns): the last 4 products become two rows of two
-  if (list.length >= 4 && list.length % 3 === 1) $$('#pgrid > .pcell').slice(-4).forEach(c => c.classList.add('pair'));
+  const cells = $$('#pgrid > .pcell');
+  if (shown.length === 2) cells.forEach(c => c.classList.add('pair'));
+  else if (shown.length >= 4 && shown.length % 3 === 1) cells.slice(-4).forEach(c => c.classList.add('pair'));
   $('#resCount').textContent = `Showing ${list.length} of ${PRODUCTS.length} products`;
   const f = FILTERS.find(x => x.id === state.filter);
   $('#resFilter').textContent = (f && f.id !== 'all' ? (f.name || f.short.toUpperCase()) : 'All collections') + (state.query.trim() ? ` · “${state.query.trim()}”` : '');
