@@ -349,7 +349,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 
 .pcard{position:relative;height:100%;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);box-shadow:var(--shadow-s);overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s}
 .pcard:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
-.pmedia{position:relative;aspect-ratio:4/4.9;overflow:hidden;background:linear-gradient(135deg,var(--lav),var(--pink));cursor:pointer}
+.pmedia{position:relative;aspect-ratio:4/3.7;overflow:hidden;background:linear-gradient(135deg,var(--lav),var(--pink));cursor:pointer}
 .pmedia>button.pimg{display:block;width:100%;height:100%;padding:0}
 .pmedia img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .7s,opacity .8s}
 .js img.fade:not(.is-in){opacity:0}
@@ -369,16 +369,16 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .wish[aria-pressed="true"]{background:var(--purple);color:var(--pink)}
 .wish[aria-pressed="true"] svg{fill:currentColor;animation:heart .6s var(--ease)}
 @keyframes heart{0%{transform:scale(.4)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
-.pbody{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px;gap:6px}
+.pbody{display:flex;flex-direction:column;flex:1;padding:16px 20px 18px;gap:4px}
 .pbrand{font-size:.68rem;letter-spacing:.22em;color:var(--purple-l);text-transform:uppercase;font-weight:800;min-height:1em}
 .pname{font-size:1.28rem;line-height:1.12;letter-spacing:-.01em}
 .pmeta{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(40,19,47,.6)}
-.pdesc{font-size:.9rem;line-height:1.5;color:rgba(40,19,47,.8);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pdesc{font-size:.9rem;line-height:1.5;color:rgba(40,19,47,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:12px}
 .now{font-size:1.45rem;font-weight:800;color:var(--purple);letter-spacing:-.01em}
 .was{font-size:.92rem;font-weight:700;color:rgba(40,19,47,.55);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--pink-d)}
 .pct{font-size:.68rem;font-weight:900;letter-spacing:.1em;color:var(--plum);background:var(--pink);padding:4px 9px;border-radius:99px;text-transform:uppercase}
-.pbtns{display:flex;gap:10px;margin-top:14px}
+.pbtns{display:flex;gap:10px;margin-top:10px}
 .pbtns .btn{padding:14px 16px;min-height:50px;font-size:.72rem;letter-spacing:.1em}
 .pbtns .btn-add{flex:1.5}
 .pbtns .btn-qv{flex:1;border-width:2px}
@@ -497,7 +497,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .t-card.on{position:relative;opacity:1;transform:none;pointer-events:auto;visibility:visible;transition-delay:0s}
 .t-card.out{transform:translateX(-60px) scale(.96) rotate(-1.5deg)}
 .t-q{width:46px;height:46px;color:var(--pink-d);margin-bottom:12px;fill:currentColor;stroke:none}
-.t-text{font-size:clamp(1.15rem,2vw,1.6rem);font-weight:800;line-height:1.35;letter-spacing:-.01em}
+.t-text{text-align:start;font-size:clamp(1.15rem,2vw,1.6rem);font-weight:800;line-height:1.35;letter-spacing:-.01em}
 .stars{display:flex;gap:4px;color:var(--pink-d);margin-top:22px}
 .stars svg{width:20px;height:20px;fill:currentColor;stroke:none}
 .t-by{display:flex;align-items:center;gap:14px;margin-top:20px}
@@ -819,7 +819,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   .sort{width:100%}
   .pgrid{gap:12px}
   .pcard{border-radius:20px}
-  .pmedia{aspect-ratio:4/4.8}
+  .pmedia{aspect-ratio:4/3.9}
   .pbody{padding:12px 13px 14px;gap:4px}
   .pname{font-size:.98rem}
   .pbrand{font-size:.58rem;letter-spacing:.14em}
@@ -1168,27 +1168,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   </div>
 </section>
 
-<!-- ===== 9. TESTIMONIALS ===== -->
-<section class="sec testi" id="reviews" aria-labelledby="testiTitle">
-  <div class="wrap testi-wrap">
-    <div>
-      <span class="kicker rv" data-rv="left"><b>07</b> Testimonials</span>
-      <h2 class="sec-title" id="testiTitle" data-chars>Loved by our community</h2>
-      <div class="t-ctrl">
-        <button class="icon-btn" data-action="t-prev" aria-label="Previous review"><svg class="i"><use href="#i-left"/></svg></button>
-        <div class="t-dots" id="tDots"></div>
-        <button class="icon-btn" data-action="t-next" aria-label="Next review"><svg class="i"><use href="#i-right"/></svg></button>
-      </div>
-    </div>
-    <div class="t-stage rv" data-rv="right" id="tStage" aria-live="polite"></div>
-  </div>
-</section>
-
 <!-- ===== 10. NEWSLETTER ===== -->
 <section class="sec news" id="newsletter" aria-labelledby="newsTitle">
   <span class="o o1" aria-hidden="true"></span><span class="o o2" aria-hidden="true"></span><span class="o o3" aria-hidden="true"></span><span class="o o4" aria-hidden="true"></span>
   <div class="wrap news-in">
-    <span class="kicker rv" data-rv="drop" style="color:var(--pink)"><b style="background:var(--pink);color:var(--plum)">08</b> Newsletter</span>
+    <span class="kicker rv" data-rv="drop" style="color:var(--pink)"><b style="background:var(--pink);color:var(--plum)">07</b> Newsletter</span>
     <h2 class="sec-title rv" data-rv="blur" id="newsTitle">Join the ritual</h2>
     <p class="sub rv" data-rv="blur" style="--d:150">Be the first to hear about new bundles and special offers.</p>
     <form class="nl rv" data-rv="scale" style="--d:250" id="nlForm" novalidate>
@@ -1227,7 +1211,6 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
           <li><a href="#about" data-action="nav" data-nav="about">About Us</a></li>
           <li><a href="#collections" data-action="nav" data-nav="collections">Collections</a></li>
           <li><a href="#best" data-action="nav" data-nav="best">Best Sellers</a></li>
-          <li><a href="#reviews" data-action="nav" data-nav="reviews">Testimonials</a></li>
           <li><button type="button" data-action="open-account">My Account</button></li>
         </ul>
       </nav>
@@ -1441,9 +1424,14 @@ const FILTERS = [{ id: 'all', short: 'All' }, ...COLLECTIONS, { id: 'premium', s
 /* Testimonials — placeholders until you have real customer reviews.
    Replace the entries below and set placeholder:false (the "sample" tag then disappears). */
 const TESTIMONIALS = [
-  { placeholder: true, name: 'Customer name', product: 'Product purchased', rating: 5, text: 'Your customer’s own words appear here. Replace this sample with a real review from a VESTRA customer.' },
-  { placeholder: true, name: 'Customer name', product: 'Product purchased', rating: 5, text: 'Add a second real review here. Short, honest comments about the product and the ordering experience work best.' },
-  { placeholder: true, name: 'Customer name', product: 'Product purchased', rating: 5, text: 'A third testimonial slot. Delete or add entries in the TESTIMONIALS array and the slider updates itself.' }
+  { placeholder: true, name: 'Customer name', product: 'Product purchased', rating: 5, text: 'Sample review slot. Replace this text with a real review from a VESTRA customer, in English.' },
+  { placeholder: true, name: 'اسم العميلة', product: 'المنتج المشترى', rating: 5, text: 'مكان تقييم تجريبي. استبدل هذا النص برأي حقيقي من عميلة اشترت من VESTRA.' },
+  { placeholder: true, name: 'Customer name', product: 'Product purchased', rating: 5, text: 'Sample review slot. Short, honest comments about the product and the ordering experience work best.' },
+  { placeholder: true, name: 'اسم العميل', product: 'المنتج المشترى', rating: 5, text: 'مكان تقييم تجريبي. الأفضل أن يكون الرأي قصيرا وصادقا عن المنتج وتجربة الطلب.' },
+  { placeholder: true, name: 'Customer name', product: 'Product purchased', rating: 5, text: 'Sample review slot. Add the customer’s own words here once you have them.' },
+  { placeholder: true, name: 'اسم العميلة', product: 'المنتج المشترى', rating: 5, text: 'مكان تقييم تجريبي. ضع هنا كلام العميلة نفسه عند توفره.' },
+  { placeholder: true, name: 'Customer name', product: 'Product purchased', rating: 5, text: 'Sample review slot. Set placeholder to false and this sample tag disappears.' },
+  { placeholder: true, name: 'اسم العميل', product: 'المنتج المشترى', rating: 5, text: 'مكان تقييم تجريبي. عند وضع placeholder على false تختفي علامة النموذج التجريبي.' }
 ];
 
 /* =====================================================================
@@ -1650,7 +1638,7 @@ function renderTestimonials() {
   stage.innerHTML = TESTIMONIALS.map((t, i) => `<figure class="t-card${i === 0 ? ' on' : ''}" data-i="${i}" ${i ? 'aria-hidden="true"' : ''}>
     ${t.placeholder ? '<span class="t-sample">Sample · replace with real review</span>' : ''}
     <svg class="t-q" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-quote"/></svg>
-    <blockquote class="t-text">${esc(t.text)}</blockquote>
+    <blockquote class="t-text" dir="auto">${esc(t.text)}</blockquote>
     <div class="stars" role="img" aria-label="${t.rating} out of 5 stars">${Array.from({ length: 5 }, (_, k) => `<svg viewBox="0 0 24 24" style="opacity:${k < t.rating ? 1 : .25}"><use href="#i-star"/></svg>`).join('')}</div>
     <figcaption class="t-by"><span class="t-av">${esc((t.name || 'V').trim().charAt(0).toUpperCase())}</span><span><b>${esc(t.name)}</b><small>${esc(t.product)}</small></span></figcaption></figure>`).join('');
   $('#tDots').innerHTML = TESTIMONIALS.map((_, i) => `<button type="button" data-action="t-go" data-i="${i}" aria-label="Show review ${i + 1}" aria-current="${i === 0}"></button>`).join('');
@@ -2140,8 +2128,6 @@ $('#shopSearch').addEventListener('input', e => { clearTimeout(sTimer); sTimer =
 $('#sortSel').addEventListener('change', e => { state.sort = e.target.value; renderShop(); });
 $('#soInput').addEventListener('input', e => renderSearch(e.target.value));
 $('#soInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const first = PRODUCTS.find(p => queryMatch(p, e.target.value.trim())); if (first && e.target.value.trim()) openQV(first.id, e.target); } });
-$('#tStage').addEventListener('mouseenter', stopTestimonials);
-$('#tStage').addEventListener('mouseleave', startTestimonials);
 
 /* ripple on buttons */
 document.addEventListener('pointerdown', e => {
@@ -2263,7 +2249,7 @@ function hideLoader() {
 function init() {
   $('#yr').textContent = new Date().getFullYear();
   renderHeroStats(); renderCollections(); renderChips(); renderShop(); renderBest(); renderStats(); renderBundles();
-  renderTestimonials(); renderCart(); renderWish(); updateBadges();
+  renderCart(); renderWish(); updateBadges();
   const soc = $('#soc'), net = { instagram: 'IG', facebook: 'FB', tiktok: 'TT' };
   const links = Object.entries(CONFIG.social).filter(([, u]) => u);
   soc.innerHTML = links.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="VESTRA on ${k}">${net[k] || k}</a>`).join(''); soc.hidden = !links.length;
@@ -2271,11 +2257,10 @@ function init() {
   $('#soSugg').addEventListener('click', e => { const b = e.target.closest('[data-sugg]'); if (!b) return; $('#soInput').value = b.dataset.sugg; renderSearch(b.dataset.sugg); });
   renderSearch('');
   $('#coMain').insertAdjacentHTML('afterend', '<div class="conf" id="coConf" hidden></div>');
-  splitChars($('[data-chars]'));
   words = REDUCED ? [] : splitWords($('#philText'));
   navEls = $$('.nav a'); secEls = navSections.map(([s, k]) => [$(s), k]).filter(x => x[0]); philEl = $('#philText');
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => $('#home').classList.toggle('off', !e.isIntersecting)), { threshold: 0 }).observe($('#home'));
-  observe(); fadeImgs(); updateCar(); onScroll(); startTestimonials(); injectJsonLd();
+  observe(); fadeImgs(); updateCar(); onScroll(); injectJsonLd();
   initGsap();
 }
 try { init(); } catch (err) { console.error('[VESTRA] init error', err); document.documentElement.classList.remove('is-loading'); document.documentElement.classList.add('is-ready'); }
