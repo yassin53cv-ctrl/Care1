@@ -1339,7 +1339,7 @@ const CONFIG = {
   currency: 'EGP',
   maxQty: 10,
   // Where orders are sent. Leave '' to keep orders in this browser only (demo mode).
-  orderEndpoint: '',          // e.g. 'https://your-server.com/api/orders' (receives JSON via POST)
+  orderEndpoint: '/api/orders', // Vercel serverless function: saves to JSONBin, then notifies via Pushover
   newsletterEndpoint: '',     // e.g. 'https://your-server.com/api/subscribe' (receives {email})
   whatsappNumber: '',         // international format without +, e.g. '201001234567'
   payments: {
