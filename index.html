@@ -1407,7 +1407,72 @@ const PRODUCTS = [
     image: 'product-06.jpg', w: 736, h: 730, pos: '50% 50%',
     alt: 'Caudalie Premier Cru collection of jars, serum and cream in deep purple packaging',
     badge: 'LIMITED OFFER', hover: 'shine', enter: 'clip', bestseller: true
+  },
+
+  /* ---- Added products: real Egyptian market prices (no reference price, so no fake discount badge) ---- */
+  {
+    id: 'p07', name: 'Effaclar Purifying Foaming Gel', brand: 'La Roche-Posay',
+    collectionLabel: 'FACE CARE', collections: ['face'],
+    size: '400ml', type: '', isBundle: false,
+    desc: 'A soap-free, paraben-free foaming gel cleanser for oily skin. Non-comedogenic, tested on acne-prone skin and formulated with an optimized pH.',
+    price: 1017, compareAt: 0,
+    image: 'product-07.jpg', w: 736, h: 1104, pos: '50% 45%',
+    alt: 'La Roche-Posay Effaclar Purifying Foaming Gel cleanser bottle resting in blue water and foam',
+    badge: '', hover: 'blur', enter: 'up', bestseller: false
+  },
+  {
+    id: 'p08', name: 'Anthelios UVMune 400 Dermo-Pediatrics Invisible Spray SPF50+', brand: 'La Roche-Posay',
+    collectionLabel: 'SUN CARE', collections: ['face', 'body'],
+    size: '200ml', type: '', isBundle: false,
+    desc: 'A very high protection invisible sunscreen spray with ultra-long UVA protection, designed for children’s sensitive and atopy-prone skin. Water, sweat and sand resistant.',
+    price: 1250, compareAt: 0,
+    image: 'product-08.jpg', w: 736, h: 985, pos: '50% 55%',
+    alt: 'La Roche-Posay Anthelios UVMune 400 Dermo-Pediatrics Invisible Spray SPF50+ on sand with seashells',
+    badge: '', hover: 'zoom', enter: 'scale', bestseller: false
+  },
+  {
+    id: 'p09', name: 'Anthelios Invisible Fluid SPF50+', brand: 'La Roche-Posay',
+    collectionLabel: 'SUN CARE', collections: ['face'],
+    size: '50ml', type: '', isBundle: false,
+    desc: 'An ultra-protective, ultra-resistant invisible fluid sunscreen with Shaka Protect Tech. Fragrance-free and designed for daily facial sun protection.',
+    price: 1070, compareAt: 0,
+    image: 'product-09.jpg', w: 736, h: 1104, pos: '50% 50%',
+    alt: 'La Roche-Posay Anthelios SPF50+ invisible fluid resting on sand with seashells and a pearl necklace',
+    badge: '', hover: 'shine', enter: 'blur', bestseller: false
+  },
+  {
+    id: 'p10', name: 'Madagascar Centella Ampoule Foam', brand: 'SKIN1004',
+    collectionLabel: 'FACE CARE', collections: ['face'],
+    size: '125ml', type: '', isBundle: false,
+    desc: 'A gentle foaming face cleanser made with pure Centella from Madagascar, for a soft and comfortable everyday cleanse.',
+    price: 1200, compareAt: 0,
+    image: 'product-10.jpg', w: 736, h: 1104, pos: '50% 50%',
+    alt: 'SKIN1004 Madagascar Centella Ampoule Foam tube on creamy swipes',
+    badge: '', hover: 'rotate', enter: 'rot', bestseller: false
   }
+
+  /* ---- Waiting for a confirmed EGP price (uncomment and set `price`) ----
+  , {
+    id: 'p11', name: 'Gentle Foaming Cleanser', brand: 'Ashri',
+    collectionLabel: 'FACE CARE', collections: ['face'],
+    size: '120ml', type: '', isBundle: false,
+    desc: 'A gentle foaming cleanser suitable for all skin types, including sensitive skin.',
+    price: 0, compareAt: 0,
+    image: 'product-11.jpg', w: 735, h: 913, pos: '50% 50%',
+    alt: 'Ashri Gentle Foaming Cleanser tube covered in foam held in a hand',
+    badge: '', hover: 'tilt', enter: 'left', bestseller: false
+  },
+  {
+    id: 'p12', name: 'Everyday Nourishing Body Wash', brand: 'frank body',
+    collectionLabel: 'BODY CARE', collections: ['body'],
+    size: '360ml', type: '', isBundle: false,
+    desc: 'A creamy body wash with oat extract to comfort dry, needy skin.',
+    price: 0, compareAt: 0,
+    image: 'product-12.jpg', w: 736, h: 1308, pos: '50% 55%',
+    alt: 'frank body Everyday Nourishing Body Wash bottle inside a creamy splash',
+    badge: '', hover: 'slide', enter: 'up', bestseller: false
+  }
+  ---- */
 ];
 
 /* Collections shown in "Shop by collection" (order = display order). */
