@@ -1338,8 +1338,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 const CONFIG = {
   currency: 'EGP',
   maxQty: 10,
-  // Where orders are sent. Leave '' to keep orders in this browser only (demo mode).
-  orderEndpoint: '/api/orders', // Vercel serverless function: saves to JSONBin, then notifies via Pushover
+  orderEndpoint: '',          // JSONBin / server saving removed: orders are never blocked by a server
+  // Pushover alert sent straight from this page (single-file setup). NOTE: anything in this file is publicly visible.
+  pushover: { token: 'abdz178d3h7m9f5hu4fziinkh6x831', user: 'uhtt5wbafn6degjfb3gs9pg72rrojk', url: 'https://api.pushover.net/1/messages.json' },
   newsletterEndpoint: '',     // e.g. 'https://your-server.com/api/subscribe' (receives {email})
   whatsappNumber: '201022950178',   // store WhatsApp, international format without +  (assumed same as the payment number)
   paymentNumber: '01022950178',     // shown to prepaid customers (Vodafone Cash / InstaPay)
@@ -2014,7 +2015,7 @@ const form = $('#checkoutForm');
 const VALID = {
   name:    v => /^[\p{L}][\p{L}\s.'’-]{2,}$/u.test(v.trim()) ? '' : 'Please enter your full name.',
   email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Enter a valid email, e.g. name@example.com.',
-  phone:   v => /^\+?\d{10,15}$/.test(v.replace(/[\s\-().]/g, '')) ? '' : 'Enter a valid phone number, e.g. 01012345678.',
+  phone:   v => /^\+?\d{10,15}$/.test(v.replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[\s\-().]/g, '')) ? '' : 'Enter a valid phone number, e.g. 01012345678.',
   address: v => v.trim().length >= 10 ? '' : 'Please add a detailed address (street, building, floor, landmark).',
   city:    v => v.trim().length >= 2 ? '' : 'Please enter your city.'
 };
@@ -2093,6 +2094,7 @@ form.addEventListener('submit', async e => {
     toast({ text: 'We could not send your order. Please try again.', icon: 'x' });
     return;
   }
+  notifyOwner(order);
   const orders = store.get(KEYS.orders, []); orders.unshift(order); store.set(KEYS.orders, orders.slice(0, 20));
   store.set(KEYS.profile, order.customer);
   cart = []; saveCart(); renderCart(); updateBadges();
@@ -2100,6 +2102,46 @@ form.addEventListener('submit', async e => {
   form.reset(); $('#payInfo').hidden = true;
   showConfirmation(order);
 });
+/* ---- Pushover alert + WhatsApp contact link (runs after the order is accepted) ---- */
+function intlPhone(raw) {
+  const AR = { '٠':0,'١':1,'٢':2,'٣':3,'٤':4,'٥':5,'٦':6,'٧':7,'٨':8,'٩':9,'۰':0,'۱':1,'۲':2,'۳':3,'۴':4,'۵':5,'۶':6,'۷':7,'۸':8,'۹':9 };
+  let d = String(raw || '').replace(/[٠-٩۰-۹]/g, c => AR[c]).replace(/\D/g, '');
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('20') && d.length === 12) return d;
+  if (d.startsWith('0') && d.length === 11) return '20' + d.slice(1);
+  if (d.length === 10 && d.startsWith('1')) return '20' + d;
+  if (d.startsWith('200') && d.length === 13) return '20' + d.slice(3);
+  return d;
+}
+function waCustomerLink(o) {
+  const phone = intlPhone(o.customer.phone); if (!phone) return '';
+  const first = o.customer.name.split(/\s+/)[0], total = fmt(o.totals.total);
+  const txt = o.payment === 'cod'
+    ? `Hello ${first}, thank you for your VESTRA SKINCARE order ${o.ref} (${total}, Cash on Delivery). We are processing your order and will contact you shortly to confirm delivery.`
+    : `Hello ${first}, thank you for your VESTRA SKINCARE order ${o.ref} (${total}). To process it, please pay via ${o.payLabel} to ${CONFIG.paymentNumber} and send us the payment confirmation here.`;
+  const link = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(txt);
+  return link.length <= 500 ? link : 'https://wa.me/' + phone;
+}
+function notifyOwner(o) {
+  const P = CONFIG.pushover; if (!P || !P.token || !P.user) return;
+  const key = 'vestra.notified.' + o.ref;
+  try { if (localStorage.getItem(key)) return; localStorage.setItem(key, '1'); } catch (e) { /* noop */ }
+  try {
+    const h = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const phone = intlPhone(o.customer.phone);
+    let list = o.items.map(i => `• ${i.qty} × ${h(i.name)} — ${fmt(i.price * i.qty)}`);
+    const build = () => [`<b>Order ID:</b> ${h(o.ref)}`, `<b>Customer:</b> ${h(o.customer.name)}`, `<b>Phone:</b> ${h(o.customer.phone)}`,
+      `<b>Address:</b> ${h(o.customer.address)}, ${h(o.customer.city)}`, '<b>Products:</b>', ...list,
+      `<b>Total:</b> ${fmt(o.totals.total)}`, `<b>Payment:</b> ${h(o.payLabel)}${o.payment === 'cod' ? '' : ' (awaiting payment)'}`,
+      `<b>Date:</b> ${h(o.date)}`, phone ? `<b>WhatsApp:</b> <a href="https://wa.me/${phone}">https://wa.me/${phone}</a>` : ''].filter(Boolean).join('\n');
+    let msg = build();
+    while (msg.length > 1024 && list.length > 1) { list.pop(); list[list.length - 1] += ' …'; msg = build(); }
+    const body = new URLSearchParams({ token: P.token, user: P.user, title: 'NEW VESTRA SKINCARE ORDER', message: msg.slice(0, 1024), html: '1', priority: '1', sound: 'cashregister' });
+    const wa = waCustomerLink(o); if (wa) { body.set('url', wa); body.set('url_title', 'Contact customer on WhatsApp'); }
+    // no-cors: simple form POST that works from any page; the response is opaque but the alert is delivered.
+    fetch(P.url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(err => { console.warn('[VESTRA] pushover failed', err); try { localStorage.removeItem(key); } catch (e) { /* noop */ } });
+  } catch (e) { console.warn('[VESTRA] pushover error', e); }
+}
 function showConfirmation(o) {
   coConfirmed = true;
   $('#coMain').hidden = true; $('#coBar').style.display = 'none';
