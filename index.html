@@ -341,7 +341,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .sort select:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 5px rgba(246,182,208,.45)}
 .sort svg{position:absolute;right:18px;top:50%;translate:0 -50%;pointer-events:none;width:18px;height:18px;color:var(--purple)}
 .result-line{display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:22px}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,30px)}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(16px,2vw,30px)}
+.pgrid>.pcell{grid-column:span 2}
+/* when the last row would hold a single product, the last 4 products form two rows of two */
+.pgrid>.pcell.pair{grid-column:span 3}
+.pgrid>.pcell.pair .pmedia{aspect-ratio:4/2.9}
 .pcell{min-width:0}
 .empty-res{grid-column:1/-1;text-align:center;padding:70px 20px;border-radius:var(--r);background:#fff;border:2px dashed var(--lav)}
 .empty-res h3{font-size:1.8rem;margin-bottom:10px}
@@ -775,6 +779,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   .scroll-cue{display:none}
   .coll-grid{grid-template-columns:repeat(2,1fr)}
   .pgrid{grid-template-columns:repeat(2,1fr)}
+  .pgrid>.pcell,.pgrid>.pcell.pair{grid-column:auto}
+  .pgrid>.pcell.pair .pmedia{aspect-ratio:4/3.7}
   .toolbar{grid-template-columns:1fr auto}
   .toolbar .chips{grid-column:1/-1;order:3}
   .phil-grid,.bun-grid,.testi-wrap{grid-template-columns:1fr}
@@ -1647,6 +1653,8 @@ function renderShop() {
   const list = getList(), grid = $('#pgrid');
   grid.innerHTML = list.length ? list.map((p, i) => cardHTML(p, i, { delay: i * 80 })).join('')
     : `<div class="empty-res"><h3>No matches found</h3><p>Try a different search or browse every collection.</p><button class="btn btn-primary" data-action="reset-filters">Show all products</button></div>`;
+  // No lonely last product on desktop (3 columns): the last 4 products become two rows of two
+  if (list.length >= 4 && list.length % 3 === 1) $$('#pgrid > .pcell').slice(-4).forEach(c => c.classList.add('pair'));
   $('#resCount').textContent = `Showing ${list.length} of ${PRODUCTS.length} products`;
   const f = FILTERS.find(x => x.id === state.filter);
   $('#resFilter').textContent = (f && f.id !== 'all' ? (f.name || f.short.toUpperCase()) : 'All collections') + (state.query.trim() ? ` · “${state.query.trim()}”` : '');
