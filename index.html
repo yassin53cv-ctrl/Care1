@@ -1341,10 +1341,11 @@ const CONFIG = {
   // Where orders are sent. Leave '' to keep orders in this browser only (demo mode).
   orderEndpoint: '/api/orders', // Vercel serverless function: saves to JSONBin, then notifies via Pushover
   newsletterEndpoint: '',     // e.g. 'https://your-server.com/api/subscribe' (receives {email})
-  whatsappNumber: '',         // international format without +, e.g. '201001234567'
+  whatsappNumber: '201022950178',   // store WhatsApp, international format without +  (assumed same as the payment number)
+  paymentNumber: '01022950178',     // shown to prepaid customers (Vodafone Cash / InstaPay)
   payments: {
-    vodafoneCash: { number: '', accountName: '' },   // fill in to show payment instructions
-    instaPay:     { handle: '',  accountName: '' }
+    vodafoneCash: { number: '01022950178', accountName: '' },   // fill in to show payment instructions
+    instaPay:     { handle: '01022950178',  accountName: '' }
   },
   social: { instagram: '', facebook: '', tiktok: '' } // full URLs; empty = hidden
 };
@@ -2025,8 +2026,8 @@ function validateField(name) { const m = VALID[name](form.elements[name].value);
 function validatePay() { const ok = !!form.querySelector('input[name=pay]:checked'); $('#ePay').style.display = ok ? 'none' : 'block'; $('#ePay').textContent = ok ? '' : 'Please choose a payment method.'; return ok; }
 function payInfoHTML(method, total, placed) {
   const v = CONFIG.payments.vodafoneCash, ip = CONFIG.payments.instaPay;
-  if (method === 'vodafone') return v.number ? `Send <b>${fmt(total)}</b> to Vodafone Cash number <b>${esc(v.number)}</b>${v.accountName ? ' (' + esc(v.accountName) + ')' : ''}. Use your order reference as the payment note.` : (placed ? 'We’ll share the Vodafone Cash number to send your payment to.' : 'Place your order and we’ll share the Vodafone Cash number to send your payment to. Nothing is charged on this page.');
-  if (method === 'instapay') return ip.handle ? `Send <b>${fmt(total)}</b> via InstaPay to <b>${esc(ip.handle)}</b>${ip.accountName ? ' (' + esc(ip.accountName) + ')' : ''}. Use your order reference as the payment note.` : (placed ? 'We’ll share the InstaPay details to send your payment to.' : 'Place your order and we’ll share the InstaPay details to send your payment to. Nothing is charged on this page.');
+  if (method === 'vodafone') return v.number ? `${placed ? '' : 'After placing your order, '}${placed ? 'Send' : 'send'} <b>${fmt(total)}</b> to Vodafone Cash number <b>${esc(v.number)}</b>${v.accountName ? ' (' + esc(v.accountName) + ')' : ''}. Use your order reference as the payment note.` : (placed ? 'We’ll share the Vodafone Cash number to send your payment to.' : 'Place your order and we’ll share the Vodafone Cash number to send your payment to. Nothing is charged on this page.');
+  if (method === 'instapay') return ip.handle ? `${placed ? '' : 'After placing your order, '}${placed ? 'Send' : 'send'} <b>${fmt(total)}</b> via InstaPay to <b>${esc(ip.handle)}</b>${ip.accountName ? ' (' + esc(ip.accountName) + ')' : ''}. Use your order reference as the payment note.` : (placed ? 'We’ll share the InstaPay details to send your payment to.' : 'Place your order and we’ll share the InstaPay details to send your payment to. Nothing is charged on this page.');
   return 'Pay in cash to the courier when your order arrives. Nothing is charged online.';
 }
 function renderCheckout() {
@@ -2105,12 +2106,15 @@ function showConfirmation(o) {
   const conf = $('#coConf'); conf.hidden = false;
   const online = o.payment !== 'cod';
   const noBackend = !CONFIG.orderEndpoint && !CONFIG.whatsappNumber;
-  const wa = CONFIG.whatsappNumber ? `https://wa.me/${encodeURIComponent(CONFIG.whatsappNumber)}?text=${encodeURIComponent(`Hello VESTRA, I placed order ${o.ref}.\n` + o.items.map(i => `• ${i.qty} × ${i.name} — ${fmt(i.price * i.qty)}`).join('\n') + `\nTotal: ${fmt(o.totals.total)}\nPayment: ${o.payLabel}\nName: ${o.customer.name}\nPhone: ${o.customer.phone}`)}` : '';
+  const waBase = CONFIG.whatsappNumber ? `https://wa.me/${encodeURIComponent(CONFIG.whatsappNumber)}?text=` : '';
+  const wa = waBase ? waBase + encodeURIComponent(`Hello VESTRA, I placed order ${o.ref}.\n` + o.items.map(i => `• ${i.qty} × ${i.name} — ${fmt(i.price * i.qty)}`).join('\n') + `\nTotal: ${fmt(o.totals.total)}\nPayment: ${o.payLabel}\nName: ${o.customer.name}\nPhone: ${o.customer.phone}`) : '';
+  const waPay = waBase ? waBase + encodeURIComponent(`Hello VESTRA, I have paid for order ${o.ref} via ${o.payLabel}.\nAmount: ${fmt(o.totals.total)}\nName: ${o.customer.name}\nPhone: ${o.customer.phone}\nI am sending the payment confirmation here.`) : '';
+  const payNo = o.payment === 'instapay' ? CONFIG.payments.instaPay.handle : CONFIG.payments.vodafoneCash.number;
   conf.innerHTML = `<svg class="conf-check" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54"/><path d="M36 62l16 16 32-34"/></svg>
     <h1 tabindex="-1" id="confTitle">Order received</h1>
     <p class="lead" style="margin-bottom:6px">Thank you, ${esc(o.customer.name.split(' ')[0])}. Your order reference is</p>
     <span class="ref">${esc(o.ref)}</span>
-    <div class="conf-note">${online ? `<b>Payment status: awaiting your payment.</b> ${payInfoHTML(o.payment, o.totals.total, true)} ${CONFIG.payments.vodafoneCash.number || CONFIG.payments.instaPay.handle ? `Quote <b>${esc(o.ref)}</b> with your payment.` : `Quote <b>${esc(o.ref)}</b> when you pay.`} Your payment is not confirmed until it has actually been received.` : `<b>Payment: cash on delivery.</b> ${payInfoHTML('cod')}`}</div>
+    <div class="conf-note">${online ? `<b>Payment required to process your order.</b> Please send <b>${fmt(o.totals.total)}</b> via <b>${esc(o.payLabel)}</b> to <b dir="ltr">${esc(payNo || CONFIG.paymentNumber)}</b>, quoting order reference <b>${esc(o.ref)}</b>. Then send us your payment confirmation (a screenshot of the transfer) on WhatsApp. Your order is not processed until payment has been received.` : `<b>Order confirmed — cash on delivery.</b> We will process your order and contact you shortly on <b dir="ltr">${esc(o.customer.phone)}</b> to confirm delivery. You pay in cash to the courier when it arrives.`}</div>
     ${noBackend ? `<div class="conf-note warn"><b>Store owner note:</b> no order endpoint or WhatsApp number is configured yet, so this order is saved in this browser only. Set <code>orderEndpoint</code> or <code>whatsappNumber</code> in the CONFIG block of index.html to receive orders.</div>` : ''}
     <div class="conf-box"><h2 style="font-size:1.1rem;text-transform:uppercase;margin-bottom:8px">Order details</h2>
       ${o.items.map(i => `<div class="tot"><span>${i.qty} × ${esc(i.name)}</span><b>${fmt(i.price * i.qty)}</b></div>`).join('')}
@@ -2118,7 +2122,7 @@ function showConfirmation(o) {
       <div class="tot disc"><span>Discounts</span><b>-${fmt(o.totals.discounts)}</b></div>
       <div class="tot final"><span>Total</span><b>${fmt(o.totals.total)}</b></div>
       <p class="fine" style="margin:10px 0 0">Deliver to: ${esc(o.customer.address)}, ${esc(o.customer.city)} · ${esc(o.customer.phone)}</p></div>
-    <div class="conf-act">${wa ? `<a class="btn btn-pink" href="${wa}" target="_blank" rel="noopener">Send order on WhatsApp</a>` : ''}<button class="btn btn-primary" data-action="close-checkout">Continue shopping</button></div>`;
+    <div class="conf-act">${online ? (waPay ? `<a class="btn btn-pink" href="${waPay}" target="_blank" rel="noopener" data-wa="payment">Send payment confirmation on WhatsApp</a>` : '') : (wa ? `<a class="btn btn-pink" href="${wa}" target="_blank" rel="noopener" data-wa="order">Send order on WhatsApp</a>` : '')}<button class="btn btn-primary" data-action="close-checkout">Continue shopping</button></div>`;
   L.checkout.el.scrollTop = 0;
   const h = $('#confTitle'); if (h) h.focus({ preventScroll: true });
 }
