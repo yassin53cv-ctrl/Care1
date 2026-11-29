@@ -667,6 +667,23 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ord small{display:block;font-size:.72rem;color:rgba(40,19,47,.65);letter-spacing:.06em}
 .ord .st{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;background:var(--lav);color:var(--purple);padding:4px 10px;border-radius:99px;align-self:flex-start;font-weight:900}
 
+/* my orders: tracking */
+.ordc{border:2px solid var(--lav);border-radius:20px;padding:16px;margin-bottom:12px;background:#fff}
+.ordc-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.ordc-h b{font-weight:900}
+.ordc-h small{display:block;font-size:.72rem;color:rgba(40,19,47,.65);letter-spacing:.04em}
+.ordc-items{font-size:.84rem;color:rgba(40,19,47,.8);margin:10px 0 2px;line-height:1.45}
+.pb{display:inline-block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;font-weight:900;margin-top:6px}
+.pb.ok{background:#DDF3E5;color:var(--ok)}.pb.wait{background:#FFF1CC;color:#7A5200}.pb.mut{background:var(--lav);color:var(--purple)}
+.otl{display:flex;list-style:none;margin:16px 0 4px}
+.otl li{position:relative;flex:1;text-align:center;font-size:.64rem;letter-spacing:.04em;line-height:1.25;color:rgba(40,19,47,.5);padding-top:24px}
+.otl li i{position:absolute;left:50%;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid var(--lav);z-index:1;transition:background-color .4s,border-color .4s}
+.otl li::before{content:'';position:absolute;top:8px;left:-50%;width:100%;height:3px;background:var(--lav)}
+.otl li:first-child::before{display:none}
+.otl li.done{color:var(--plum)}
+.otl li.done i{background:var(--purple);border-color:var(--purple)}
+.otl li.done::before{background:var(--purple)}
+.otl-x{margin-top:12px;font-size:.86rem;color:var(--err)}
 /* toast */
 .toasts{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:8600;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;width:min(92vw,440px)}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--plum);color:#fff;padding:12px 14px 12px 12px;border-radius:99px;box-shadow:var(--shadow);font-size:.88rem;font-weight:800;width:100%;animation:toastIn .7s var(--ease) both}
@@ -2256,6 +2273,26 @@ function renderSearch(q) {
 /* =====================================================================
    12. ACCOUNT (device-local: orders, saved details)
    ===================================================================== */
+const TRACK_LABEL = { Pending: 'Order received', Processing: 'Processing', Shipped: 'Shipped', Delivered: 'Delivered', Cancelled: 'Cancelled' };
+const TRACK_IDX = { Pending: 0, Processing: 1, Shipped: 2, Delivered: 3 };
+function orderCardHTML(o) {
+  const tr = TRACK_LABEL[o.track] ? o.track : 'Pending', cod = o.payment === 'cod', paid = !!o.paid;
+  const payTxt = paid ? 'Payment confirmed' : cod ? 'Pay on delivery' : 'Awaiting payment', payCls = paid ? 'ok' : cod ? 'mut' : 'wait';
+  let steps;
+  if (tr === 'Cancelled') steps = '<p class="otl-x">This order was cancelled.</p>';
+  else {
+    const idx = TRACK_IDX[tr], list = [['Order placed', true]];
+    if (!cod) list.push(['Payment confirmed', paid]);
+    list.push(['Processing', idx >= 1], ['Shipped', idx >= 2], ['Delivered', idx >= 3]);
+    steps = `<ol class="otl" aria-label="Order progress">${list.map(([l, d]) => `<li class="${d ? 'done' : ''}"><i></i><span>${l}</span></li>`).join('')}</ol>`;
+  }
+  const ship = o.shipInfo ? `<p class="fine" style="margin:8px 0 0"><b>Shipping:</b> ${esc(o.shipInfo)}</p>` : '';
+  const note = (!paid && !cod && tr !== 'Cancelled') ? '<p class="fine" style="margin:8px 0 0">We will confirm here as soon as your transfer is received.</p>' : '';
+  return `<div class="ordc"><div class="ordc-h"><div><b>${esc(o.ref)}</b><small>${new Date(o.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · ${o.items.reduce((n, i) => n + i.qty, 0)} item(s) · ${esc(o.payLabel)}</small></div>
+    <div style="text-align:right"><b>${fmt(o.totals.total)}</b><br><span class="st">${TRACK_LABEL[tr]}</span></div></div>
+    <p class="ordc-items">${o.items.map(i => `${i.qty} × ${esc(i.name)}`).join('<br>')}</p>
+    <span class="pb ${payCls}">${payTxt}</span>${steps}${ship}${note}</div>`;
+}
 function renderAccount() {
   const orders = store.get(KEYS.orders, []), prof = store.get(KEYS.profile, null);
   $('#acctBody').innerHTML = `<h2 id="acctTitle">My account</h2>
@@ -2263,7 +2300,7 @@ function renderAccount() {
     <h3>Saved details</h3>
     ${prof ? `<div class="ord"><div><b>${esc(prof.name)}</b><small>${esc(prof.email)} · ${esc(prof.phone)}</small><small>${esc(prof.address)}, ${esc(prof.city)}</small></div></div>` : '<p class="fine">Your details are saved here after your first order.</p>'}
     <h3>Recent orders</h3>
-    ${orders.length ? orders.slice(0, 6).map(o => `<div class="ord"><div><b>${esc(o.ref)}</b><small>${new Date(o.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · ${o.items.reduce((s, i) => s + i.qty, 0)} item(s) · ${esc(o.payLabel)}</small></div><div style="text-align:right"><b>${fmt(o.totals.total)}</b><br><span class="st">${esc(o.statusLabel)}</span></div></div>`).join('') : '<p class="fine">No orders yet.</p>'}
+    ${orders.length ? orders.slice(0, 6).map(orderCardHTML).join('') : '<p class="fine">No orders yet.</p>'}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn btn-primary" data-action="open-wish">My wishlist (${wish.length})</button><button class="btn btn-ghost" style="color:var(--purple)" data-action="shop-now">Continue shopping</button></div>`;
 }
 
@@ -2656,7 +2693,7 @@ document.addEventListener('click', e => {
     case 'remove': setQty(id, 0); break;
     case 'open-cart': renderCart(); openLayer('cart', t); { const b = $('#cartBody'); b.classList.add('stagger-in'); setTimeout(() => b.classList.remove('stagger-in'), 1600); } break;
     case 'open-wish': renderWish(); openLayer('wish', t); { const b = $('#wishBody'); b.classList.add('stagger-in'); setTimeout(() => b.classList.remove('stagger-in'), 1600); } break;
-    case 'open-account': renderAccount(); openLayer('acct', t); break;
+    case 'open-account': renderAccount(); openLayer('acct', t); refreshMyOrders(); break;
     case 'open-search': openLayer('search', t); renderSearch($('#soInput').value); break;
     case 'search-all': { const q = $('#soInput').value; closeLayer(true); pageTransition(() => { state.query = q; $('#shopSearch').value = q; setFilter('all'); scrollToSel('#shop'); }); break; }
     case 'menu': openLayer('menu', t); break;
@@ -2834,6 +2871,30 @@ async function syncCatalog() {
   finally { syncBusy = false; }
 }
 
+/* My orders: pull payment / shipping status for this customer's own orders from the database */
+let refreshing = false;
+async function refreshMyOrders() {
+  if (refreshing || !jbReady()) return false;
+  const mine = store.get(KEYS.orders, []); if (!mine.length) return false;
+  refreshing = true;
+  try {
+    const db = await jbRead(10000), remote = Array.isArray(db && db.orders) ? db.orders : [];
+    let changed = false;
+    const next = mine.map(o => {
+      const r = remote.find(x => x && (x.id === o.ref || x.ref === o.ref)); if (!r) return o;
+      const track = TRACK_LABEL[r.status] ? r.status : 'Pending', paid = r.paymentStatus === 'paid', was = o.track || 'Pending';
+      const ship = r.shipInfo || ''; if (was === track && !!o.paid === paid && (o.shipInfo || '') === ship) return o;
+      changed = true;
+      if (paid && !o.paid) toast({ text: `Payment confirmed for order <b>${esc(o.ref)}</b>`, icon: 'check' });
+      if (was !== track) toast({ text: `Order <b>${esc(o.ref)}</b>: ${TRACK_LABEL[track]}`, icon: track === 'Shipped' ? 'bag' : 'check' });
+      return { ...o, track, paid, paidAt: r.paidAt || null, shipInfo: ship };
+    });
+    if (changed) { store.set(KEYS.orders, next); if (current === 'acct') renderAccount(); }
+    return changed;
+  } catch (err) { console.warn('[VESTRA] order status refresh skipped', err); return false; }
+  finally { refreshing = false; }
+}
+
 /* =====================================================================
    21. INIT
    ===================================================================== */
@@ -2863,7 +2924,8 @@ function init() {
   observe(); fadeImgs(); updateCar(); onScroll(); injectJsonLd();
   initGsap();
   setInterval(syncCatalog, 30000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncCatalog(); });
+  refreshMyOrders(); setInterval(() => { if (!document.hidden) refreshMyOrders(); }, 30000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncCatalog(); refreshMyOrders(); } });
   window.addEventListener('focus', syncCatalog); window.addEventListener('online', syncCatalog);
 }
 try { init(); } catch (err) { console.error('[VESTRA] init error', err); document.documentElement.classList.remove('is-loading'); document.documentElement.classList.add('is-ready'); }
