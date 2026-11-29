@@ -686,6 +686,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .otl-x{margin-top:12px;font-size:.86rem;color:var(--err)}
 /* account: notifications + editing */
 .acct-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.odel{margin-top:12px;padding-top:10px;border-top:1px dashed var(--lav)}
+.odel.ask{background:rgba(179,38,30,.06);border:1px solid rgba(179,38,30,.25);border-radius:14px;padding:12px;margin-top:12px}
+.lnk.dng{color:var(--err)}
 .lnk{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--purple);text-decoration:underline;text-underline-offset:3px;padding:6px 4px;background:none}
 .nt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--lav);border-radius:16px;padding:12px 14px;margin-bottom:8px;background:#fff}
 .nt.new{border-color:var(--pink);background:#FFF5FA}
@@ -2325,7 +2328,7 @@ function renderSearch(q) {
    ===================================================================== */
 const TRACK_LABEL = { Pending: 'Order received', Processing: 'Processing', Shipped: 'Shipped', Delivered: 'Delivered', Cancelled: 'Cancelled' };
 const TRACK_IDX = { Pending: 0, Processing: 1, Shipped: 2, Delivered: 3 };
-let acctEdit = null, acctNew = new Set();   // acctEdit: null | 'profile' | 'o:<ref>'
+let acctEdit = null, acctNew = new Set(), delAsk = null;   // acctEdit: null | 'profile'
 function orderCardHTML(o) {
   const tr = TRACK_LABEL[o.track] ? o.track : 'Pending', cod = o.payment === 'cod', paid = !!o.paid;
   const payTxt = paid ? 'Payment confirmed' : cod ? 'Pay on delivery' : 'Awaiting payment', payCls = paid ? 'ok' : cod ? 'mut' : 'wait';
@@ -2338,21 +2341,16 @@ function orderCardHTML(o) {
     steps = `<ol class="otl" aria-label="Order progress">${list.map(([l, d]) => `<li class="${d ? 'done' : ''}"><i></i><span>${l}</span></li>`).join('')}</ol>`;
   }
   const ship = o.shipInfo ? `<p class="fine" style="margin:8px 0 0"><b>Shipping:</b> ${esc(o.shipInfo)}</p>` : '';
-  const cu = o.customer || {}, canEdit = tr === 'Pending' || tr === 'Processing';
-  let addr = '';
-  if (cu.address) {
-    if (acctEdit === 'o:' + o.ref) addr = `<div class="oaddr"><div class="efrm">
-      <div class="fld full"><label for="oe-address">Delivery address</label><textarea id="oe-address" rows="2">${esc(cu.address)}</textarea><small class="ferr" id="oe-address-e"></small></div>
-      <div class="fld"><label for="oe-city">City</label><input id="oe-city" value="${esc(cu.city)}" autocomplete="address-level2"><small class="ferr" id="oe-city-e"></small></div>
-      <div class="fld"><label for="oe-phone">Phone</label><input id="oe-phone" type="tel" inputmode="tel" value="${esc(cu.phone)}"><small class="ferr" id="oe-phone-e"></small></div>
-      </div><div class="erow"><button type="button" class="btn btn-primary" data-action="ord-save" data-id="${esc(o.ref)}">Save changes</button><button type="button" class="btn btn-ghost" style="color:var(--purple)" data-action="edit-cancel">Cancel</button></div></div>`;
-    else addr = `<p class="fine oaddr" style="margin:10px 0 0"><b>Delivery to:</b> ${esc(cu.address)}, ${esc(cu.city)} · ${esc(cu.phone)}${canEdit ? ` <button type="button" class="lnk" data-action="ord-edit" data-id="${esc(o.ref)}">Edit</button>` : ''}</p>`;
-  }
+  const cu = o.customer || {};
+  const addr = cu.address ? `<p class="fine oaddr" style="margin:10px 0 0"><b>Delivery to:</b> ${esc(cu.address)}, ${esc(cu.city)} · ${esc(cu.phone)}</p>` : '';
+  const active = tr !== 'Delivered' && tr !== 'Cancelled';
+  const del = delAsk === o.ref ? `<div class="odel ask" role="alertdialog" aria-label="Delete order record"><p class="fine" style="margin:0 0 10px">${active ? 'This order is still in progress. Deleting only removes it from this device — it does not cancel the order.' : 'Remove this order from your history?'}</p><div class="erow"><button type="button" class="btn btn-sm btn-primary" data-action="ord-del-yes" data-id="${esc(o.ref)}">Yes, delete</button><button type="button" class="btn btn-sm btn-ghost" style="color:var(--purple)" data-action="ord-del-no">Keep</button></div></div>`
+    : `<div class="odel"><button type="button" class="lnk dng" data-action="ord-del" data-id="${esc(o.ref)}">Delete record</button></div>`;
   const note = (!paid && !cod && tr !== 'Cancelled') ? '<p class="fine" style="margin:8px 0 0">We will confirm here as soon as your transfer is received.</p>' : '';
   return `<div class="ordc"><div class="ordc-h"><div><b>${esc(o.ref)}</b><small>${new Date(o.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · ${o.items.reduce((n, i) => n + i.qty, 0)} item(s) · ${esc(o.payLabel)}</small></div>
     <div style="text-align:right"><b>${fmt(o.totals.total)}</b><br><span class="st">${TRACK_LABEL[tr]}</span></div></div>
     <p class="ordc-items">${o.items.map(i => `${i.qty} × ${esc(i.name)}`).join('<br>')}</p>
-    <span class="pb ${payCls}">${payTxt}</span>${steps}${ship}${note}${addr}</div>`;
+    <span class="pb ${payCls}">${payTxt}</span>${steps}${ship}${note}${addr}${del}</div>`;
 }
 const PF_KEYS = ['name', 'email', 'phone', 'address', 'city'];
 function profileFormHTML(prof) {
@@ -2395,14 +2393,10 @@ function saveProfileEdit() {
   store.set(KEYS.profile, { ...(store.get(KEYS.profile, null) || {}), ...r.vals });
   acctEdit = null; renderAccount(); toast({ text: 'Your details were saved', icon: 'check' });
 }
-async function saveOrderEdit(ref, btn) {
-  const r = readFields('oe-', ['address', 'city', 'phone']);
-  if (!r.ok) { toast({ text: 'Please check the highlighted fields.', icon: 'x' }); return; }
-  const label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Saving…';
-  try { await updateOrderCustomer(ref, r.vals); }
-  catch (err) { console.error('[VESTRA] order edit failed', err); btn.disabled = false; btn.innerHTML = label; toast({ text: err.userMsg || 'We could not update your order right now. Please try again in a moment.', icon: 'x' }); return; }
-  store.set(KEYS.orders, store.get(KEYS.orders, []).map(o => o.ref === ref ? { ...o, customer: { ...(o.customer || {}), ...r.vals } } : o));
-  acctEdit = null; renderAccount(); toast({ text: `Delivery details updated for <b>${esc(ref)}</b>`, icon: 'check' });
+function deleteOrderRecord(ref) {
+  store.set(KEYS.orders, store.get(KEYS.orders, []).filter(o => o.ref !== ref));
+  delAsk = null;
+  renderAccount(); toast({ text: `Order <b>${esc(ref)}</b> was removed from your history`, icon: 'check' });
 }
 
 /* =====================================================================
@@ -2794,12 +2788,13 @@ document.addEventListener('click', e => {
     case 'remove': setQty(id, 0); break;
     case 'open-cart': renderCart(); openLayer('cart', t); { const b = $('#cartBody'); b.classList.add('stagger-in'); setTimeout(() => b.classList.remove('stagger-in'), 1600); } break;
     case 'open-wish': renderWish(); openLayer('wish', t); { const b = $('#wishBody'); b.classList.add('stagger-in'); setTimeout(() => b.classList.remove('stagger-in'), 1600); } break;
-    case 'open-account': acctEdit = null; acctNew = new Set(getNotifs().filter(n => !n.read).map(n => n.id)); renderAccount(); openLayer('acct', t); markNotifsRead(); refreshMyOrders(); break;
+    case 'open-account': acctEdit = null; delAsk = null; acctNew = new Set(getNotifs().filter(n => !n.read).map(n => n.id)); renderAccount(); openLayer('acct', t); markNotifsRead(); refreshMyOrders(); break;
     case 'acct-edit': acctEdit = 'profile'; renderAccount(); break;
-    case 'edit-cancel': acctEdit = null; renderAccount(); break;
+    case 'edit-cancel': acctEdit = null; delAsk = null; renderAccount(); break;
     case 'acct-save': saveProfileEdit(); break;
-    case 'ord-edit': acctEdit = 'o:' + id; renderAccount(); break;
-    case 'ord-save': saveOrderEdit(id, t); break;
+    case 'ord-del': delAsk = id; renderAccount(); break;
+    case 'ord-del-no': delAsk = null; renderAccount(); break;
+    case 'ord-del-yes': deleteOrderRecord(id); break;
     case 'notif-clear': store.set(KEYS.notifs, []); acctNew = new Set(); updateNotifBadge(false); renderAccount(); break;
     case 'open-search': openLayer('search', t); renderSearch($('#soInput').value); break;
     case 'search-all': { const q = $('#soInput').value; closeLayer(true); pageTransition(() => { state.query = q; $('#shopSearch').value = q; setFilter('all'); scrollToSel('#shop'); }); break; }
