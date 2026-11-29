@@ -684,6 +684,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .otl li.done i{background:var(--purple);border-color:var(--purple)}
 .otl li.done::before{background:var(--purple)}
 .otl-x{margin-top:12px;font-size:.86rem;color:var(--err)}
+/* account: notifications + editing */
+.acct-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lnk{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--purple);text-decoration:underline;text-underline-offset:3px;padding:6px 4px;background:none}
+.nt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--lav);border-radius:16px;padding:12px 14px;margin-bottom:8px;background:#fff}
+.nt.new{border-color:var(--pink);background:#FFF5FA}
+.nt-dot{width:10px;height:10px;border-radius:50%;background:var(--lav);flex:none;margin-top:6px}
+.nt.new .nt-dot{background:var(--purple-l)}
+.nt p{margin:0;font-size:.9rem;line-height:1.4}
+.nt small{display:block;font-size:.68rem;color:rgba(40,19,47,.6);margin-top:3px}
+.efrm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.efrm .full{grid-column:1/-1}
+.efrm .fld input,.efrm .fld textarea{min-height:48px;padding:11px 14px;font-size:.95rem}
+.erow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.erow .btn{flex:1;min-width:130px}
+@media(max-width:560px){.efrm{grid-template-columns:1fr}}
 /* toast */
 .toasts{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:8600;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;width:min(92vw,440px)}
 .toast{pointer-events:auto;display:flex;align-items:center;gap:12px;background:var(--plum);color:#fff;padding:12px 14px 12px 12px;border-radius:99px;box-shadow:var(--shadow);font-size:.88rem;font-weight:800;width:100%;animation:toastIn .7s var(--ease) both}
@@ -1159,7 +1174,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
     </div>
   </div>
   <div class="wrap hdr-row">
-    <div class="hdr-l"><button class="icon-btn burger magnetic" data-action="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="i"><use href="#i-menu"/></svg></button></div>
+    <div class="hdr-l"><button class="icon-btn burger magnetic" data-action="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="i"><use href="#i-menu"/></svg><span class="count" data-notif-count hidden>0</span></button></div>
     <a href="#home" class="logo" data-action="nav" data-nav="home" aria-label="VESTRA home">
       <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#F6B6D0"/></svg>
       <span>VESTRA</span>
@@ -1176,7 +1191,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
     </nav>
     <div class="hdr-act">
       <button class="icon-btn magnetic" data-action="open-search" aria-label="Search products"><svg class="i"><use href="#i-search"/></svg></button>
-      <button class="icon-btn magnetic hide-m" data-action="open-account" aria-label="My account"><svg class="i"><use href="#i-user"/></svg></button>
+      <button class="icon-btn magnetic hide-m" data-action="open-account" aria-label="My account"><svg class="i"><use href="#i-user"/></svg><span class="count" data-notif-count hidden>0</span></button>
       <button class="icon-btn magnetic hide-m" data-action="open-wish" aria-label="Wishlist"><svg class="i"><use href="#i-heart"/></svg><span class="count" data-wish-count hidden>0</span></button>
       <button class="icon-btn magnetic" data-action="open-cart" data-cart-btn aria-label="Shopping bag"><svg class="i"><use href="#i-bag"/></svg><span class="count" data-cart-count hidden>0</span></button>
     </div>
@@ -1200,7 +1215,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <li><a href="#about" data-action="nav" data-nav="about" style="--i:7">About Us <small>08</small></a></li>
   </ul>
   <div class="mnav-foot">
-    <button class="btn btn-pink" data-action="open-account"><svg class="i"><use href="#i-user"/></svg>Account</button>
+    <button class="btn btn-pink" data-action="open-account"><svg class="i"><use href="#i-user"/></svg>Account<span class="count" data-notif-count hidden>0</span></button>
     <button class="btn btn-ghost" data-action="open-wish"><svg class="i"><use href="#i-heart"/></svg>Wishlist</button>
   </div>
 </div>
@@ -1787,6 +1802,25 @@ async function saveOrderToJsonbin(o) {
   }
   throw new Error('Order save could not be confirmed');
 }
+/* Customer edits the delivery details of an order that has not shipped yet: read latest -> change only that order's customer fields -> write -> verify. */
+async function updateOrderCustomer(ref, v) {
+  const fail = m => { const e = new Error(m); e.userMsg = m; return e; };
+  if (!jbReady()) return;                                         // local-only setup
+  const match = x => x && (x.id === ref || x.ref === ref);
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const cur = await jbRead();
+    const list = Array.isArray(cur.orders) ? cur.orders : [];
+    const r = list.find(match);
+    if (!r) throw fail('We could not find this order in the store. Please contact us on WhatsApp.');
+    const st = r.status || 'Pending';
+    if (st !== 'Pending' && st !== 'Processing') throw fail('This order has already been shipped or closed, so the address can no longer be changed here. Please contact us.');
+    const next = { ...cur, orders: list.map(x => match(x) ? { ...x, customer: { ...(x.customer || {}), address: v.address, city: v.city, phone: v.phone } } : x), meta: { ...(cur.meta || {}), rev: ((cur.meta && cur.meta.rev) || 0) + 1, updatedAt: new Date().toISOString() } };
+    await jbFetch('PUT', next);
+    const chk = await jbRead(), rr = Array.isArray(chk.orders) && chk.orders.find(match);
+    if (rr && rr.customer && rr.customer.address === v.address && rr.customer.city === v.city && rr.customer.phone === v.phone) return;
+  }
+  throw new Error('Update could not be confirmed');
+}
 await loadCatalog();
 let FILTERS = [{ id: 'all', short: 'All' }, ...COLLECTIONS, { id: 'premium', short: 'Premium', name: 'PREMIUM SKINCARE' }];
 
@@ -1820,7 +1854,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage unavailable */ } }
 };
-const KEYS = { cart: 'vestra_cart_v1', wish: 'vestra_wish_v1', orders: 'vestra_orders_v1', profile: 'vestra_profile_v1', news: 'vestra_news_v1' };
+const KEYS = { cart: 'vestra_cart_v1', wish: 'vestra_wish_v1', orders: 'vestra_orders_v1', profile: 'vestra_profile_v1', news: 'vestra_news_v1', notifs: 'vestra_notifs_v1' };
 const svgI = (id, cls = 'i') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const metaLine = p => [p.collectionLabel, p.size || (p.type || '')].filter(Boolean).join(' · ');
 
@@ -2198,6 +2232,22 @@ function updateBadges(bump) {
   $$('[data-wish-count]').forEach(b => { b.textContent = wish.length; b.hidden = wish.length === 0; });
   const wt = $('[data-wish-count-text]'); if (wt) wt.textContent = `${wish.length} saved`;
   const bar = $('#coBarTot'); if (bar) bar.textContent = fmt(t.total);
+  updateNotifBadge(false);
+}
+/* Notifications (device-local): created when the admin changes one of this customer's orders */
+const getNotifs = () => store.get(KEYS.notifs, []);
+function updateNotifBadge(bump) {
+  const n = getNotifs().filter(x => !x.read).length;
+  $$('[data-notif-count]').forEach(b => { b.textContent = n > 9 ? '9+' : n; b.hidden = n === 0; if (bump && n) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } });
+}
+function pushNotif(ref, text) {
+  const l = getNotifs(), id = ref + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  l.unshift({ id, ref, text, at: new Date().toISOString(), read: false });
+  store.set(KEYS.notifs, l.slice(0, 30)); acctNew.add(id); updateNotifBadge(true);
+}
+function markNotifsRead() {
+  const l = getNotifs(); if (!l.some(n => !n.read)) return;
+  store.set(KEYS.notifs, l.map(n => ({ ...n, read: true }))); updateNotifBadge(false);
 }
 
 /* =====================================================================
@@ -2275,6 +2325,7 @@ function renderSearch(q) {
    ===================================================================== */
 const TRACK_LABEL = { Pending: 'Order received', Processing: 'Processing', Shipped: 'Shipped', Delivered: 'Delivered', Cancelled: 'Cancelled' };
 const TRACK_IDX = { Pending: 0, Processing: 1, Shipped: 2, Delivered: 3 };
+let acctEdit = null, acctNew = new Set();   // acctEdit: null | 'profile' | 'o:<ref>'
 function orderCardHTML(o) {
   const tr = TRACK_LABEL[o.track] ? o.track : 'Pending', cod = o.payment === 'cod', paid = !!o.paid;
   const payTxt = paid ? 'Payment confirmed' : cod ? 'Pay on delivery' : 'Awaiting payment', payCls = paid ? 'ok' : cod ? 'mut' : 'wait';
@@ -2287,21 +2338,71 @@ function orderCardHTML(o) {
     steps = `<ol class="otl" aria-label="Order progress">${list.map(([l, d]) => `<li class="${d ? 'done' : ''}"><i></i><span>${l}</span></li>`).join('')}</ol>`;
   }
   const ship = o.shipInfo ? `<p class="fine" style="margin:8px 0 0"><b>Shipping:</b> ${esc(o.shipInfo)}</p>` : '';
+  const cu = o.customer || {}, canEdit = tr === 'Pending' || tr === 'Processing';
+  let addr = '';
+  if (cu.address) {
+    if (acctEdit === 'o:' + o.ref) addr = `<div class="oaddr"><div class="efrm">
+      <div class="fld full"><label for="oe-address">Delivery address</label><textarea id="oe-address" rows="2">${esc(cu.address)}</textarea><small class="ferr" id="oe-address-e"></small></div>
+      <div class="fld"><label for="oe-city">City</label><input id="oe-city" value="${esc(cu.city)}" autocomplete="address-level2"><small class="ferr" id="oe-city-e"></small></div>
+      <div class="fld"><label for="oe-phone">Phone</label><input id="oe-phone" type="tel" inputmode="tel" value="${esc(cu.phone)}"><small class="ferr" id="oe-phone-e"></small></div>
+      </div><div class="erow"><button type="button" class="btn btn-primary" data-action="ord-save" data-id="${esc(o.ref)}">Save changes</button><button type="button" class="btn btn-ghost" style="color:var(--purple)" data-action="edit-cancel">Cancel</button></div></div>`;
+    else addr = `<p class="fine oaddr" style="margin:10px 0 0"><b>Delivery to:</b> ${esc(cu.address)}, ${esc(cu.city)} · ${esc(cu.phone)}${canEdit ? ` <button type="button" class="lnk" data-action="ord-edit" data-id="${esc(o.ref)}">Edit</button>` : ''}</p>`;
+  }
   const note = (!paid && !cod && tr !== 'Cancelled') ? '<p class="fine" style="margin:8px 0 0">We will confirm here as soon as your transfer is received.</p>' : '';
   return `<div class="ordc"><div class="ordc-h"><div><b>${esc(o.ref)}</b><small>${new Date(o.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} · ${o.items.reduce((n, i) => n + i.qty, 0)} item(s) · ${esc(o.payLabel)}</small></div>
     <div style="text-align:right"><b>${fmt(o.totals.total)}</b><br><span class="st">${TRACK_LABEL[tr]}</span></div></div>
     <p class="ordc-items">${o.items.map(i => `${i.qty} × ${esc(i.name)}`).join('<br>')}</p>
-    <span class="pb ${payCls}">${payTxt}</span>${steps}${ship}${note}</div>`;
+    <span class="pb ${payCls}">${payTxt}</span>${steps}${ship}${note}${addr}</div>`;
+}
+const PF_KEYS = ['name', 'email', 'phone', 'address', 'city'];
+function profileFormHTML(prof) {
+  const v = k => esc((prof && prof[k]) || ''), fld = (k, label, extra = '', full = '') => `<div class="fld ${full}"><label for="pf-${k}">${label}</label>${k === 'address' ? `<textarea id="pf-${k}" rows="2">${v(k)}</textarea>` : `<input id="pf-${k}" value="${v(k)}" ${extra}>`}<small class="ferr" id="pf-${k}-e"></small></div>`;
+  return `<div class="efrm">${fld('name', 'Full name', 'autocomplete="name"', 'full')}${fld('email', 'Email', 'type="email" inputmode="email" autocomplete="email"')}${fld('phone', 'Phone', 'type="tel" inputmode="tel" autocomplete="tel"')}${fld('address', 'Address', '', 'full')}${fld('city', 'City', 'autocomplete="address-level2"', 'full')}</div>
+    <div class="erow"><button type="button" class="btn btn-primary" data-action="acct-save">Save details</button><button type="button" class="btn btn-ghost" style="color:var(--purple)" data-action="edit-cancel">Cancel</button></div>`;
 }
 function renderAccount() {
-  const orders = store.get(KEYS.orders, []), prof = store.get(KEYS.profile, null);
+  const orders = store.get(KEYS.orders, []), prof = store.get(KEYS.profile, null), notifs = getNotifs();
+  const when = d => new Date(d).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const notifHTML = notifs.length ? `<div class="acct-h"><h3>Notifications</h3><button type="button" class="lnk" data-action="notif-clear">Clear</button></div>
+    ${notifs.slice(0, 8).map(n => `<div class="nt${acctNew.has(n.id) ? ' new' : ''}"><span class="nt-dot"></span><div><p>${esc(n.text)}</p><small>${when(n.at)}</small></div></div>`).join('')}` : '';
+  const detailsHTML = acctEdit === 'profile' ? profileFormHTML(prof)
+    : prof ? `<div class="ord"><div><b>${esc(prof.name)}</b><small>${esc(prof.email)} · ${esc(prof.phone)}</small><small>${esc(prof.address)}, ${esc(prof.city)}</small></div><button type="button" class="lnk" data-action="acct-edit" style="align-self:flex-start">Edit</button></div>`
+    : `<p class="fine">Add your details once and they will be filled in at checkout.</p><button type="button" class="btn btn-ghost" style="color:var(--purple)" data-action="acct-edit">Add my details</button>`;
   $('#acctBody').innerHTML = `<h2 id="acctTitle">My account</h2>
     <p style="color:rgba(40,19,47,.75)">${prof ? `Welcome back, <b>${esc(prof.name)}</b>.` : 'Guest checkout is on — no sign-up needed.'} Your details, wishlist and orders are kept on this device.</p>
+    ${notifHTML}
     <h3>Saved details</h3>
-    ${prof ? `<div class="ord"><div><b>${esc(prof.name)}</b><small>${esc(prof.email)} · ${esc(prof.phone)}</small><small>${esc(prof.address)}, ${esc(prof.city)}</small></div></div>` : '<p class="fine">Your details are saved here after your first order.</p>'}
+    ${detailsHTML}
     <h3>Recent orders</h3>
     ${orders.length ? orders.slice(0, 6).map(orderCardHTML).join('') : '<p class="fine">No orders yet.</p>'}
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px"><button class="btn btn-primary" data-action="open-wish">My wishlist (${wish.length})</button><button class="btn btn-ghost" style="color:var(--purple)" data-action="shop-now">Continue shopping</button></div>`;
+}
+/* validate a group of account fields with the same rules as checkout; prefix 'pf-' (details) or 'oe-' (order) */
+function readFields(prefix, keys) {
+  const vals = {}; let ok = true, first = null;
+  keys.forEach(k => {
+    const el = $('#' + prefix + k); vals[k] = el ? el.value.trim() : '';
+    const m = VALID[k](vals[k]), w = el && el.closest('.fld'), e = $('#' + prefix + k + '-e');
+    if (w) w.classList.toggle('bad', !!m); if (e) e.textContent = m;
+    if (m) { ok = false; if (!first) first = el; }
+  });
+  if (first) first.focus({ preventScroll: false });
+  return { vals, ok };
+}
+function saveProfileEdit() {
+  const r = readFields('pf-', PF_KEYS);
+  if (!r.ok) { toast({ text: 'Please check the highlighted fields.', icon: 'x' }); return; }
+  store.set(KEYS.profile, { ...(store.get(KEYS.profile, null) || {}), ...r.vals });
+  acctEdit = null; renderAccount(); toast({ text: 'Your details were saved', icon: 'check' });
+}
+async function saveOrderEdit(ref, btn) {
+  const r = readFields('oe-', ['address', 'city', 'phone']);
+  if (!r.ok) { toast({ text: 'Please check the highlighted fields.', icon: 'x' }); return; }
+  const label = btn.innerHTML; btn.disabled = true; btn.textContent = 'Saving…';
+  try { await updateOrderCustomer(ref, r.vals); }
+  catch (err) { console.error('[VESTRA] order edit failed', err); btn.disabled = false; btn.innerHTML = label; toast({ text: err.userMsg || 'We could not update your order right now. Please try again in a moment.', icon: 'x' }); return; }
+  store.set(KEYS.orders, store.get(KEYS.orders, []).map(o => o.ref === ref ? { ...o, customer: { ...(o.customer || {}), ...r.vals } } : o));
+  acctEdit = null; renderAccount(); toast({ text: `Delivery details updated for <b>${esc(ref)}</b>`, icon: 'check' });
 }
 
 /* =====================================================================
@@ -2693,7 +2794,13 @@ document.addEventListener('click', e => {
     case 'remove': setQty(id, 0); break;
     case 'open-cart': renderCart(); openLayer('cart', t); { const b = $('#cartBody'); b.classList.add('stagger-in'); setTimeout(() => b.classList.remove('stagger-in'), 1600); } break;
     case 'open-wish': renderWish(); openLayer('wish', t); { const b = $('#wishBody'); b.classList.add('stagger-in'); setTimeout(() => b.classList.remove('stagger-in'), 1600); } break;
-    case 'open-account': renderAccount(); openLayer('acct', t); refreshMyOrders(); break;
+    case 'open-account': acctEdit = null; acctNew = new Set(getNotifs().filter(n => !n.read).map(n => n.id)); renderAccount(); openLayer('acct', t); markNotifsRead(); refreshMyOrders(); break;
+    case 'acct-edit': acctEdit = 'profile'; renderAccount(); break;
+    case 'edit-cancel': acctEdit = null; renderAccount(); break;
+    case 'acct-save': saveProfileEdit(); break;
+    case 'ord-edit': acctEdit = 'o:' + id; renderAccount(); break;
+    case 'ord-save': saveOrderEdit(id, t); break;
+    case 'notif-clear': store.set(KEYS.notifs, []); acctNew = new Set(); updateNotifBadge(false); renderAccount(); break;
     case 'open-search': openLayer('search', t); renderSearch($('#soInput').value); break;
     case 'search-all': { const q = $('#soInput').value; closeLayer(true); pageTransition(() => { state.query = q; $('#shopSearch').value = q; setFilter('all'); scrollToSel('#shop'); }); break; }
     case 'menu': openLayer('menu', t); break;
@@ -2885,11 +2992,16 @@ async function refreshMyOrders() {
       const track = TRACK_LABEL[r.status] ? r.status : 'Pending', paid = r.paymentStatus === 'paid', was = o.track || 'Pending';
       const ship = r.shipInfo || ''; if (was === track && !!o.paid === paid && (o.shipInfo || '') === ship) return o;
       changed = true;
-      if (paid && !o.paid) toast({ text: `Payment confirmed for order <b>${esc(o.ref)}</b>`, icon: 'check' });
-      if (was !== track) toast({ text: `Order <b>${esc(o.ref)}</b>: ${TRACK_LABEL[track]}`, icon: track === 'Shipped' ? 'bag' : 'check' });
+      if (paid && !o.paid) { toast({ text: `Payment confirmed for order <b>${esc(o.ref)}</b>`, icon: 'check' }); pushNotif(o.ref, `Payment confirmed for your order ${o.ref}.`); }
+      if (was !== track) {
+        toast({ text: `Order <b>${esc(o.ref)}</b>: ${TRACK_LABEL[track]}`, icon: track === 'Shipped' ? 'bag' : 'check' });
+        const msg = { Processing: `Your order ${o.ref} is being prepared.`, Shipped: `Good news! Your order ${o.ref} has been shipped.`, Delivered: `Your order ${o.ref} was delivered. Enjoy your ritual!`, Cancelled: `Your order ${o.ref} was cancelled.` }[track];
+        if (msg) pushNotif(o.ref, msg);
+      }
+      if (ship && ship !== (o.shipInfo || '')) pushNotif(o.ref, `Shipping details for order ${o.ref}: ${ship}`);
       return { ...o, track, paid, paidAt: r.paidAt || null, shipInfo: ship };
     });
-    if (changed) { store.set(KEYS.orders, next); if (current === 'acct') renderAccount(); }
+    if (changed) { store.set(KEYS.orders, next); if (current === 'acct' && !acctEdit) { renderAccount(); markNotifsRead(); } }
     return changed;
   } catch (err) { console.warn('[VESTRA] order status refresh skipped', err); return false; }
   finally { refreshing = false; }
