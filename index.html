@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VESTRA — Premium Beauty &amp; Skincare | Your Beauty. Your Ritual.</title>
-<meta name="description" content="VESTRA is a premium beauty and skincare store. Shop body care, face care, serums, lip care and curated skincare bundles. Prices in EGP. Pay with Vodafone Cash, InstaPay or Cash on Delivery.">
-<meta name="keywords" content="VESTRA, skincare, beauty, serums, lip care, body care, skincare bundles, Egypt, EGP">
-<meta name="theme-color" content="#28132F">
+<title>VESTRA — Premium Perfumes &amp; Fragrances | Wear Your Signature.</title>
+<meta name="description" content="VESTRA is a premium perfume store. Shop women's, men's and unisex fragrances, oud &amp; oriental scents and curated gift sets. Prices in EGP. Pay with Vodafone Cash, InstaPay or Cash on Delivery.">
+<meta name="keywords" content="VESTRA, perfume, fragrance, eau de parfum, oud, gift sets, Egypt, EGP">
+<meta name="theme-color" content="#2B1D14">
 <meta name="robots" content="index, follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="VESTRA">
-<meta property="og:title" content="VESTRA — Your Beauty. Your Ritual.">
-<meta property="og:description" content="Carefully selected beauty and skincare essentials, curated bundles and special offers.">
-<meta property="og:image" content="product-04.jpg">
+<meta property="og:title" content="VESTRA — Wear Your Signature.">
+<meta property="og:description" content="Carefully selected perfumes and fragrances, curated gift sets and special offers.">
+
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2351245F'/%3E%3Cpath d='M14 18l18 30 18-30' fill='none' stroke='%23F6B6D0' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,11 +26,11 @@
    VESTRA — design tokens
    ===================================================================== */
 :root{
-  --pink:#F6B6D0; --purple:#51245F; --lav:#E9D8F4; --white:#FFF9FC; --plum:#28132F;
-  --pink-d:#E58DB6; --purple-l:#7B3E8E; --err:#B3261E; --ok:#1E7A4B;
+  --pink:#E3CDB1; --purple:#4A3424; --lav:#F0E4D2; --white:#FBF6EE; --plum:#2B1D14;
+  --pink-d:#C9A57B; --purple-l:#7A5A3F; --err:#B3261E; --ok:#1E7A4B;
   --ease:cubic-bezier(.22,1,.36,1); --ease-io:cubic-bezier(.65,0,.35,1);
   --r:26px; --r-s:16px; --hdr:76px; --ann:38px;
-  --shadow:0 24px 60px -24px rgba(81,36,95,.45); --shadow-s:0 10px 30px -14px rgba(81,36,95,.35);
+  --shadow:0 24px 60px -24px rgba(74,52,36,.45); --shadow-s:0 10px 30px -14px rgba(74,52,36,.35);
   --pad:clamp(16px,4vw,56px); --max:1360px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -42,10 +42,10 @@ img,svg,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer;background:none;border:0;color:inherit;font-family:inherit;font-weight:800;-webkit-tap-highlight-color:transparent}
 input,select,textarea{font-family:inherit;font-weight:700;color:var(--plum)}
-::placeholder{color:rgba(40,19,47,.5);font-weight:700;opacity:1}
+::placeholder{color:rgba(43,29,20,.5);font-weight:700;opacity:1}
 ul{list-style:none}
 [hidden]{display:none!important}
-.promo-bar{position:relative;z-index:2;background:linear-gradient(110deg,var(--purple),var(--purple-l) 55%,#C45E98);color:#fff;text-align:center;padding:15px var(--pad);font-weight:800;letter-spacing:.05em;font-size:.95rem}
+.promo-bar{position:relative;z-index:2;background:linear-gradient(110deg,var(--purple),var(--purple-l) 55%,#A9825A);color:#fff;text-align:center;padding:15px var(--pad);font-weight:800;letter-spacing:.05em;font-size:.95rem}
 .promo-bar a{text-decoration:underline;text-underline-offset:4px}
 .ann.closed{background:var(--err)}
 .b-so{display:inline-block;background:var(--plum);color:#fff;padding:6px 12px;border-radius:99px;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;font-weight:900}
@@ -87,11 +87,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .btn:active{--s:.94}
 .btn svg.i{width:18px;height:18px;transition:transform .4s var(--ease)}
 .btn:hover svg.i.go{transform:translateX(5px)}
-.btn-primary{color:#fff;background:linear-gradient(110deg,var(--purple),var(--purple-l) 35%,#C45E98 70%,var(--purple));background-size:300% 100%;box-shadow:0 12px 30px -12px rgba(81,36,95,.7);transition:transform .45s var(--ease),box-shadow .35s,background-position 1.2s var(--ease)}
+.btn-primary{color:#fff;background:linear-gradient(110deg,var(--purple),var(--purple-l) 35%,#A9825A 70%,var(--purple));background-size:300% 100%;box-shadow:0 12px 30px -12px rgba(74,52,36,.7);transition:transform .45s var(--ease),box-shadow .35s,background-position 1.2s var(--ease)}
 .btn-primary:hover,.btn-pink:hover{background-position:100% 0}
-.btn-primary:hover{box-shadow:0 18px 38px -12px rgba(196,94,152,.75)}
-.btn-pink{color:var(--plum);background:linear-gradient(110deg,var(--pink),#fff 45%,var(--pink) 80%);background-size:300% 100%;box-shadow:0 14px 36px -12px rgba(246,182,208,.65);transition:transform .45s var(--ease),box-shadow .35s,background-position 1.2s var(--ease)}
-.btn-pink:hover{box-shadow:0 20px 44px -12px rgba(246,182,208,.9)}
+.btn-primary:hover{box-shadow:0 18px 38px -12px rgba(169,130,90,.75)}
+.btn-pink{color:var(--plum);background:linear-gradient(110deg,var(--pink),#fff 45%,var(--pink) 80%);background-size:300% 100%;box-shadow:0 14px 36px -12px rgba(227,205,177,.65);transition:transform .45s var(--ease),box-shadow .35s,background-position 1.2s var(--ease)}
+.btn-pink:hover{box-shadow:0 20px 44px -12px rgba(227,205,177,.9)}
 .btn-ghost{border:2px solid currentColor;color:inherit;background:transparent}
 .btn-ghost::before{content:'';position:absolute;inset:0;background:currentColor;transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;opacity:.12}
 .btn-ghost:hover::before{transform:none}
@@ -101,7 +101,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripple .7s ease-out forwards;pointer-events:none;z-index:-1}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 .icon-btn{--mx:0px;--my:0px;--s:1;position:relative;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;transition:transform .4s var(--ease),background-color .3s,color .3s;transform:translate(var(--mx),var(--my)) scale(var(--s))}
-.icon-btn:hover{background:rgba(246,182,208,.28)}
+.icon-btn:hover{background:rgba(227,205,177,.28)}
 .icon-btn:active{--s:.88}
 .count{position:absolute;top:2px;right:0;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--pink);color:var(--plum);font-size:.7rem;font-weight:900;display:grid;place-items:center;line-height:1;transform:scale(1);transition:transform .3s var(--ease)}
 .count[hidden]{display:none}
@@ -112,9 +112,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
    Header / navigation
    ===================================================================== */
 .hdr{position:fixed;inset:0 0 auto 0;z-index:5000;color:#fff;transition:background-color .5s,box-shadow .5s,color .4s,transform .5s var(--ease)}
-.hdr::before{content:'';position:absolute;inset:0;background:rgba(255,249,252,.86);opacity:0;transition:opacity .5s;z-index:-1;box-shadow:0 8px 30px -18px rgba(81,36,95,.5)}
+.hdr::before{content:'';position:absolute;inset:0;background:rgba(251,246,238,.86);opacity:0;transition:opacity .5s;z-index:-1;box-shadow:0 8px 30px -18px rgba(74,52,36,.5)}
 .hdr.scrolled{color:var(--plum)}
-.hdr.scrolled::before{opacity:1;background:rgba(255,249,252,.94)}
+.hdr.scrolled::before{opacity:1;background:rgba(251,246,238,.94)}
 .ann{height:var(--ann);overflow:hidden;background:var(--pink);color:var(--plum);transition:height .5s var(--ease)}
 .hdr.scrolled .ann{height:0}
 .ann-track{display:flex;width:max-content;animation:marq 38s linear infinite;height:var(--ann);align-items:center}
@@ -138,7 +138,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .mnav{position:fixed;inset:0;z-index:8200;background:var(--plum);color:#fff;display:flex;flex-direction:column;padding:20px var(--pad) 28px;overflow:auto;
   clip-path:circle(0 at calc(100% - 44px) 40px);visibility:hidden;transition:clip-path .9s var(--ease-io),visibility 0s .9s}
 .mnav.open{clip-path:circle(150% at calc(100% - 44px) 40px);visibility:visible;transition-delay:0s}
-.mnav::before{content:'';position:absolute;width:420px;height:420px;right:-160px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,rgba(246,182,208,.45),transparent 65%);pointer-events:none}
+.mnav::before{content:'';position:absolute;width:420px;height:420px;right:-160px;bottom:-120px;border-radius:50%;background:radial-gradient(circle,rgba(227,205,177,.45),transparent 65%);pointer-events:none}
 .mnav-top{display:flex;justify-content:space-between;align-items:center;height:56px}
 .mnav ul{margin:auto 0;padding:28px 0}
 .mnav li{overflow:hidden}
@@ -155,12 +155,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
    Hero
    ===================================================================== */
 .hero{position:relative;min-height:100vh;min-height:100svh;color:#fff;overflow:clip;display:flex;align-items:center;
-  background:radial-gradient(120% 90% at 85% 5%,#6d3180 0%,var(--purple) 38%,var(--plum) 78%);padding:calc(var(--hdr) + var(--ann) + 36px) 0 150px}
+  background:radial-gradient(120% 90% at 85% 5%,#5e4630 0%,var(--purple) 38%,var(--plum) 78%);padding:calc(var(--hdr) + var(--ann) + 36px) 0 150px}
 .hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .hero-bg i{position:absolute;display:block;border-radius:50%;will-change:transform;contain:strict}
-.hero-bg .g1{width:62vmax;height:62vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,rgba(246,182,208,.42),transparent 62%);animation:drift1 17s ease-in-out infinite alternate}
-.hero-bg .g2{width:56vmax;height:56vmax;right:-20vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(233,216,244,.3),transparent 62%);animation:drift2 21s ease-in-out infinite alternate}
-.hero-bg .g3{display:none;width:34vmax;height:34vmax;left:38%;top:8%;background:radial-gradient(circle,rgba(229,141,182,.28),transparent 64%);animation:drift3 13s ease-in-out infinite alternate}
+.hero-bg .g1{width:62vmax;height:62vmax;left:-18vmax;top:-22vmax;background:radial-gradient(circle,rgba(227,205,177,.42),transparent 62%);animation:drift1 17s ease-in-out infinite alternate}
+.hero-bg .g2{width:56vmax;height:56vmax;right:-20vmax;bottom:-26vmax;background:radial-gradient(circle,rgba(240,228,210,.3),transparent 62%);animation:drift2 21s ease-in-out infinite alternate}
+.hero-bg .g3{display:none;width:34vmax;height:34vmax;left:38%;top:8%;background:radial-gradient(circle,rgba(201,165,123,.28),transparent 64%);animation:drift3 13s ease-in-out infinite alternate}
 .hero-bg .beam{inset:-40% -10% auto auto;width:70%;height:150%;border-radius:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);transform:rotate(18deg);animation:beam 9s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate3d(14vmax,10vmax,0) scale(1.15)}}
 @keyframes drift2{to{transform:translate3d(-12vmax,-8vmax,0) scale(1.2)}}
@@ -177,7 +177,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .hero-p{max-width:520px;font-size:clamp(1rem,1.4vw,1.2rem);color:rgba(255,255,255,.88);line-height:1.6}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
 .hero-stats{display:flex;gap:clamp(20px,3vw,44px);margin-top:44px;flex-wrap:wrap}
-.hero-stats div{border-left:2px solid rgba(246,182,208,.5);padding-left:14px}
+.hero-stats div{border-left:2px solid rgba(227,205,177,.5);padding-left:14px}
 .hero-stats b{display:block;font-size:clamp(1.5rem,2.4vw,2.1rem);font-weight:900;line-height:1}
 .hero-stats span{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--pink);font-weight:800}
 
@@ -195,9 +195,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* hero visual */
 .hero-vis{position:relative;width:100%;max-width:600px;margin-inline:auto;aspect-ratio:1/1.04}
 .js:not(.is-ready) .hv-blob{opacity:0}
-.hv-blob{transition:opacity 1.6s;position:absolute;left:8%;top:6%;width:84%;height:84%;background:linear-gradient(140deg,var(--pink) 0%,#C45E98 45%,var(--purple-l) 100%);
+.hv-blob{transition:opacity 1.6s;position:absolute;left:8%;top:6%;width:84%;height:84%;background:linear-gradient(140deg,var(--pink) 0%,#A9825A 45%,var(--purple-l) 100%);
   border-radius:58% 42% 55% 45%/48% 58% 42% 52%;animation:blobMove 14s ease-in-out infinite alternate;opacity:.95;will-change:transform}
-.hv-blob.b2{left:14%;top:12%;width:70%;height:70%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.75),rgba(233,216,244,.35) 40%,transparent 70%);animation-duration:10s;animation-direction:alternate-reverse}
+.hv-blob.b2{left:14%;top:12%;width:70%;height:70%;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.75),rgba(240,228,210,.35) 40%,transparent 70%);animation-duration:10s;animation-direction:alternate-reverse}
 @keyframes blobMove{0%{transform:rotate(0) scale(1)}50%{transform:rotate(60deg) scale(1.05,.95)}100%{transform:rotate(120deg) scale(.96,1.04)}}
 @keyframes morph{0%,100%{border-radius:58% 42% 55% 45%/48% 58% 42% 52%}33%{border-radius:42% 58% 38% 62%/58% 42% 58% 42%}66%{border-radius:50% 50% 62% 38%/40% 62% 38% 60%}}
 @keyframes spin{to{rotate:360deg}}
@@ -205,7 +205,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .hv-in{display:block;width:100%;height:100%}
 .hv-item .fl{display:block;width:100%;height:100%;animation:floaty var(--t,7s) ease-in-out infinite;animation-delay:var(--dl,0s)}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r0,0deg))}50%{transform:translateY(-18px) rotate(var(--r1,3deg))}}
-.hv-face{position:relative;overflow:hidden;border-radius:30px;box-shadow:0 36px 70px -24px rgba(20,6,26,.75);border:3px solid rgba(255,255,255,.7);background:var(--plum)}
+.hv-face{position:relative;overflow:hidden;border-radius:30px;box-shadow:0 36px 70px -24px rgba(24,14,8,.75);border:3px solid rgba(255,255,255,.7);background:var(--plum)}
 .hv-btn{display:block;width:100%;height:100%;padding:0;cursor:pointer}
 .hv-face img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .hv-face:hover img{transform:scale(1.06)}
@@ -215,17 +215,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .hv-c1{left:0;bottom:2%;width:34%;height:34%;--r0:-4deg;--r1:2deg;--t:8s;--dl:-2s}
 .hv-c1 img{object-position:50% 30%}
 .hv-c2{right:-1%;top:14%;width:32%;height:32%;--r0:4deg;--r1:-2deg;--t:9s;--dl:-4s}
-.hv-tag{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,249,252,.92);color:var(--plum);padding:6px 12px;border-radius:99px;font-size:.68rem;font-weight:800;letter-spacing:.06em;box-shadow:var(--shadow-s)}
-.sph{border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0,rgba(255,255,255,.9) 6%,var(--pink) 28%,#B35A8F 62%,var(--purple) 100%);box-shadow:inset -10px -14px 26px rgba(40,19,47,.45),inset 6px 8px 16px rgba(255,255,255,.5),0 24px 40px -14px rgba(10,2,14,.6)}
-.sph.lav{background:radial-gradient(circle at 30% 28%,#fff 0,rgba(255,255,255,.9) 6%,var(--lav) 30%,#9F7AB8 66%,var(--purple) 100%)}
+.hv-tag{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);white-space:nowrap;background:rgba(251,246,238,.92);color:var(--plum);padding:6px 12px;border-radius:99px;font-size:.68rem;font-weight:800;letter-spacing:.06em;box-shadow:var(--shadow-s)}
+.sph{border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff 0,rgba(255,255,255,.9) 6%,var(--pink) 28%,#9C7650 62%,var(--purple) 100%);box-shadow:inset -10px -14px 26px rgba(43,29,20,.45),inset 6px 8px 16px rgba(255,255,255,.5),0 24px 40px -14px rgba(14,8,4,.6)}
+.sph.lav{background:radial-gradient(circle at 30% 28%,#fff 0,rgba(255,255,255,.9) 6%,var(--lav) 30%,#B59A7A 66%,var(--purple) 100%)}
 .hv-s1{width:15%;aspect-ratio:1;left:2%;top:10%;--t:6s}
 .hv-s2{width:9%;aspect-ratio:1;right:8%;bottom:18%;--t:5s;--dl:-1s}
 .hv-s3{width:6%;aspect-ratio:1;left:22%;bottom:30%;--t:7s;--dl:-3s}
 .hv-s4{width:11%;aspect-ratio:1;right:26%;top:-2%;--t:8s;--dl:-2s}
 .capsule{width:7%;height:20%;right:3%;bottom:34%;rotate:28deg;--t:7.5s}
-.capsule .fl{position:relative;border-radius:99px;background:linear-gradient(90deg,#fff 0,var(--lav) 18%,var(--pink) 55%,#B35A8F 100%);box-shadow:inset -6px 0 14px rgba(40,19,47,.3),0 20px 30px -12px rgba(10,2,14,.6)}
+.capsule .fl{position:relative;border-radius:99px;background:linear-gradient(90deg,#fff 0,var(--lav) 18%,var(--pink) 55%,#9C7650 100%);box-shadow:inset -6px 0 14px rgba(43,29,20,.3),0 20px 30px -12px rgba(14,8,4,.6)}
 .capsule .fl::after{content:'';position:absolute;left:0;right:0;top:48%;height:3px;background:rgba(255,255,255,.55)}
-.drop{width:9%;left:15%;top:62%;--t:6.5s;--dl:-1.5s;filter:drop-shadow(0 18px 20px rgba(10,2,14,.5))}
+.drop{width:9%;left:15%;top:62%;--t:6.5s;--dl:-1.5s;filter:drop-shadow(0 18px 20px rgba(14,8,4,.5))}
 .drop svg{width:100%;height:auto;fill:url(#gDrop);stroke:none}
 .spin-badge{right:2%;bottom:6%;width:23%;aspect-ratio:1;display:grid;place-items:center}
 .spin-badge svg{width:100%;height:100%;animation:spin 18s linear infinite;rotate:0deg}
@@ -251,9 +251,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .kicker b{display:inline-grid;place-items:center;font-weight:900;color:#fff;background:var(--purple);border-radius:99px;padding:3px 11px;letter-spacing:.1em}
 .dark .kicker{color:var(--pink)} .dark .kicker b{background:var(--pink);color:var(--plum)}
 .sec-title{font-size:clamp(2.2rem,5.6vw,4.8rem);text-transform:uppercase;letter-spacing:-.03em;line-height:.96}
-.sec-title em{font-style:normal;background:linear-gradient(100deg,var(--purple),#C45E98 60%,var(--purple));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-title em{font-style:normal;background:linear-gradient(100deg,var(--purple),#A9825A 60%,var(--purple));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 .dark .sec-title em{background-image:linear-gradient(100deg,var(--pink),#fff 50%,var(--pink-d));-webkit-background-clip:text;background-clip:text}
-.sec-sub{max-width:460px;font-size:1.02rem;color:rgba(40,19,47,.78)}
+.sec-sub{max-width:460px;font-size:1.02rem;color:rgba(43,29,20,.78)}
 .dark .sec-sub{color:rgba(255,255,255,.8)}
 .tm{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 .tm>span{display:block}
@@ -300,8 +300,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d;transition:transform .5s var(--ease),box-shadow .5s;box-shadow:var(--shadow-s)}
 .coll:hover .coll-in{box-shadow:var(--shadow)}
 .coll-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),filter .8s,opacity .7s}
-.coll-in::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,19,47,0) 35%,rgba(40,19,47,.88) 100%);pointer-events:none}
-.coll-num{position:absolute;left:22px;top:20px;z-index:3;font-weight:900;font-size:.8rem;letter-spacing:.2em;background:rgba(255,249,252,.9);color:var(--plum);padding:5px 12px;border-radius:99px}
+.coll-in::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,29,20,0) 35%,rgba(43,29,20,.88) 100%);pointer-events:none}
+.coll-num{position:absolute;left:22px;top:20px;z-index:3;font-weight:900;font-size:.8rem;letter-spacing:.2em;background:rgba(251,246,238,.9);color:var(--plum);padding:5px 12px;border-radius:99px}
 .coll-txt{position:absolute;left:24px;right:84px;bottom:22px;z-index:3;transform:translateZ(40px)}
 .coll-txt h3{font-size:clamp(1.35rem,2.1vw,1.9rem);text-transform:uppercase;letter-spacing:-.01em;line-height:1.05}
 .coll-txt p{font-size:.72rem;letter-spacing:.2em;color:var(--pink);margin-top:8px;font-weight:800;text-transform:uppercase}
@@ -310,7 +310,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .coll-fx{position:absolute;inset:0;z-index:2;pointer-events:none}
 /* six unique hovers */
 .hv1:hover .coll-in img{transform:scale(1.14) rotate(2.2deg)}
-.hv2 .coll-fx{background:linear-gradient(0deg,rgba(246,182,208,.9),rgba(246,182,208,.1));clip-path:inset(100% 0 0 0);transition:clip-path .8s var(--ease)}
+.hv2 .coll-fx{background:linear-gradient(0deg,rgba(227,205,177,.9),rgba(227,205,177,.1));clip-path:inset(100% 0 0 0);transition:clip-path .8s var(--ease)}
 .hv2:hover .coll-fx{clip-path:inset(0 0 0 0)}
 .hv2:hover .coll-in img{transform:scale(1.08)}
 .hv3 .coll-fx{background:radial-gradient(260px circle at var(--px) var(--py),rgba(255,255,255,.4),transparent 60%);opacity:0;transition:opacity .4s}
@@ -320,7 +320,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .hv4 .coll-fx{inset:14px;border:2px solid var(--pink);border-radius:calc(var(--r) - 10px);opacity:0;transform:scale(1.08);transition:opacity .5s,transform .8s var(--ease)}
 .hv4:hover .coll-fx{opacity:1;transform:none}
 .hv4:hover .coll-in img{transform:scale(1.1);filter:saturate(1.25)}
-.hv5 .coll-fx{background:linear-gradient(90deg,transparent 40%,rgba(233,216,244,.92));transform:translateX(100%);transition:transform .8s var(--ease)}
+.hv5 .coll-fx{background:linear-gradient(90deg,transparent 40%,rgba(240,228,210,.92));transform:translateX(100%);transition:transform .8s var(--ease)}
 .hv5:hover .coll-fx{transform:none}
 .hv5:hover .coll-in img{transform:translateX(-5%) scale(1.14)}
 .hv6 .coll-in img{filter:grayscale(.55) contrast(1.02)}
@@ -331,21 +331,21 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* =====================================================================
    Product grid / cards
    ===================================================================== */
-.shop{background:linear-gradient(180deg,var(--white),#FBEFF6 60%,var(--white))}
+.shop{background:linear-gradient(180deg,var(--white),#F8F0E4 60%,var(--white))}
 .toolbar{display:grid;grid-template-columns:minmax(220px,340px) 1fr auto;gap:16px 24px;align-items:center;margin-bottom:18px}
 .shop .sec-head{margin-bottom:clamp(20px,2.5vw,32px)}
 .shop .result-line{margin-bottom:16px}
 .search-f{position:relative}
 .search-f svg{position:absolute;left:18px;top:50%;translate:0 -50%;color:var(--purple);width:20px;height:20px;pointer-events:none}
 .search-f input{width:100%;height:54px;border-radius:99px;border:2px solid var(--lav);background:#fff;padding:0 20px 0 50px;font-size:.95rem;transition:border-color .3s,box-shadow .3s}
-.search-f input:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 5px rgba(246,182,208,.45)}
+.search-f input:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 5px rgba(227,205,177,.45)}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
 .chip{padding:12px 18px;border-radius:99px;border:2px solid var(--lav);background:#fff;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;white-space:nowrap;transition:background-color .3s,color .3s,border-color .3s,transform .35s var(--ease)}
 .chip:hover{border-color:var(--purple);transform:translateY(-2px)}
 .chip[aria-pressed="true"]{background:var(--purple);color:#fff;border-color:var(--purple)}
 .sort{position:relative}
 .sort select{appearance:none;-webkit-appearance:none;height:54px;border-radius:99px;border:2px solid var(--lav);background:#fff;padding:0 48px 0 22px;font-weight:800;font-size:.8rem;letter-spacing:.06em;cursor:pointer;min-width:220px}
-.sort select:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 5px rgba(246,182,208,.45)}
+.sort select:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 5px rgba(227,205,177,.45)}
 .sort svg{position:absolute;right:18px;top:50%;translate:0 -50%;pointer-events:none;width:18px;height:18px;color:var(--purple)}
 .result-line{display:flex;justify-content:space-between;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--purple);margin-bottom:22px}
 .pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(16px,2vw,30px)}
@@ -356,7 +356,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pcell{min-width:0}
 .empty-res{grid-column:1/-1;text-align:center;padding:70px 20px;border-radius:var(--r);background:#fff;border:2px dashed var(--lav)}
 .empty-res h3{font-size:1.8rem;margin-bottom:10px}
-.empty-res p{margin-bottom:22px;color:rgba(40,19,47,.75)}
+.empty-res p{margin-bottom:22px;color:rgba(43,29,20,.75)}
 
 .pcard{position:relative;height:100%;display:flex;flex-direction:column;background:#fff;border-radius:var(--r);box-shadow:var(--shadow-s);overflow:hidden;transition:transform .6s var(--ease),box-shadow .6s}
 .pcard:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
@@ -367,14 +367,14 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pmedia .gloss{position:absolute;inset:0;pointer-events:none;z-index:1}
 .badges{position:absolute;left:14px;top:14px;z-index:3;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .b-disc{position:relative;overflow:hidden;background:var(--plum);color:#fff;padding:8px 14px;border-radius:99px;font-size:.82rem;font-weight:900;letter-spacing:.04em;animation:badgePulse 2.8s ease-in-out infinite}
-.b-disc::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(246,182,208,.7) 50%,transparent 70%);transform:translateX(-130%);animation:shine 3.6s ease-in-out infinite}
+.b-disc::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(227,205,177,.7) 50%,transparent 70%);transform:translateX(-130%);animation:shine 3.6s ease-in-out infinite}
 .b-offer{background:var(--pink);color:var(--plum);padding:6px 12px;border-radius:99px;font-size:.62rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
 .b-offer.ltd{background:#fff;border:2px solid var(--purple);padding:4px 10px;color:var(--purple)}
-.b-bundle{position:absolute;right:0;top:20px;z-index:3;background:linear-gradient(110deg,var(--purple),var(--purple-l));color:#fff;padding:9px 16px 9px 20px;border-radius:99px 0 0 99px;font-size:.66rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px;box-shadow:0 10px 22px -10px rgba(40,19,47,.7)}
+.b-bundle{position:absolute;right:0;top:20px;z-index:3;background:linear-gradient(110deg,var(--purple),var(--purple-l));color:#fff;padding:9px 16px 9px 20px;border-radius:99px 0 0 99px;font-size:.66rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px;box-shadow:0 10px 22px -10px rgba(43,29,20,.7)}
 .b-bundle svg{width:14px;height:14px}
 @keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @keyframes shine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
-.wish{position:absolute;right:14px;bottom:14px;z-index:4;width:46px;height:46px;border-radius:50%;background:rgba(255,249,252,.92);color:var(--plum);display:grid;place-items:center;box-shadow:var(--shadow-s);transition:transform .4s var(--ease),background-color .3s,color .3s}
+.wish{position:absolute;right:14px;bottom:14px;z-index:4;width:46px;height:46px;border-radius:50%;background:rgba(251,246,238,.92);color:var(--plum);display:grid;place-items:center;box-shadow:var(--shadow-s);transition:transform .4s var(--ease),background-color .3s,color .3s}
 .wish:hover{transform:scale(1.12)}
 .wish:active{transform:scale(.85)}
 .wish[aria-pressed="true"]{background:var(--purple);color:var(--pink)}
@@ -383,11 +383,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pbody{display:flex;flex-direction:column;flex:1;padding:16px 20px 18px;gap:4px}
 .pbrand{font-size:.68rem;letter-spacing:.22em;color:var(--purple-l);text-transform:uppercase;font-weight:800;min-height:1em}
 .pname{font-size:1.28rem;line-height:1.12;letter-spacing:-.01em}
-.pmeta{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(40,19,47,.6)}
-.pdesc{font-size:.9rem;line-height:1.5;color:rgba(40,19,47,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pmeta{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(43,29,20,.6)}
+.pdesc{font-size:.9rem;line-height:1.5;color:rgba(43,29,20,.8);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prices{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:auto;padding-top:12px}
 .now{font-size:1.45rem;font-weight:800;color:var(--purple);letter-spacing:-.01em}
-.was{font-size:.92rem;font-weight:700;color:rgba(40,19,47,.55);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--pink-d)}
+.was{font-size:.92rem;font-weight:700;color:rgba(43,29,20,.55);text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--pink-d)}
 .pct{font-size:.68rem;font-weight:900;letter-spacing:.1em;color:var(--plum);background:var(--pink);padding:4px 9px;border-radius:99px;text-transform:uppercase}
 .pbtns{display:flex;gap:10px;margin-top:10px}
 .pbtns .btn{padding:14px 16px;min-height:50px;font-size:.72rem;letter-spacing:.1em}
@@ -398,12 +398,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .hz-zoom:hover .pmedia img{transform:scale(1.12)}
 .hz-rotate:hover .pmedia img{transform:scale(1.14) rotate(-2.5deg)}
 .hz-slide:hover .pmedia img{transform:translateY(-5%) scale(1.1)}
-.hz-slide .pmedia .gloss{background:linear-gradient(0deg,rgba(81,36,95,.5),transparent 55%);opacity:0;transition:opacity .6s}
+.hz-slide .pmedia .gloss{background:linear-gradient(0deg,rgba(74,52,36,.5),transparent 55%);opacity:0;transition:opacity .6s}
 .hz-slide:hover .pmedia .gloss{opacity:1}
 .hz-tilt .pmedia{perspective:900px}
 .hz-tilt .pmedia img{transform-origin:center}
 .hz-tilt:hover .pmedia img{transform:scale(1.08) rotateY(5deg) rotateX(-2deg)}
-.hz-blur .pmedia .gloss{background:radial-gradient(circle at 50% 100%,rgba(246,182,208,.7),transparent 65%);opacity:0;transition:opacity .7s}
+.hz-blur .pmedia .gloss{background:radial-gradient(circle at 50% 100%,rgba(227,205,177,.7),transparent 65%);opacity:0;transition:opacity .7s}
 .hz-blur:hover .pmedia .gloss{opacity:1}
 .hz-blur:hover .pmedia img{transform:scale(1.07);filter:saturate(1.25) contrast(1.05)}
 .hz-shine .pmedia .gloss{background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);transition:transform 1.1s var(--ease)}
@@ -414,7 +414,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
    Best sellers carousel
    ===================================================================== */
 .best{background:var(--lav);overflow:clip}
-.best::before{content:'BEST SELLERS';position:absolute;left:-2vw;top:30px;font-weight:900;font-size:clamp(5rem,17vw,16rem);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(81,36,95,.12);white-space:nowrap;pointer-events:none}
+.best::before{content:'BEST SELLERS';position:absolute;left:-2vw;top:30px;font-weight:900;font-size:clamp(5rem,17vw,16rem);line-height:.8;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(74,52,36,.12);white-space:nowrap;pointer-events:none}
 .car-ctrl{display:flex;gap:10px;align-items:center}
 .car-ctrl .icon-btn{width:56px;height:56px;border:2px solid var(--purple);color:var(--purple)}
 .car-ctrl .icon-btn:hover{background:var(--purple);color:#fff}
@@ -422,18 +422,18 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .car{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:14px var(--pad) 40px;margin-inline:calc(var(--pad)*-1);scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:var(--pad);-webkit-overflow-scrolling:touch}
 .car::-webkit-scrollbar{display:none}
 .car>.pcell{flex:0 0 clamp(270px,26vw,350px);scroll-snap-align:start}
-.car-bar{height:4px;border-radius:4px;background:rgba(81,36,95,.18);overflow:hidden;margin-top:6px}
+.car-bar{height:4px;border-radius:4px;background:rgba(74,52,36,.18);overflow:hidden;margin-top:6px}
 .car-bar i{display:block;height:100%;width:30%;background:var(--purple);border-radius:4px;transform-origin:left;transition:transform .25s}
 
 /* =====================================================================
    Philosophy (dark)
    ===================================================================== */
 .dark{background:var(--plum);color:#fff}
-.phil{overflow:clip;background:radial-gradient(90% 70% at 100% 0,#51245F 0,transparent 60%),var(--plum)}
+.phil{overflow:clip;background:radial-gradient(90% 70% at 100% 0,#4A3424 0,transparent 60%),var(--plum)}
 .phil-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,100px);align-items:center}
 .phil-text{font-size:clamp(1.5rem,3vw,2.55rem);font-weight:800;line-height:1.22;letter-spacing:-.015em;margin:26px 0 38px}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.pillar{border-top:2px solid rgba(246,182,208,.5);padding-top:16px}
+.pillar{border-top:2px solid rgba(227,205,177,.5);padding-top:16px}
 .pillar b{display:block;font-size:1.05rem;font-weight:900;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
 .pillar p{font-size:.9rem;color:rgba(255,255,255,.78);line-height:1.5}
 .stats{display:flex;gap:clamp(24px,4vw,56px);margin-top:44px;flex-wrap:wrap}
@@ -450,8 +450,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* =====================================================================
    Bundles — layered 3D cards
    ===================================================================== */
-.bundles{background:linear-gradient(160deg,#FBE3EE 0,var(--lav) 55%,#F3E6FA 100%);overflow:clip}
-.bundles::after{content:'';position:absolute;width:60vmax;height:60vmax;right:-30vmax;top:-20vmax;border-radius:50%;background:radial-gradient(circle,rgba(246,182,208,.7),transparent 65%);pointer-events:none}
+.bundles{background:linear-gradient(160deg,#F3E6D6 0,var(--lav) 55%,#F4EBDD 100%);overflow:clip}
+.bundles::after{content:'';position:absolute;width:60vmax;height:60vmax;right:-30vmax;top:-20vmax;border-radius:50%;background:radial-gradient(circle,rgba(227,205,177,.7),transparent 65%);pointer-events:none}
 .bun-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(24px,5vw,80px);align-items:center;position:relative;z-index:1}
 .bun-list{display:flex;flex-direction:column;gap:14px;margin-top:34px}
 .bun-row{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:rgba(255,255,255,.75);border:2px solid transparent;border-radius:22px;padding:12px 16px 12px 12px;text-align:left;width:100%;transition:border-color .3s,transform .5s var(--ease),background-color .3s,box-shadow .4s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -465,7 +465,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .bun-save{display:inline-block;margin-top:6px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;background:var(--plum);color:var(--pink);padding:3px 10px;border-radius:99px;font-weight:900}
 .bun-price{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
 .bun-price b{display:block;font-size:1.15rem;font-weight:800;color:var(--purple)}
-.bun-price s{font-size:.8rem;color:rgba(40,19,47,.55)}
+.bun-price s{font-size:.8rem;color:rgba(43,29,20,.55)}
 .bun-stage{position:relative;height:clamp(440px,48vw,640px);perspective:1400px}
 .bun-3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .layer{position:absolute;width:56%;top:0;transform-style:preserve-3d;transition:transform 1s var(--ease),left 1s var(--ease),top 1s var(--ease),z-index 0s .35s,filter .8s;cursor:pointer;padding:0;text-align:left;display:block}
@@ -473,7 +473,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .layer[data-pos="0"]{left:-2%;top:12%;transform:translateZ(-120px) rotateY(20deg) rotateZ(-7deg);z-index:1;filter:saturate(.85) brightness(.95)}
 .layer[data-pos="1"]{left:22%;top:0;transform:translateZ(60px) rotateY(0) rotateZ(0);z-index:3}
 .layer[data-pos="2"]{left:46%;top:16%;transform:translateZ(-120px) rotateY(-20deg) rotateZ(7deg);z-index:2;filter:saturate(.85) brightness(.95)}
-.lcard{display:block;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 40px 70px -28px rgba(81,36,95,.65)}
+.lcard{display:block;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 40px 70px -28px rgba(74,52,36,.65)}
 .lcard img{width:100%;aspect-ratio:4/4.6;object-fit:cover}
 .lcard .lt{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px 16px;font-weight:900;font-size:.82rem;line-height:1.15}
 .lcard .lt b{color:var(--purple);white-space:nowrap}
@@ -486,7 +486,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
    ===================================================================== */
 .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px)}
 .why{position:relative;background:#fff;border:2px solid var(--lav);border-radius:var(--r);padding:30px 26px 32px;overflow:hidden;transition:transform .6s var(--ease),border-color .4s,box-shadow .5s}
-.why::before{content:'';position:absolute;inset:auto -30% -60% -30%;height:80%;background:radial-gradient(circle,rgba(246,182,208,.55),transparent 65%);opacity:0;transition:opacity .6s,transform .8s var(--ease);transform:translateY(30%)}
+.why::before{content:'';position:absolute;inset:auto -30% -60% -30%;height:80%;background:radial-gradient(circle,rgba(227,205,177,.55),transparent 65%);opacity:0;transition:opacity .6s,transform .8s var(--ease);transform:translateY(30%)}
 .why:hover{transform:translateY(-8px);border-color:var(--pink);box-shadow:var(--shadow)}
 .why:hover::before{opacity:1;transform:none}
 .why-ic{position:relative;width:68px;height:68px;border-radius:22px;background:var(--lav);color:var(--purple);display:grid;place-items:center;margin-bottom:24px}
@@ -495,7 +495,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 @keyframes icoIn{from{opacity:0;transform:scale(.3) rotate(-40deg)}to{opacity:1;transform:none}}
 .why-ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .why h3{position:relative;font-size:1.28rem;margin-bottom:10px;text-transform:uppercase;letter-spacing:-.005em}
-.why p{position:relative;font-size:.94rem;color:rgba(40,19,47,.78);line-height:1.55}
+.why p{position:relative;font-size:.94rem;color:rgba(43,29,20,.78);line-height:1.55}
 .why .num{position:absolute;right:20px;top:14px;font-size:3.4rem;font-weight:900;color:transparent;-webkit-text-stroke:2px var(--lav);line-height:1}
 
 /* =====================================================================
@@ -518,7 +518,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .t-sample{position:absolute;right:22px;top:22px;font-size:.58rem;letter-spacing:.14em;font-weight:900;background:var(--plum);color:var(--pink);padding:5px 10px;border-radius:99px;text-transform:uppercase}
 .t-ctrl{display:flex;align-items:center;gap:14px;margin-top:28px}
 .t-dots{display:flex;gap:8px}
-.t-dots button{width:12px;height:12px;border-radius:99px;background:rgba(81,36,95,.25);transition:width .5s var(--ease),background-color .3s;padding:0}
+.t-dots button{width:12px;height:12px;border-radius:99px;background:rgba(74,52,36,.25);transition:width .5s var(--ease),background-color .3s;padding:0}
 .t-dots button[aria-current="true"]{width:38px;background:var(--purple)}
 .t-ctrl .icon-btn{border:2px solid var(--purple);color:var(--purple);width:50px;height:50px}
 .t-ctrl .icon-btn:hover{background:var(--purple);color:#fff}
@@ -526,9 +526,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* =====================================================================
    Newsletter
    ===================================================================== */
-.news{position:relative;overflow:clip;color:#fff;text-align:center;background:linear-gradient(120deg,var(--plum),var(--purple),#A24A8B,var(--purple-l),var(--plum));background-size:400% 400%;animation:bgFlow 14s ease-in-out infinite}
+.news{position:relative;overflow:clip;color:#fff;text-align:center;background:linear-gradient(120deg,var(--plum),var(--purple),#8A6A48,var(--purple-l),var(--plum));background-size:400% 400%;animation:bgFlow 14s ease-in-out infinite}
 @keyframes bgFlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-.news .o{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(246,182,208,.35) 40%,transparent 70%);animation:floaty var(--t,9s) ease-in-out infinite}
+.news .o{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(227,205,177,.35) 40%,transparent 70%);animation:floaty var(--t,9s) ease-in-out infinite}
 .news .o1{width:220px;height:220px;left:-60px;top:12%}
 .news .o2{width:140px;height:140px;right:8%;top:10%;--t:7s}
 .news .o3{width:260px;height:260px;right:-80px;bottom:-60px;--t:11s}
@@ -537,7 +537,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .news .sec-title{margin-bottom:18px}
 .news p.sub{font-size:1.1rem;color:rgba(255,255,255,.88);margin-bottom:34px}
 .nl{display:flex;gap:10px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);padding:8px;border-radius:99px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);max-width:600px;margin-inline:auto;transition:border-color .3s,box-shadow .4s}
-.nl:focus-within{border-color:var(--pink);box-shadow:0 0 0 6px rgba(246,182,208,.25)}
+.nl:focus-within{border-color:var(--pink);box-shadow:0 0 0 6px rgba(227,205,177,.25)}
 .nl input{flex:1;min-width:0;background:transparent;border:0;padding:0 22px;font-size:1rem;color:#fff;height:54px}
 .nl input::placeholder{color:rgba(255,255,255,.75)}
 .nl input:focus{outline:0}
@@ -561,7 +561,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .soc{display:flex;gap:10px;margin-top:18px}
 .soc a{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.3);display:grid;place-items:center;font-weight:900;font-size:.8rem;transition:background-color .3s,transform .4s var(--ease)}
 .soc a:hover{background:var(--pink);color:var(--plum);transform:translateY(-4px)}
-.foot-big{font-weight:900;font-size:clamp(4rem,22vw,22rem);letter-spacing:.06em;line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:2px rgba(246,182,208,.22);margin:clamp(40px,6vw,90px) 0 10px;white-space:nowrap;user-select:none;overflow:hidden}
+.foot-big{font-weight:900;font-size:clamp(4rem,22vw,22rem);letter-spacing:.06em;line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:2px rgba(227,205,177,.22);margin:clamp(40px,6vw,90px) 0 10px;white-space:nowrap;user-select:none;overflow:hidden}
 .foot-bot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.16);padding-top:22px;font-size:.8rem;letter-spacing:.06em;color:rgba(255,255,255,.7)}
 
 /* back to top */
@@ -573,10 +573,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 /* =====================================================================
    Layers: scrim / drawer / modal / search / toast / curtain
    ===================================================================== */
-.scrim{position:fixed;inset:0;z-index:7400;background:rgba(40,19,47,.58);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .5s}
+.scrim{position:fixed;inset:0;z-index:7400;background:rgba(43,29,20,.58);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;pointer-events:none;transition:opacity .5s}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;right:0;height:100vh;height:100dvh;width:min(470px,100%);background:var(--white);z-index:7500;display:flex;flex-direction:column;transform:translateX(104%);visibility:hidden;
-  transition:transform .65s var(--ease),visibility 0s .65s;box-shadow:-30px 0 80px -30px rgba(40,19,47,.6);border-radius:30px 0 0 30px}
+  transition:transform .65s var(--ease),visibility 0s .65s;box-shadow:-30px 0 80px -30px rgba(43,29,20,.6);border-radius:30px 0 0 30px}
 .drawer.open{transform:none;visibility:visible;transition-delay:0s}
 .dr-head{display:flex;align-items:center;justify-content:space-between;padding:22px 24px;border-bottom:2px solid var(--lav)}
 .dr-head h2{font-size:1.5rem;text-transform:uppercase;display:flex;align-items:center;gap:12px}
@@ -589,7 +589,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .litem .sm{font-size:.66rem;letter-spacing:.16em;color:var(--purple-l);text-transform:uppercase}
 .litem .lp{display:flex;align-items:baseline;gap:8px;margin-top:4px}
 .litem .lp b{color:var(--purple);font-weight:800}
-.litem .lp s{font-size:.8rem;color:rgba(40,19,47,.5)}
+.litem .lp s{font-size:.8rem;color:rgba(43,29,20,.5)}
 .lrow{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:10px}
 .qty{display:inline-flex;align-items:center;border:2px solid var(--lav);border-radius:99px;background:#fff}
 .qty button{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--purple);transition:background-color .25s,transform .3s var(--ease)}
@@ -597,7 +597,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .qty button:active{transform:scale(.8)}
 .qty button svg{width:16px;height:16px}
 .qty output{min-width:30px;text-align:center;font-weight:900}
-.rm{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:rgba(40,19,47,.6);transition:background-color .25s,color .25s,transform .3s var(--ease)}
+.rm{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:rgba(43,29,20,.6);transition:background-color .25s,color .25s,transform .3s var(--ease)}
 .rm:hover{background:#FBE0E6;color:var(--err);transform:rotate(-8deg)}
 .line-total{white-space:nowrap;font-weight:900;color:var(--plum)}
 .stagger-in .litem{animation:itemIn .8s var(--ease) both;animation-delay:calc(var(--i)*80ms + 250ms)}
@@ -606,11 +606,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .tot.disc b{color:var(--ok)}
 .tot.final{font-size:1.2rem;margin:12px 0 4px;padding-top:12px;border-top:2px dashed var(--lav)}
 .tot.final b{font-size:1.6rem;color:var(--purple);font-weight:800}
-.fine{font-size:.74rem;color:rgba(40,19,47,.65);line-height:1.4;margin-bottom:14px}
+.fine{font-size:.74rem;color:rgba(43,29,20,.65);line-height:1.4;margin-bottom:14px}
 .empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px 10px}
 .empty svg.art{width:150px;height:150px;animation:floaty 5s ease-in-out infinite}
 .empty h3{font-size:1.5rem;text-transform:uppercase}
-.empty p{color:rgba(40,19,47,.7);max-width:280px;margin-bottom:8px}
+.empty p{color:rgba(43,29,20,.7);max-width:280px;margin-bottom:8px}
 .wfoot{display:flex;gap:10px}
 .wfoot .btn{flex:1}
 
@@ -635,12 +635,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .qv-act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .qv-act .btn{flex:1;min-width:150px}
 .qv-act .qty{height:54px}
-.qv-tot{font-size:.9rem;color:rgba(40,19,47,.75)}
+.qv-tot{font-size:.9rem;color:rgba(43,29,20,.75)}
 .qv-tot b{color:var(--purple);font-weight:900}
 .qv-go{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--purple);text-decoration:underline;text-underline-offset:4px;align-self:flex-start;margin-top:6px}
 
 /* search overlay */
-.search-ov{position:fixed;inset:0;z-index:7700;background:rgba(255,249,252,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow:auto;visibility:hidden;opacity:0;transform:translateY(-30px);transition:opacity .45s,transform .7s var(--ease),visibility 0s .7s}
+.search-ov{position:fixed;inset:0;z-index:7700;background:rgba(251,246,238,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow:auto;visibility:hidden;opacity:0;transform:translateY(-30px);transition:opacity .45s,transform .7s var(--ease),visibility 0s .7s}
 .search-ov.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
 .so-in{max-width:960px;margin:0 auto;padding:28px var(--pad) 60px}
 .so-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
@@ -656,7 +656,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .so-item h3{font-size:1.05rem}
 .so-item small{font-size:.66rem;letter-spacing:.16em;color:var(--purple-l);text-transform:uppercase}
 .so-item b{color:var(--purple);font-weight:800;white-space:nowrap}
-.so-note{font-size:.85rem;letter-spacing:.1em;color:rgba(40,19,47,.65);text-transform:uppercase}
+.so-note{font-size:.85rem;letter-spacing:.1em;color:rgba(43,29,20,.65);text-transform:uppercase}
 
 /* account */
 .acct{padding:clamp(24px,3.6vw,44px);max-width:640px}
@@ -664,19 +664,19 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .acct h3{font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--purple-l);margin:26px 0 12px}
 .ord{border:2px solid var(--lav);border-radius:18px;padding:14px 16px;margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .ord b{font-weight:900}
-.ord small{display:block;font-size:.72rem;color:rgba(40,19,47,.65);letter-spacing:.06em}
+.ord small{display:block;font-size:.72rem;color:rgba(43,29,20,.65);letter-spacing:.06em}
 .ord .st{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;background:var(--lav);color:var(--purple);padding:4px 10px;border-radius:99px;align-self:flex-start;font-weight:900}
 
 /* my orders: tracking */
 .ordc{border:2px solid var(--lav);border-radius:20px;padding:16px;margin-bottom:12px;background:#fff}
 .ordc-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
 .ordc-h b{font-weight:900}
-.ordc-h small{display:block;font-size:.72rem;color:rgba(40,19,47,.65);letter-spacing:.04em}
-.ordc-items{font-size:.84rem;color:rgba(40,19,47,.8);margin:10px 0 2px;line-height:1.45}
+.ordc-h small{display:block;font-size:.72rem;color:rgba(43,29,20,.65);letter-spacing:.04em}
+.ordc-items{font-size:.84rem;color:rgba(43,29,20,.8);margin:10px 0 2px;line-height:1.45}
 .pb{display:inline-block;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;font-weight:900;margin-top:6px}
 .pb.ok{background:#DDF3E5;color:var(--ok)}.pb.wait{background:#FFF1CC;color:#7A5200}.pb.mut{background:var(--lav);color:var(--purple)}
 .otl{display:flex;list-style:none;margin:16px 0 4px}
-.otl li{position:relative;flex:1;text-align:center;font-size:.64rem;letter-spacing:.04em;line-height:1.25;color:rgba(40,19,47,.5);padding-top:24px}
+.otl li{position:relative;flex:1;text-align:center;font-size:.64rem;letter-spacing:.04em;line-height:1.25;color:rgba(43,29,20,.5);padding-top:24px}
 .otl li i{position:absolute;left:50%;top:0;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#fff;border:3px solid var(--lav);z-index:1;transition:background-color .4s,border-color .4s}
 .otl li::before{content:'';position:absolute;top:8px;left:-50%;width:100%;height:3px;background:var(--lav)}
 .otl li:first-child::before{display:none}
@@ -691,11 +691,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .lnk.dng{color:var(--err)}
 .lnk{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--purple);text-decoration:underline;text-underline-offset:3px;padding:6px 4px;background:none}
 .nt{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--lav);border-radius:16px;padding:12px 14px;margin-bottom:8px;background:#fff}
-.nt.new{border-color:var(--pink);background:#FFF5FA}
+.nt.new{border-color:var(--pink);background:#FCF7EF}
 .nt-dot{width:10px;height:10px;border-radius:50%;background:var(--lav);flex:none;margin-top:6px}
 .nt.new .nt-dot{background:var(--purple-l)}
 .nt p{margin:0;font-size:.9rem;line-height:1.4}
-.nt small{display:block;font-size:.68rem;color:rgba(40,19,47,.6);margin-top:3px}
+.nt small{display:block;font-size:.68rem;color:rgba(43,29,20,.6);margin-top:3px}
 .efrm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .efrm .full{grid-column:1/-1}
 .efrm .fld input,.efrm .fld textarea{min-height:48px;padding:11px 14px;font-size:.95rem}
@@ -739,7 +739,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
    ===================================================================== */
 .co{position:fixed;inset:0;z-index:7000;background:var(--white);overflow:auto;visibility:hidden;opacity:0;transition:opacity .4s,visibility 0s .4s;overscroll-behavior:contain}
 .co.open{visibility:visible;opacity:1;transition-delay:0s}
-.co-top{position:sticky;top:0;z-index:5;background:rgba(255,249,252,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:2px solid var(--lav)}
+.co-top{position:sticky;top:0;z-index:5;background:rgba(251,246,238,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:2px solid var(--lav)}
 .co-top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
 .co-top .logo{color:var(--purple)}
 .back{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:900;color:var(--purple)}
@@ -747,7 +747,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .back:hover svg{transform:translateX(-5px)}
 .co-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,64px);padding-block:clamp(28px,5vw,64px) 120px;align-items:start}
 .co h1{font-size:clamp(2rem,4.5vw,3.4rem);text-transform:uppercase;margin-bottom:10px}
-.co .lead{color:rgba(40,19,47,.75);margin-bottom:30px}
+.co .lead{color:rgba(43,29,20,.75);margin-bottom:30px}
 .fs{border:0;margin-bottom:34px}
 .fs legend{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.1rem;text-transform:uppercase;margin-bottom:18px;letter-spacing:.02em}
 .fs legend b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--purple);color:var(--pink);font-size:.9rem}
@@ -757,7 +757,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .fld label{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:var(--purple)}
 .fld input,.fld textarea{width:100%;min-height:56px;border-radius:var(--r-s);border:2px solid var(--lav);background:#fff;padding:14px 18px;font-size:1rem;transition:border-color .3s,box-shadow .3s}
 .fld textarea{resize:vertical;min-height:100px}
-.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 5px rgba(246,182,208,.45)}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--purple);box-shadow:0 0 0 5px rgba(227,205,177,.45)}
 .fld.bad input,.fld.bad textarea{border-color:var(--err);background:#FFF5F5}
 .ferr{min-height:0;font-size:.8rem;color:var(--err);font-weight:800;display:none}
 .fld.bad .ferr{display:block}
@@ -767,10 +767,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .pay span.card{display:flex;flex-direction:column;gap:8px;height:100%;padding:18px 16px;border:2px solid var(--lav);border-radius:var(--r-s);background:#fff;transition:border-color .3s,background-color .3s,transform .5s var(--ease),box-shadow .4s}
 .pay span.card svg{width:28px;height:28px;color:var(--purple)}
 .pay span.card b{font-size:.95rem;font-weight:900;line-height:1.15}
-.pay span.card small{font-size:.74rem;color:rgba(40,19,47,.65);line-height:1.3}
+.pay span.card small{font-size:.74rem;color:rgba(43,29,20,.65);line-height:1.3}
 .pay span.card b,.pay span.card small{display:block}
 .pay input:hover+span.card{transform:translateY(-3px)}
-.pay input:checked+span.card{border-color:var(--purple);background:linear-gradient(160deg,#fff,var(--lav));box-shadow:0 0 0 4px rgba(246,182,208,.5)}
+.pay input:checked+span.card{border-color:var(--purple);background:linear-gradient(160deg,#fff,var(--lav));box-shadow:0 0 0 4px rgba(227,205,177,.5)}
 .pay input:focus-visible+span.card{outline:3px solid var(--pink-d);outline-offset:3px}
 .pay input:checked+span.card::after{content:'';position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--purple) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F6B6D0' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat}
 .pay-info{margin-top:14px;padding:16px 18px;border-radius:var(--r-s);background:var(--lav);font-size:.9rem;line-height:1.5;color:var(--plum);animation:itemIn .6s var(--ease)}
@@ -783,11 +783,11 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .s-item img{width:64px;height:78px;object-fit:cover;border-radius:12px}
 .s-item .th i{position:absolute;right:-8px;top:-8px;min-width:24px;height:24px;border-radius:99px;background:var(--purple);color:#fff;font-style:normal;font-size:.72rem;font-weight:900;display:grid;place-items:center;padding:0 6px}
 .s-item h3{font-size:.92rem;line-height:1.2}
-.s-item small{font-size:.7rem;color:rgba(40,19,47,.6);letter-spacing:.06em}
+.s-item small{font-size:.7rem;color:rgba(43,29,20,.6);letter-spacing:.06em}
 .s-item b{font-weight:800;color:var(--purple);white-space:nowrap}
 .summary .tots{margin-top:16px}
 .place{width:100%;margin-top:18px}
-.secure-note{font-size:.76rem;color:rgba(40,19,47,.65);margin-top:12px;text-align:center;line-height:1.4}
+.secure-note{font-size:.76rem;color:rgba(43,29,20,.65);margin-top:12px;text-align:center;line-height:1.4}
 .co-bar{display:none}
 .co-empty{text-align:center;padding:80px 0}
 @keyframes draw{to{stroke-dashoffset:0}}
@@ -1012,7 +1012,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
   .hdr-act .hide-m{display:none}
   .logo{font-size:1.38rem}.logo svg{width:28px;height:28px}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5200;background:rgba(40,19,47,.97);border-radius:99px;padding:6px;box-shadow:0 20px 50px -14px rgba(40,19,47,.8)}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5200;background:rgba(43,29,20,.97);border-radius:99px;padding:6px;box-shadow:0 20px 50px -14px rgba(43,29,20,.8)}
   .tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(255,255,255,.78);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:8px 0;border-radius:99px;min-height:50px;font-weight:800;transition:background-color .3s,color .3s}
   .tabbar button.on{background:var(--pink);color:var(--plum)}
   .tabbar svg.i{width:21px;height:21px}
@@ -1094,7 +1094,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   .pay span.card{flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
   .pay span.card>div{flex:1}
   .co-top .wrap{height:62px}
-  .co-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:2px solid var(--lav);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -14px 30px -18px rgba(40,19,47,.4)}
+  .co-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:2px solid var(--lav);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;gap:14px;box-shadow:0 -14px 30px -18px rgba(43,29,20,.4)}
   .co-bar small{display:block;font-size:.62rem;letter-spacing:.16em;color:var(--purple-l);text-transform:uppercase}
   .co-bar b{font-size:1.3rem;font-weight:800;color:var(--purple)}
   .co-bar .btn{flex:1;max-width:240px}
@@ -1124,7 +1124,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <!-- ===== SVG sprite: icons + gradients ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="gDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#F6B6D0"/><stop offset="1" stop-color="#9B4F96"/></linearGradient>
+    <linearGradient id="gDrop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#E3CDB1"/><stop offset="1" stop-color="#8D6B4A"/></linearGradient>
   </defs>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
@@ -1160,7 +1160,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="ld-in">
     <div class="ld-word" aria-hidden="true"><span style="--i:0">V</span><span style="--i:1">E</span><span style="--i:2">S</span><span style="--i:3">T</span><span style="--i:4">R</span><span style="--i:5">A</span></div>
     <div class="ld-bar"><i></i></div>
-    <div class="ld-tag">YOUR BEAUTY. YOUR RITUAL.</div>
+    <div class="ld-tag">WEAR YOUR SIGNATURE.</div>
   </div>
 </div>
 
@@ -1172,24 +1172,24 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <header class="hdr" id="hdr">
   <div class="ann" aria-hidden="true">
     <div class="ann-track">
-      <span>Special offers on selected bundles</span><span>All prices in EGP</span><span>Vodafone Cash · InstaPay · Cash on Delivery</span><span>Your beauty. Your ritual.</span>
-      <span>Special offers on selected bundles</span><span>All prices in EGP</span><span>Vodafone Cash · InstaPay · Cash on Delivery</span><span>Your beauty. Your ritual.</span>
+      <span>Special offers on selected gift sets</span><span>All prices in EGP</span><span>Vodafone Cash · InstaPay · Cash on Delivery</span><span>Wear your signature.</span>
+      <span>Special offers on selected gift sets</span><span>All prices in EGP</span><span>Vodafone Cash · InstaPay · Cash on Delivery</span><span>Wear your signature.</span>
     </div>
   </div>
   <div class="wrap hdr-row">
     <div class="hdr-l"><button class="icon-btn burger magnetic" data-action="menu" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg class="i"><use href="#i-menu"/></svg><span class="count" data-notif-count hidden>0</span></button></div>
     <a href="#home" class="logo" data-action="nav" data-nav="home" aria-label="VESTRA home">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#F6B6D0"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#E3CDB1"/></svg>
       <span>VESTRA</span>
     </a>
     <nav class="nav" aria-label="Primary">
       <a href="#home" data-action="nav" data-nav="home">Home</a>
       <a href="#shop" data-action="nav" data-nav="all">Shop All</a>
-      <a href="#shop" data-action="nav" data-nav="body">Body Care</a>
-      <a href="#shop" data-action="nav" data-nav="face">Face Care</a>
-      <a href="#shop" data-action="nav" data-nav="serums">Serums</a>
-      <a href="#shop" data-action="nav" data-nav="lip">Lip Care</a>
-      <a href="#bundles" data-action="nav" data-nav="bundles">Bundles</a>
+      <a href="#shop" data-action="nav" data-nav="women">Women</a>
+      <a href="#shop" data-action="nav" data-nav="men">Men</a>
+      <a href="#shop" data-action="nav" data-nav="unisex">Unisex</a>
+      <a href="#shop" data-action="nav" data-nav="oud">Oud &amp; Oriental</a>
+      <a href="#bundles" data-action="nav" data-nav="bundles">Gift Sets</a>
       <a href="#about" data-action="nav" data-nav="about">About Us</a>
     </nav>
     <div class="hdr-act">
@@ -1204,17 +1204,17 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <!-- ===== Mobile menu ===== -->
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
   <div class="mnav-top">
-    <span class="logo" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#F6B6D0"/></svg><span>VESTRA</span></span>
+    <span class="logo" style="color:#fff"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#E3CDB1"/></svg><span>VESTRA</span></span>
     <button class="icon-btn" data-action="menu-close" aria-label="Close menu"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <ul>
     <li><a href="#home" data-action="nav" data-nav="home" style="--i:0">Home <small>01</small></a></li>
     <li><a href="#shop" data-action="nav" data-nav="all" style="--i:1">Shop All <small>02</small></a></li>
-    <li><a href="#shop" data-action="nav" data-nav="body" style="--i:2">Body Care <small>03</small></a></li>
-    <li><a href="#shop" data-action="nav" data-nav="face" style="--i:3">Face Care <small>04</small></a></li>
-    <li><a href="#shop" data-action="nav" data-nav="serums" style="--i:4">Serums <small>05</small></a></li>
-    <li><a href="#shop" data-action="nav" data-nav="lip" style="--i:5">Lip Care <small>06</small></a></li>
-    <li><a href="#bundles" data-action="nav" data-nav="bundles" style="--i:6">Bundles <small>07</small></a></li>
+    <li><a href="#shop" data-action="nav" data-nav="women" style="--i:2">Women <small>03</small></a></li>
+    <li><a href="#shop" data-action="nav" data-nav="men" style="--i:3">Men <small>04</small></a></li>
+    <li><a href="#shop" data-action="nav" data-nav="unisex" style="--i:4">Unisex <small>05</small></a></li>
+    <li><a href="#shop" data-action="nav" data-nav="oud" style="--i:5">Oud &amp; Oriental <small>06</small></a></li>
+    <li><a href="#bundles" data-action="nav" data-nav="bundles" style="--i:6">Gift Sets <small>07</small></a></li>
     <li><a href="#about" data-action="nav" data-nav="about" style="--i:7">About Us <small>08</small></a></li>
   </ul>
   <div class="mnav-foot">
@@ -1229,12 +1229,12 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="hero-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i><i class="g3"></i><i class="beam"></i></div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow hr" style="--d:0">VESTRA · Beauty &amp; Skincare</span>
+      <span class="eyebrow hr" style="--d:0">VESTRA · Perfumes &amp; Fragrances</span>
       <h1 id="heroTitle">
-        <span class="mask l1"><span class="w" style="--d:120">Your</span><span class="w" style="--d:220">Beauty.</span></span>
-        <span class="mask l2"><span class="w" style="--d:380">Your</span><span class="w" style="--d:480">Ritual.</span></span>
+        <span class="mask l1"><span class="w" style="--d:120">Wear</span><span class="w" style="--d:220">Your</span></span>
+        <span class="mask l2"><span class="w" style="--d:380">Signature.</span></span>
       </h1>
-      <p class="hero-p hr" style="--d:650">Discover the beauty of self-care with carefully selected essentials designed to elevate your everyday routine.</p>
+      <p class="hero-p hr" style="--d:650">Discover carefully selected fragrances designed to make every day feel memorable. Find the scent that is unmistakably you.</p>
       <div class="hero-cta hr" style="--d:800">
         <a href="#shop" class="btn btn-pink magnetic" data-action="nav" data-nav="all">Shop Now <svg class="i go"><use href="#i-right"/></svg></a>
         <a href="#collections" class="btn btn-ghost magnetic" data-action="nav" data-nav="collections">Explore Collections</a>
@@ -1252,27 +1252,27 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
       <div class="hv-item capsule" data-depth="-30"><div class="hv-in hv" style="--d:1000"><span class="fl"></span></div></div>
       <div class="hv-item drop" data-depth="22"><div class="hv-in hv" style="--d:1200"><span class="fl"><svg viewBox="0 0 24 28"><path d="M12 1s9 9.500 9 16a9 9 0 0 1-18 0C3 10.500 12 1 12 1z"/></svg></span></div></div>
 
-      <div class="hv-item hv-card hv-arch" data-depth="12"><div class="hv-in hv" style="--d:400"><div class="fl hv-face"><button type="button" class="hv-btn" data-action="qv" data-id="p04" aria-label="Quick view The Ordinary Face Serum"><img src="product-04.jpg" width="736" height="1311" alt="The Ordinary face serum bottle encircled by a ribbon of liquid" fetchpriority="high"></button><span class="hv-tag">1,499 EGP</span></div></div></div>
-      <div class="hv-item hv-card hv-c1" data-depth="-22"><div class="hv-in hv" style="--d:650"><div class="fl hv-face"><button type="button" class="hv-btn" data-action="qv" data-id="p01" aria-label="Quick view Coconut Hand Cream"><img src="product-01.jpg" width="735" height="985" alt="Coconut Hand Cream bottle with a swirl of cream" fetchpriority="high"></button></div></div></div>
-      <div class="hv-item hv-card hv-c2" data-depth="28"><div class="hv-in hv" style="--d:800"><div class="fl hv-face"><button type="button" class="hv-btn" data-action="qv" data-id="p06" aria-label="Quick view Premier Cru Luxury Collection"><img src="product-06.jpg" width="736" height="730" alt="Premier Cru skincare collection in deep purple tones" fetchpriority="high"></button></div></div></div>
+      <div class="hv-item hv-card hv-arch" data-depth="12"><div class="hv-in hv" style="--d:400"><div class="fl hv-face"><button type="button" class="hv-btn" data-action="qv" data-id="p04" aria-label="Quick view Amber Nuit"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjFlM2NjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGNjMjliIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMzMuNzQiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjEuMSIgeT0iMzIxLjIiIHdpZHRoPSI5Mi44IiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMjk3LjkiIHk9IjE2MS43IiB3aWR0aD0iMTM5LjIiIGhlaWdodD0iMTU5LjUiIHJ4PSIxNy40IiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjI5Ny45IiB5PSIxNjEuNyIgd2lkdGg9IjM4Ljk3NiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNzkuMCIgeT0iMzcwLjUiIHdpZHRoPSIzNzcuMCIgaGVpZ2h0PSI0NDkuNSIgcng9IjQ5LjMiIGZpbGw9IiNjOThmNGEiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIyMDkuMTYiIHk9IjM5Ny40NyIgd2lkdGg9IjM3LjciIGhlaWdodD0iMzk1LjU2IiByeD0iMTguODUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyNTQuNCIgeT0iNTIzLjMzIiB3aWR0aD0iMjI2LjIiIGhlaWdodD0iMTYxLjgyIiByeD0iOC43IiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSIzNjcuNSIgeT0iNTgxLjc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYxNy43MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5BTUJFUiBOVUlUPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPlVOSVNFWDwvdGV4dD48L3N2Zz4=" width="735" height="985" alt="Amber Nuit fragrance bottle" fetchpriority="high"></button><span class="hv-tag">1,499 EGP</span></div></div></div>
+      <div class="hv-item hv-card hv-c1" data-depth="-22"><div class="hv-in hv" style="--d:650"><div class="fl hv-face"><button type="button" class="hv-btn" data-action="qv" data-id="p01" aria-label="Quick view Rose Éclat Eau de Parfum"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjNlNmQ2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTNjZGIxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMjQuNzUiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMTYuNzUiIHk9IjMzNS43IiB3aWR0aD0iMTAxLjUiIGhlaWdodD0iNTguMCIgZmlsbD0iI2I4OWE3NCIvPgo8cmVjdCB4PSIyOTEuMzc1IiB5PSIxNzYuMiIgd2lkdGg9IjE1Mi4yNSIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiM0YTM0MjQiLz4KPHJlY3QgeD0iMjkxLjM3NSIgeT0iMTc2LjIiIHdpZHRoPSI0Mi42MyIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxODYuMjUiIHk9IjM4NS4wIiB3aWR0aD0iMzYyLjUiIGhlaWdodD0iNDM1LjAiIHJ4PSIxNzQuMCIgZmlsbD0iI2U4YzRjMCIgb3BhY2l0eT0iLjkzIi8+CjxyZWN0IHg9IjIxNS4yNSIgeT0iNDExLjEiIHdpZHRoPSIzNi4yNSIgaGVpZ2h0PSIzODIuOCIgcng9IjE4LjEyNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjI1OC43NSIgeT0iNTMyLjkiIHdpZHRoPSIyMTcuNSIgaGVpZ2h0PSIxNTYuNiIgcng9IjguNyIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMzY3LjUiIHk9IjU4OS40NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYyNC4yNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjAuMyIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiM3YTVhM2YiPlJPU0Ugw4lDTEFUPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPkVBVSBERSBQQVJGVU08L3RleHQ+PC9zdmc+" width="735" height="985" alt="Rose Éclat Eau de Parfum bottle" fetchpriority="high"></button></div></div></div>
+      <div class="hv-item hv-card hv-c2" data-depth="28"><div class="hv-in hv" style="--d:800"><div class="fl hv-face"><button type="button" class="hv-btn" data-action="qv" data-id="p06" aria-label="Quick view Signature Gift Collection"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWFkOWJmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2RiMDhhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMjUwIiBjeT0iODI4IiByeD0iMTA1LjQiIHJ5PSIxOC4wIiBmaWxsPSIjMmIxZDE0IiBvcGFjaXR5PSIuMTgiLz4KPHJlY3QgeD0iMjIyLjAiIHk9IjM2Ni4wIiB3aWR0aD0iNTYuMCIgaGVpZ2h0PSI0MC4wIiBmaWxsPSIjYjg5YTc0Ii8+CjxyZWN0IHg9IjIwOC4wIiB5PSIyNTYuMCIgd2lkdGg9Ijg0LjAiIGhlaWdodD0iMTEwLjAiIHJ4PSIxMi4wIiBmaWxsPSIjNGEzNDI0Ii8+CjxyZWN0IHg9IjIwOC4wIiB5PSIyNTYuMCIgd2lkdGg9IjIzLjUyMDAwMDAwMDAwMDAwMyIgaGVpZ2h0PSIxMTAuMCIgcng9IjEyLjAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNjUuMCIgeT0iNDAwLjAiIHdpZHRoPSIxNzAuMCIgaGVpZ2h0PSI0MjAuMCIgcng9IjI4LjAiIGZpbGw9IiNlMmM5YTAiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIxNzguNiIgeT0iNDI1LjIiIHdpZHRoPSIxNy4wIiBoZWlnaHQ9IjM2OS42IiByeD0iOC41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMTk5LjAiIHk9IjU0Mi44IiB3aWR0aD0iMTAyLjAiIGhlaWdodD0iMTUxLjIiIHJ4PSI2LjAiIGZpbGw9IiNmYmY2ZWUiIG9wYWNpdHk9Ii45MiIvPjx0ZXh0IHg9IjI1MCIgeT0iNjI2LjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE2LjAiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+PC9nPjxnPgo8ZWxsaXBzZSBjeD0iNDkwIiBjeT0iODI4IiByeD0iMTA1LjQiIHJ5PSIxOC4wIiBmaWxsPSIjMmIxZDE0IiBvcGFjaXR5PSIuMTgiLz4KPHJlY3QgeD0iNDYyLjAiIHk9IjM2Ni4wIiB3aWR0aD0iNTYuMCIgaGVpZ2h0PSI0MC4wIiBmaWxsPSIjYjg5YTc0Ii8+CjxyZWN0IHg9IjQ0OC4wIiB5PSIyNTYuMCIgd2lkdGg9Ijg0LjAiIGhlaWdodD0iMTEwLjAiIHJ4PSIxMi4wIiBmaWxsPSIjNGEzNDI0Ii8+CjxyZWN0IHg9IjQ0OC4wIiB5PSIyNTYuMCIgd2lkdGg9IjIzLjUyMDAwMDAwMDAwMDAwMyIgaGVpZ2h0PSIxMTAuMCIgcng9IjEyLjAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSI0MDUuMCIgeT0iNDAwLjAiIHdpZHRoPSIxNzAuMCIgaGVpZ2h0PSI0MjAuMCIgcng9IjI4LjAiIGZpbGw9IiNjZmFlODUiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSI0MTguNiIgeT0iNDI1LjIiIHdpZHRoPSIxNy4wIiBoZWlnaHQ9IjM2OS42IiByeD0iOC41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iNDM5LjAiIHk9IjU0Mi44IiB3aWR0aD0iMTAyLjAiIGhlaWdodD0iMTUxLjIiIHJ4PSI2LjAiIGZpbGw9IiNmYmY2ZWUiIG9wYWNpdHk9Ii45MiIvPjx0ZXh0IHg9IjQ5MCIgeT0iNjI2LjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE2LjAiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+PC9nPjx0ZXh0IHg9IjM2Ny41IiB5PSI5NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iNiIgZmlsbD0iIzdhNWEzZiI+R0lGVCBDT0xMRUNUSU9OPC90ZXh0Pjwvc3ZnPg==" width="735" height="985" alt="Signature Gift Collection" fetchpriority="high"></button></div></div></div>
 
       <div class="hv-item spin-badge" data-depth="-14"><div class="hv-in hv" style="--d:1200">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="rgba(40,19,47,.55)" stroke="rgba(246,182,208,.6)"/><text><textPath href="#circ">SPECIAL OFFERS • BUNDLE &amp; SAVE • LIMITED OFFER •</textPath></text></svg>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="rgba(43,29,20,.55)" stroke="rgba(227,205,177,.6)"/><text><textPath href="#circ">SPECIAL OFFERS • BUNDLE &amp; SAVE • LIMITED OFFER •</textPath></text></svg>
         <b><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></b>
       </div></div>
     </div>
   </div>
   <div class="scroll-cue" aria-hidden="true">SCROLL<i></i></div>
   <div class="hero-wave" aria-hidden="true">
-    <svg class="w2" viewBox="0 0 2880 160" preserveAspectRatio="none"><path fill="#E9D8F4" d="M0 70C240 20 480 20 720 70s480 50 720 0c240-50 480-50 720 0s480 50 720 0V160H0z"/></svg>
-    <svg class="w1" viewBox="0 0 2880 160" preserveAspectRatio="none"><path fill="#FFF9FC" d="M0 100C240 60 480 60 720 100s480 40 720 0c240-40 480-40 720 0s480 40 720 0V160H0z"/></svg>
+    <svg class="w2" viewBox="0 0 2880 160" preserveAspectRatio="none"><path fill="#F0E4D2" d="M0 70C240 20 480 20 720 70s480 50 720 0c240-50 480-50 720 0s480 50 720 0V160H0z"/></svg>
+    <svg class="w1" viewBox="0 0 2880 160" preserveAspectRatio="none"><path fill="#FBF6EE" d="M0 100C240 60 480 60 720 100s480 40 720 0c240-40 480-40 720 0s480 40 720 0V160H0z"/></svg>
   </div>
 </section>
 
 <div class="band" aria-hidden="true">
   <div class="band-track">
-    <span>Special Offers</span><span>Bundle &amp; Save</span><span>Body Care</span><span>Face Care</span><span>Serums</span><span>Lip Care</span><span>Your Beauty. Your Ritual.</span>
-    <span>Special Offers</span><span>Bundle &amp; Save</span><span>Body Care</span><span>Face Care</span><span>Serums</span><span>Lip Care</span><span>Your Beauty. Your Ritual.</span>
+    <span>Special Offers</span><span>Bundle &amp; Save</span><span>Women</span><span>Men</span><span>Unisex</span><span>Oud &amp; Oriental</span><span>Wear Your Signature.</span>
+    <span>Special Offers</span><span>Bundle &amp; Save</span><span>Women</span><span>Men</span><span>Unisex</span><span>Oud &amp; Oriental</span><span>Wear Your Signature.</span>
   </div>
 </div>
 
@@ -1286,7 +1286,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
         <span class="kicker rv" data-rv="left"><b>01</b> Collections</span>
         <h2 class="sec-title" id="collTitle"><span class="tm"><span class="rv" data-rv="mask">Shop by</span></span><span class="tm"><span class="rv" data-rv="mask" style="--d:120"><em>Collection</em></span></span></h2>
       </div>
-      <p class="sec-sub rv" data-rv="blur" style="--d:250">Six edits, one ritual. Tap a collection to jump straight to the products inside.</p>
+      <p class="sec-sub rv" data-rv="blur" style="--d:250">Five edits, one signature. Tap a collection to jump straight to the products inside.</p>
     </div>
     <div class="coll-grid" id="collGrid"></div>
   </div>
@@ -1298,7 +1298,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
     <div class="sec-head">
       <div>
         <span class="kicker rv" data-rv="left"><b>02</b> Featured Products</span>
-        <h2 class="sec-title" id="shopTitle"><span class="tm"><span class="rv" data-rv="mask">Featured</span></span><span class="tm"><span class="rv" data-rv="mask" style="--d:120"><em>Essentials</em></span></span></h2>
+        <h2 class="sec-title" id="shopTitle"><span class="tm"><span class="rv" data-rv="mask">Featured</span></span><span class="tm"><span class="rv" data-rv="mask" style="--d:120"><em>Fragrances</em></span></span></h2>
       </div>
       <p class="sec-sub rv" data-rv="blur" style="--d:250">Search, filter and sort the whole VESTRA edit. Every price is shown in EGP with the reference price struck through.</p>
     </div>
@@ -1340,20 +1340,20 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <section class="sec dark phil" id="about" aria-labelledby="philTitle">
   <div class="wrap phil-grid">
     <div>
-      <span class="kicker rv" data-rv="left"><b>04</b> Beauty Philosophy</span>
-      <h2 class="sec-title" id="philTitle"><span class="tm"><span class="rv" data-rv="mask">Beauty is a</span></span><span class="tm"><span class="rv" data-rv="mask" style="--d:120"><em>daily ritual</em></span></span></h2>
-      <p class="phil-text scrub-words" id="philText">Beauty is not a routine you rush. It is a ritual you return to: a quiet moment, a carefully chosen essential, a little more care for yourself every single day. At VESTRA we curate skincare and beauty pieces that turn the everyday into something you look forward to.</p>
+      <span class="kicker rv" data-rv="left"><b>04</b> Fragrance Philosophy</span>
+      <h2 class="sec-title" id="philTitle"><span class="tm"><span class="rv" data-rv="mask">A scent is a</span></span><span class="tm"><span class="rv" data-rv="mask" style="--d:120"><em>signature</em></span></span></h2>
+      <p class="phil-text scrub-words" id="philText">A fragrance is not something you simply put on. It is how you are remembered: a quiet first note, a warm trail left behind, a signature that is only yours. At VESTRA we curate perfumes that turn the everyday into something you look forward to.</p>
       <div class="pillars">
-        <div class="pillar rv" data-rv="up"><b>Curated</b><p>Every essential is chosen to earn its place on your shelf.</p></div>
-        <div class="pillar rv" data-rv="up" style="--d:120"><b>Ritual</b><p>Small, mindful steps that make self-care feel like a pleasure.</p></div>
-        <div class="pillar rv" data-rv="up" style="--d:240"><b>Care</b><p>Clear details, honest prices and bundles that reward you.</p></div>
+        <div class="pillar rv" data-rv="up"><b>Curated</b><p>Every fragrance is chosen to earn its place on your shelf.</p></div>
+        <div class="pillar rv" data-rv="up" style="--d:120"><b>Signature</b><p>Notes that settle into your skin and become unmistakably yours.</p></div>
+        <div class="pillar rv" data-rv="up" style="--d:240"><b>Care</b><p>Clear details, honest prices and gift sets that reward you.</p></div>
       </div>
       <div class="stats" id="stats"></div>
     </div>
     <div class="phil-vis rv" data-rv="scale">
       <span class="pv-ring" aria-hidden="true"></span>
-      <div class="pv pv1"><img data-speed="-8" src="product-03.jpg" width="736" height="1308" alt="Sulfur 10% Powder-to-Cream Concentrate bottle between two glossy spheres" loading="lazy" decoding="async"></div>
-      <div class="pv pv2"><img data-speed="10" src="product-02.jpg" width="736" height="1109" alt="Two coconut lip sleeping masks with a caramel drip" loading="lazy" decoding="async"></div>
+      <div class="pv pv1"><img data-speed="-8" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTZkOWM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2RiNTk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMzMuNzQiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjEuMSIgeT0iMzIxLjIiIHdpZHRoPSI5Mi44IiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMjk3LjkiIHk9IjE2MS43IiB3aWR0aD0iMTM5LjIiIGhlaWdodD0iMTU5LjUiIHJ4PSIxNy40IiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjI5Ny45IiB5PSIxNjEuNyIgd2lkdGg9IjM4Ljk3NiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNzkuMCIgeT0iMzcwLjUiIHdpZHRoPSIzNzcuMCIgaGVpZ2h0PSI0NDkuNSIgcng9IjQ5LjMiIGZpbGw9IiM0ZjYxNzMiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIyMDkuMTYiIHk9IjM5Ny40NyIgd2lkdGg9IjM3LjciIGhlaWdodD0iMzk1LjU2IiByeD0iMTguODUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyNTQuNCIgeT0iNTIzLjMzIiB3aWR0aD0iMjI2LjIiIGhlaWdodD0iMTYxLjgyIiByeD0iOC43IiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSIzNjcuNSIgeT0iNTgxLjc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYxNy43MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5OT0lSIFbDiVRJVkVSPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPlBPVVIgSE9NTUU8L3RleHQ+PC9zdmc+" width="735" height="985" alt="Noir Vétiver Pour Homme bottle" loading="lazy" decoding="async"></div>
+      <div class="pv pv2"><img data-speed="10" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDhiZjlkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjg5YTc0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIxNTIuODMiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjYuOSIgeT0iMTYxLjciIHdpZHRoPSI4MS4yIiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMzA2LjYiIHk9IjIuMTk5OTk5OTk5OTk5OTg4NiIgd2lkdGg9IjEyMS44MDAwMDAwMDAwMDAwMSIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNjOWE1N2IiLz4KPHJlY3QgeD0iMzA2LjYiIHk9IjIuMTk5OTk5OTk5OTk5OTg4NiIgd2lkdGg9IjM0LjEwNDAwMDAwMDAwMDAwNiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIyNDQuMjUiIHk9IjIxMS4wIiB3aWR0aD0iMjQ2LjUiIGhlaWdodD0iNjA5LjAiIHJ4PSI0MC42IiBmaWxsPSIjM2EyYTFlIiBvcGFjaXR5PSIuOTMiLz4KPHJlY3QgeD0iMjYzLjk3IiB5PSIyNDcuNTQiIHdpZHRoPSIyNC42NTAwMDAwMDAwMDAwMDIiIGhlaWdodD0iNTM1LjkyIiByeD0iMTIuMzI1MDAwMDAwMDAwMDAxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMjkzLjU1IiB5PSI0MTguMDYiIHdpZHRoPSIxNDcuOSIgaGVpZ2h0PSIyMTkuMjM5OTk5OTk5OTk5OTgiIHJ4PSI4LjciIGZpbGw9IiNmYmY2ZWUiIG9wYWNpdHk9Ii45MiIvPjx0ZXh0IHg9IjM2Ny41IiB5PSI0OTcuMjI5OTk5OTk5OTk5OTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM0LjgiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+Cjx0ZXh0IHg9IjM2Ny41IiB5PSI1NDUuOTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5PVUQgUk9ZQUxFPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPklOVEVOU0U8L3RleHQ+PC9zdmc+" width="735" height="985" alt="Oud Royale Intense bottle" loading="lazy" decoding="async"></div>
       <span class="pv-dot sph hv-item" aria-hidden="true"><span class="fl" style="display:block;width:100%;height:100%;border-radius:50%"></span></span>
     </div>
   </div>
@@ -1363,9 +1363,9 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <section class="sec bundles" id="bundles" aria-labelledby="bunTitle">
   <div class="wrap bun-grid">
     <div>
-      <span class="kicker rv" data-rv="left"><b>05</b> Bundle &amp; Save</span>
+      <span class="kicker rv" data-rv="left"><b>05</b> Gift Sets &amp; Save</span>
       <h2 class="sec-title" id="bunTitle"><span class="tm"><span class="rv" data-rv="mask">Bundle</span></span><span class="tm"><span class="rv" data-rv="mask" style="--d:120"><em>&amp; Save</em></span></span></h2>
-      <p class="sec-sub rv" data-rv="blur" style="margin-top:18px;max-width:520px">Complete sets, priced below their reference price. Tap a bundle to bring it to the front.</p>
+      <p class="sec-sub rv" data-rv="blur" style="margin-top:18px;max-width:520px">Complete gift sets, priced below their reference price. Tap a set to bring it to the front.</p>
       <div class="bun-list" id="bunList"></div>
     </div>
     <div class="bun-stage rv" data-rv="tilt" id="bunStage"><div class="bun-3d" id="bun3d"></div></div>
@@ -1380,13 +1380,13 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
         <span class="kicker rv" data-rv="left"><b>06</b> Why VESTRA</span>
         <h2 class="sec-title" id="whyTitle"><span class="tm"><span class="rv" data-rv="mask">Why choose</span></span><span class="tm"><span class="rv" data-rv="mask" style="--d:120"><em>VESTRA</em></span></span></h2>
       </div>
-      <p class="sec-sub rv" data-rv="blur" style="--d:250">A calmer, clearer way to shop for beauty and skincare.</p>
+      <p class="sec-sub rv" data-rv="blur" style="--d:250">A calmer, clearer way to shop for perfume.</p>
     </div>
     <div class="why-grid">
-      <article class="why rv" data-rv="flip"><span class="num" aria-hidden="true">01</span><div class="why-ic"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></div><h3>Curated Essentials</h3><p>A focused edit of body, face, serum and lip care, chosen to keep your routine simple and enjoyable.</p></article>
-      <article class="why rv" data-rv="flip" style="--d:120"><span class="num" aria-hidden="true">02</span><div class="why-ic"><svg viewBox="0 0 24 24"><use href="#i-gift"/></svg></div><h3>Bundles That Save</h3><p>Complete sets priced below their reference price, so building a ritual feels rewarding.</p></article>
+      <article class="why rv" data-rv="flip"><span class="num" aria-hidden="true">01</span><div class="why-ic"><svg viewBox="0 0 24 24"><use href="#i-sparkles"/></svg></div><h3>Curated Essentials</h3><p>A focused edit of women's, men's, unisex and oud fragrances, chosen to help you find your signature scent.</p></article>
+      <article class="why rv" data-rv="flip" style="--d:120"><span class="num" aria-hidden="true">02</span><div class="why-ic"><svg viewBox="0 0 24 24"><use href="#i-gift"/></svg></div><h3>Sets That Save</h3><p>Gift sets and discovery sets priced below their reference price, so finding your scent feels rewarding.</p></article>
       <article class="why rv" data-rv="flip" style="--d:240"><span class="num" aria-hidden="true">03</span><div class="why-ic"><svg viewBox="0 0 24 24"><use href="#i-card"/></svg></div><h3>Pay Your Way</h3><p>Vodafone Cash, InstaPay or Cash on Delivery. Choose what works best for you at checkout.</p></article>
-      <article class="why rv" data-rv="flip" style="--d:360"><span class="num" aria-hidden="true">04</span><div class="why-ic"><svg viewBox="0 0 24 24"><use href="#i-droplet"/></svg></div><h3>Clear Details</h3><p>Plain-language descriptions and EGP pricing, with the reference price shown right beside the offer.</p></article>
+      <article class="why rv" data-rv="flip" style="--d:360"><span class="num" aria-hidden="true">04</span><div class="why-ic"><svg viewBox="0 0 24 24"><use href="#i-droplet"/></svg></div><h3>Clear Details</h3><p>Plain-language scent descriptions and EGP pricing, with the reference price shown right beside the offer.</p></article>
     </div>
   </div>
 </section>
@@ -1396,8 +1396,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <span class="o o1" aria-hidden="true"></span><span class="o o2" aria-hidden="true"></span><span class="o o3" aria-hidden="true"></span><span class="o o4" aria-hidden="true"></span>
   <div class="wrap news-in">
     <span class="kicker rv" data-rv="drop" style="color:var(--pink)"><b style="background:var(--pink);color:var(--plum)">07</b> Newsletter</span>
-    <h2 class="sec-title rv" data-rv="blur" id="newsTitle">Join the ritual</h2>
-    <p class="sub rv" data-rv="blur" style="--d:150">Be the first to hear about new bundles and special offers.</p>
+    <h2 class="sec-title rv" data-rv="blur" id="newsTitle">Join the list</h2>
+    <p class="sub rv" data-rv="blur" style="--d:150">Be the first to hear about new scents, gift sets and special offers.</p>
     <form class="nl rv" data-rv="scale" style="--d:250" id="nlForm" novalidate>
       <label class="sr" for="nlEmail">Email address</label>
       <input id="nlEmail" type="email" name="email" placeholder="Your email address" autocomplete="email" inputmode="email" required>
@@ -1413,19 +1413,19 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="wrap">
     <div class="foot-grid">
       <div class="rv" data-rv="up">
-        <a href="#home" class="logo" data-action="nav" data-nav="home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#F6B6D0"/></svg><span>VESTRA</span></a>
-        <p>Premium beauty and skincare, thoughtfully curated for your everyday ritual.</p>
+        <a href="#home" class="logo" data-action="nav" data-nav="home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#E3CDB1"/></svg><span>VESTRA</span></a>
+        <p>Premium perfumes and fragrances, thoughtfully curated for your signature scent.</p>
         <div class="soc" id="soc"></div>
       </div>
       <nav class="rv" data-rv="up" style="--d:100" aria-label="Shop links">
         <h4>Shop</h4>
         <ul>
           <li><a href="#shop" data-action="nav" data-nav="all">Shop All</a></li>
-          <li><a href="#shop" data-action="nav" data-nav="body">Body Care</a></li>
-          <li><a href="#shop" data-action="nav" data-nav="face">Face Care</a></li>
-          <li><a href="#shop" data-action="nav" data-nav="serums">Serums &amp; Treatments</a></li>
-          <li><a href="#shop" data-action="nav" data-nav="lip">Lip Care</a></li>
-          <li><a href="#bundles" data-action="nav" data-nav="bundles">Bundles</a></li>
+          <li><a href="#shop" data-action="nav" data-nav="women">Women</a></li>
+          <li><a href="#shop" data-action="nav" data-nav="men">Men</a></li>
+          <li><a href="#shop" data-action="nav" data-nav="unisex">Unisex</a></li>
+          <li><a href="#shop" data-action="nav" data-nav="oud">Oud &amp; Oriental</a></li>
+          <li><a href="#bundles" data-action="nav" data-nav="bundles">Gift Sets</a></li>
         </ul>
       </nav>
       <nav class="rv" data-rv="up" style="--d:200" aria-label="Company links">
@@ -1448,7 +1448,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
       </div>
     </div>
     <div class="foot-big rv" data-rv="blur" aria-hidden="true">VESTRA</div>
-    <div class="foot-bot"><span>© <span id="yr">2026</span> VESTRA. All rights reserved.</span><span>Your Beauty. Your Ritual.</span></div>
+    <div class="foot-bot"><span>© <span id="yr">2026</span> VESTRA. All rights reserved.</span><span>Wear Your Signature.</span></div>
   </div>
 </footer>
 
@@ -1488,7 +1488,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 <!-- Search overlay -->
 <div class="search-ov" id="searchOv" role="dialog" aria-modal="true" aria-label="Search products" aria-hidden="true">
   <div class="so-in">
-    <div class="so-top"><span class="logo" style="color:var(--purple)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#F6B6D0"/></svg><span>VESTRA</span></span><button class="icon-btn" data-action="close-layer" aria-label="Close search"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="so-top"><span class="logo" style="color:var(--purple)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#E3CDB1"/></svg><span>VESTRA</span></span><button class="icon-btn" data-action="close-layer" aria-label="Close search"><svg class="i"><use href="#i-x"/></svg></button></div>
     <div class="so-field"><svg class="i"><use href="#i-search"/></svg><label class="sr" for="soInput">Search</label><input id="soInput" type="search" placeholder="Search VESTRA" autocomplete="off" enterkeyhint="search"></div>
     <div class="so-sugg" id="soSugg"></div>
     <p class="so-note" id="soNote"></p>
@@ -1538,7 +1538,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
   <div class="co-bar" id="coBar"><div><small>Total</small><b id="coBarTot">0 EGP</b></div><button class="btn btn-primary" type="submit" form="checkoutForm" data-place>Place order</button></div>
 </section>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VESTRA","slogan":"Your Beauty. Your Ritual.","description":"Premium beauty and skincare."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"VESTRA","slogan":"Wear Your Signature.","description":"Premium perfumes and fragrances."}</script>
 <!-- GSAP + ScrollTrigger (CDN). The site works fully without them; they add parallax, scrubbed 3D and counters. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -1556,7 +1556,7 @@ const CONFIG = {
   // JSONBin connection, called straight from this page (single-file setup).
   // WARNING: anything in this file is PUBLIC. Anyone can read the key below. Use a restricted JSONBin ACCESS KEY
   // (read + update on this bin only, no create/delete) instead of the Master Key, and keep backups of the bin.
-  jsonbin: { binId: '6b0bcde39ae09061bb87b502', key: '$2a$10$hdibGS3aF6EUf0BzXH8FQ.Rnqpr7/sWUEhXdLF3oz1ZvqMrqIS9rm', keyType: 'X-Master-Key' }, // keyType: 'X-Access-Key' or 'X-Master-Key'
+  jsonbin: { binId: '', key: '', keyType: 'X-Master-Key' }, // keyType: 'X-Access-Key' or 'X-Master-Key'
   // Pushover alert sent straight from this page (single-file setup). NOTE: anything in this file is publicly visible.
   pushover: { token: 'abdz178d3h7m9f5hu4fziinkh6x831', user: 'upxtn4zbvs28qawykezh1fycb1qfzy', url: 'https://api.pushover.net/1/messages.json' },
   newsletterEndpoint: '',     // e.g. 'https://your-server.com/api/subscribe' (receives {email})
@@ -1576,142 +1576,115 @@ const CONFIG = {
    ===================================================================== */
 let PRODUCTS = [
   {
-    id: 'p01', name: 'Coconut Hand Cream', brand: '',
-    collectionLabel: 'BODY CARE', collections: ['body'],
-    size: '400ml', type: '', isBundle: false,
-    desc: 'Indulge your hands in a rich coconut-inspired moisturizing experience. Helps soften dry hands and leaves skin feeling smooth and nourished.',
-    price: 349, compareAt: 449,
-    image: 'product-01.jpg', w: 735, h: 985, pos: '50% 50%',
-    alt: 'Coconut Hand Cream 400ml pump bottle surrounded by a swirl of cream and coconut pieces',
+    id: 'p01', name: 'Rose Éclat Eau de Parfum', brand: 'VESTRA',
+    collectionLabel: 'WOMEN', collections: ['women'],
+    size: '100ml', type: '', isBundle: false,
+    desc: 'A romantic floral fragrance of Bulgarian rose, soft peony and white musk. Elegant, feminine and long lasting.',
+    price: 1899, compareAt: 2299,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjNlNmQ2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTNjZGIxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMjQuNzUiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMTYuNzUiIHk9IjMzNS43IiB3aWR0aD0iMTAxLjUiIGhlaWdodD0iNTguMCIgZmlsbD0iI2I4OWE3NCIvPgo8cmVjdCB4PSIyOTEuMzc1IiB5PSIxNzYuMiIgd2lkdGg9IjE1Mi4yNSIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiM0YTM0MjQiLz4KPHJlY3QgeD0iMjkxLjM3NSIgeT0iMTc2LjIiIHdpZHRoPSI0Mi42MyIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxODYuMjUiIHk9IjM4NS4wIiB3aWR0aD0iMzYyLjUiIGhlaWdodD0iNDM1LjAiIHJ4PSIxNzQuMCIgZmlsbD0iI2U4YzRjMCIgb3BhY2l0eT0iLjkzIi8+CjxyZWN0IHg9IjIxNS4yNSIgeT0iNDExLjEiIHdpZHRoPSIzNi4yNSIgaGVpZ2h0PSIzODIuOCIgcng9IjE4LjEyNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjI1OC43NSIgeT0iNTMyLjkiIHdpZHRoPSIyMTcuNSIgaGVpZ2h0PSIxNTYuNiIgcng9IjguNyIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMzY3LjUiIHk9IjU4OS40NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYyNC4yNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjAuMyIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiM3YTVhM2YiPlJPU0Ugw4lDTEFUPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPkVBVSBERSBQQVJGVU08L3RleHQ+PC9zdmc+', w: 735, h: 985, pos: '50% 50%',
+    alt: 'Rose Éclat Eau de Parfum 100ml glass bottle',
     badge: 'SPECIAL OFFER', hover: 'zoom', enter: 'up', bestseller: true
   },
   {
-    id: 'p02', name: 'Coconut Lip Sleeping Duo', brand: '',
-    collectionLabel: 'LIP CARE', collections: ['lip', 'bundles'],
-    size: '', type: '2-Piece Bundle', isBundle: true,
-    desc: 'Your overnight lip care essentials in one beautiful duo. Designed to moisturize, soften, and leave your lips feeling smooth by morning.',
-    price: 799, compareAt: 999,
-    image: 'product-02.jpg', w: 736, h: 1109, pos: '50% 38%',
-    alt: 'Two brown lip sleeping masks with a glossy caramel-coloured drip',
+    id: 'p02', name: 'Oud Royale Intense', brand: 'VESTRA',
+    collectionLabel: 'OUD & ORIENTAL', collections: ['oud', 'unisex'],
+    size: '100ml', type: '', isBundle: false,
+    desc: 'A deep, rich oriental scent built on smoky oud, warm amber and a touch of saffron. Bold and unforgettable.',
+    price: 2799, compareAt: 3299,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDhiZjlkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjg5YTc0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIxNTIuODMiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjYuOSIgeT0iMTYxLjciIHdpZHRoPSI4MS4yIiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMzA2LjYiIHk9IjIuMTk5OTk5OTk5OTk5OTg4NiIgd2lkdGg9IjEyMS44MDAwMDAwMDAwMDAwMSIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNjOWE1N2IiLz4KPHJlY3QgeD0iMzA2LjYiIHk9IjIuMTk5OTk5OTk5OTk5OTg4NiIgd2lkdGg9IjM0LjEwNDAwMDAwMDAwMDAwNiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIyNDQuMjUiIHk9IjIxMS4wIiB3aWR0aD0iMjQ2LjUiIGhlaWdodD0iNjA5LjAiIHJ4PSI0MC42IiBmaWxsPSIjM2EyYTFlIiBvcGFjaXR5PSIuOTMiLz4KPHJlY3QgeD0iMjYzLjk3IiB5PSIyNDcuNTQiIHdpZHRoPSIyNC42NTAwMDAwMDAwMDAwMDIiIGhlaWdodD0iNTM1LjkyIiByeD0iMTIuMzI1MDAwMDAwMDAwMDAxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMjkzLjU1IiB5PSI0MTguMDYiIHdpZHRoPSIxNDcuOSIgaGVpZ2h0PSIyMTkuMjM5OTk5OTk5OTk5OTgiIHJ4PSI4LjciIGZpbGw9IiNmYmY2ZWUiIG9wYWNpdHk9Ii45MiIvPjx0ZXh0IHg9IjM2Ny41IiB5PSI0OTcuMjI5OTk5OTk5OTk5OTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM0LjgiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+Cjx0ZXh0IHg9IjM2Ny41IiB5PSI1NDUuOTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5PVUQgUk9ZQUxFPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPklOVEVOU0U8L3RleHQ+PC9zdmc+', w: 735, h: 985, pos: '50% 50%',
+    alt: 'Oud Royale Intense 100ml dark glass bottle with a gold cap',
     badge: 'LIMITED OFFER', hover: 'rotate', enter: 'rot', bestseller: true
   },
   {
-    id: 'p03', name: 'Sulfur 10% Powder-to-Cream Concentrate', brand: 'The Ordinary',
-    collectionLabel: 'SERUMS & TREATMENTS', collections: ['serums', 'face'],
-    size: '5g', type: '', isBundle: false,
-    desc: 'A targeted sulfur-based skincare treatment formulated to help reduce the appearance of blemishes and excess oil.',
-    price: 1699, compareAt: 1999,
-    image: 'product-03.jpg', w: 736, h: 1308, pos: '50% 50%',
-    alt: 'The Ordinary Sulfur 10% Powder-to-Cream Concentrate bottle between two glossy spheres',
+    id: 'p03', name: 'Noir Vétiver Pour Homme', brand: 'VESTRA',
+    collectionLabel: 'MEN', collections: ['men'],
+    size: '100ml', type: '', isBundle: false,
+    desc: 'A confident woody fragrance with vetiver, black pepper and cedarwood. Made for evenings and statement moments.',
+    price: 1799, compareAt: 2149,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTZkOWM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2RiNTk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMzMuNzQiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjEuMSIgeT0iMzIxLjIiIHdpZHRoPSI5Mi44IiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMjk3LjkiIHk9IjE2MS43IiB3aWR0aD0iMTM5LjIiIGhlaWdodD0iMTU5LjUiIHJ4PSIxNy40IiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjI5Ny45IiB5PSIxNjEuNyIgd2lkdGg9IjM4Ljk3NiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNzkuMCIgeT0iMzcwLjUiIHdpZHRoPSIzNzcuMCIgaGVpZ2h0PSI0NDkuNSIgcng9IjQ5LjMiIGZpbGw9IiM0ZjYxNzMiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIyMDkuMTYiIHk9IjM5Ny40NyIgd2lkdGg9IjM3LjciIGhlaWdodD0iMzk1LjU2IiByeD0iMTguODUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyNTQuNCIgeT0iNTIzLjMzIiB3aWR0aD0iMjI2LjIiIGhlaWdodD0iMTYxLjgyIiByeD0iOC43IiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSIzNjcuNSIgeT0iNTgxLjc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYxNy43MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5OT0lSIFbDiVRJVkVSPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPlBPVVIgSE9NTUU8L3RleHQ+PC9zdmc+', w: 735, h: 985, pos: '50% 50%',
+    alt: 'Noir Vétiver Pour Homme 100ml bottle',
     badge: 'SPECIAL OFFER', hover: 'slide', enter: 'scale', bestseller: true
   },
   {
-    id: 'p04', name: 'The Ordinary Face Serum', brand: 'The Ordinary',
-    collectionLabel: 'SERUMS & TREATMENTS', collections: ['serums', 'face'],
-    size: '', type: '', isBundle: false,
-    // NOTE: exact serum identity/ingredients are unclear in the photo — keep this description generic until confirmed.
-    desc: 'A lightweight facial serum to complement your daily skincare routine.',
+    id: 'p04', name: 'Amber Nuit', brand: 'VESTRA',
+    collectionLabel: 'UNISEX', collections: ['unisex', 'oud'],
+    size: '50ml', type: '', isBundle: false,
+    desc: 'A warm, glowing unisex scent of amber, vanilla and soft spice that wears beautifully on anyone.',
     price: 1499, compareAt: 1799,
-    image: 'product-04.jpg', w: 736, h: 1311, pos: '50% 52%',
-    alt: 'The Ordinary serum bottle with a dropper, encircled by a ribbon of clear liquid',
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjFlM2NjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGNjMjliIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMzMuNzQiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjEuMSIgeT0iMzIxLjIiIHdpZHRoPSI5Mi44IiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMjk3LjkiIHk9IjE2MS43IiB3aWR0aD0iMTM5LjIiIGhlaWdodD0iMTU5LjUiIHJ4PSIxNy40IiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjI5Ny45IiB5PSIxNjEuNyIgd2lkdGg9IjM4Ljk3NiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNzkuMCIgeT0iMzcwLjUiIHdpZHRoPSIzNzcuMCIgaGVpZ2h0PSI0NDkuNSIgcng9IjQ5LjMiIGZpbGw9IiNjOThmNGEiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIyMDkuMTYiIHk9IjM5Ny40NyIgd2lkdGg9IjM3LjciIGhlaWdodD0iMzk1LjU2IiByeD0iMTguODUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyNTQuNCIgeT0iNTIzLjMzIiB3aWR0aD0iMjI2LjIiIGhlaWdodD0iMTYxLjgyIiByeD0iOC43IiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSIzNjcuNSIgeT0iNTgxLjc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYxNy43MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5BTUJFUiBOVUlUPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPlVOSVNFWDwvdGV4dD48L3N2Zz4=', w: 735, h: 985, pos: '50% 50%',
+    alt: 'Amber Nuit 50ml amber glass bottle',
     badge: 'LIMITED OFFER', hover: 'blur', enter: 'blur', bestseller: false
   },
   {
-    id: 'p05', name: 'Hydration & Radiance Collection', brand: 'Caudalie',
-    collectionLabel: 'SKINCARE BUNDLES', collections: ['bundles', 'face', 'moisturizers'],
-    size: '', type: 'Multi-Product Bundle', isBundle: true,
-    desc: 'A carefully curated beauty collection featuring moisturizing and radiance-focused skincare essentials for an elevated daily routine.',
-    price: 3999, compareAt: 4799,
-    image: 'product-05.jpg', w: 736, h: 920, pos: '50% 50%',
-    alt: 'Caudalie hydration and radiance skincare set in red and coral packaging on a peach background',
+    id: 'p05', name: 'Discovery Set — 5 × 10ml', brand: 'VESTRA',
+    collectionLabel: 'GIFT SETS', collections: ['bundles'],
+    size: '', type: '5-Piece Discovery Set', isBundle: true,
+    desc: 'Five of our signature scents in travel-size bottles, so you can find your favourite before choosing a full size.',
+    price: 1299, compareAt: 1599,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjFlNmQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTBjOWE4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMjEwIiBjeT0iODA4IiByeD0iODkuNTkiIHJ5PSIxNS4yOTk5OTk5OTk5OTk5OTkiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIxODYuMiIgeT0iNDE0LjEiIHdpZHRoPSI0Ny42IiBoZWlnaHQ9IjM0LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMTc0LjMiIHk9IjMyMC42IiB3aWR0aD0iNzEuNCIgaGVpZ2h0PSI5My41IiByeD0iMTAuMiIgZmlsbD0iIzRhMzQyNCIvPgo8cmVjdCB4PSIxNzQuMyIgeT0iMzIwLjYiIHdpZHRoPSIxOS45OTIwMDAwMDAwMDAwMDQiIGhlaWdodD0iOTMuNSIgcng9IjEwLjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxMzcuNzUiIHk9IjQ0My4wIiB3aWR0aD0iMTQ0LjUiIGhlaWdodD0iMzU3LjAiIHJ4PSIyMy44IiBmaWxsPSIjZDliZDk0IiBvcGFjaXR5PSIuOTMiLz4KPHJlY3QgeD0iMTQ5LjMxIiB5PSI0NjQuNDIiIHdpZHRoPSIxNC40NTAwMDAwMDAwMDAwMDEiIGhlaWdodD0iMzE0LjE2IiByeD0iNy4yMjUwMDAwMDAwMDAwMDA1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMTY2LjY1IiB5PSI1NjQuMzgiIHdpZHRoPSI4Ni43IiBoZWlnaHQ9IjEyOC41MTk5OTk5OTk5OTk5OCIgcng9IjUuMSIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMjEwIiB5PSI2MzUuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjEzLjYiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+PC9nPjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MzgiIHJ4PSIxNTUuMCIgcnk9IjE4LjAiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMzIuNSIgeT0iNDk2LjAiIHdpZHRoPSI3MC4wIiBoZWlnaHQ9IjQwLjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMzE1LjAiIHk9IjM4Ni4wIiB3aWR0aD0iMTA1LjAiIGhlaWdodD0iMTEwLjAiIHJ4PSIxMi4wIiBmaWxsPSIjNGEzNDI0Ii8+CjxyZWN0IHg9IjMxNS4wIiB5PSIzODYuMCIgd2lkdGg9IjI5LjQwMDAwMDAwMDAwMDAwMiIgaGVpZ2h0PSIxMTAuMCIgcng9IjEyLjAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIyNDIuNSIgeT0iNTMwLjAiIHdpZHRoPSIyNTAuMCIgaGVpZ2h0PSIzMDAuMCIgcng9IjEyMC4wIiBmaWxsPSIjZDliZDk0IiBvcGFjaXR5PSIuOTMiLz4KPHJlY3QgeD0iMjYyLjUiIHk9IjU0OC4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyNjQuMCIgcng9IjEyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyOTIuNSIgeT0iNjMyLjAiIHdpZHRoPSIxNTAuMCIgaGVpZ2h0PSIxMDguMCIgcng9IjYuMCIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMzY3LjUiIHk9IjY5Mi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNi4wIiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iIzJiMWQxNCI+VkVTVFJBPC90ZXh0PjwvZz48Zz4KPGVsbGlwc2UgY3g9IjUyNSIgY3k9IjgwOCIgcng9IjEzNy4wMiIgcnk9IjE1LjI5OTk5OTk5OTk5OTk5OSIgZmlsbD0iIzJiMWQxNCIgb3BhY2l0eT0iLjE4Ii8+CjxyZWN0IHg9IjQ5Ny44IiB5PSI1MDcuNiIgd2lkdGg9IjU0LjQiIGhlaWdodD0iMzQuMCIgZmlsbD0iI2I4OWE3NCIvPgo8cmVjdCB4PSI0ODQuMiIgeT0iNDE0LjEiIHdpZHRoPSI4MS42IiBoZWlnaHQ9IjkzLjUiIHJ4PSIxMC4yIiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjQ4NC4yIiB5PSI0MTQuMSIgd2lkdGg9IjIyLjg0OCIgaGVpZ2h0PSI5My41IiByeD0iMTAuMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjIyIi8+CjxyZWN0IHg9IjQxNC41IiB5PSI1MzYuNSIgd2lkdGg9IjIyMS4wIiBoZWlnaHQ9IjI2My41IiByeD0iMjguOSIgZmlsbD0iI2M5YTU3YiIgb3BhY2l0eT0iLjkzIi8+CjxyZWN0IHg9IjQzMi4xOCIgeT0iNTUyLjMxIiB3aWR0aD0iMjIuMSIgaGVpZ2h0PSIyMzEuODgiIHJ4PSIxMS4wNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjQ1OC43IiB5PSI2MjYuMDkiIHdpZHRoPSIxMzIuNiIgaGVpZ2h0PSI5NC44NiIgcng9IjUuMSIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iNTI1IiB5PSI2NzguNzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjEzLjYiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+PC9nPjx0ZXh0IHg9IjM2Ny41IiB5PSI5NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iNiIgZmlsbD0iIzdhNWEzZiI+RElTQ09WRVJZIFNFVDwvdGV4dD48L3N2Zz4=', w: 735, h: 985, pos: '50% 50%',
+    alt: 'VESTRA Discovery Set of five 10ml fragrance bottles',
     badge: 'SPECIAL OFFER', hover: 'tilt', enter: 'left', bestseller: true
   },
   {
-    id: 'p06', name: 'Premier Cru Luxury Collection', brand: 'Caudalie',
-    collectionLabel: 'PREMIUM SKINCARE', collections: ['premium', 'bundles', 'face'],
-    size: '', type: 'Multi-Product Bundle', isBundle: true,
-    desc: 'Experience a luxurious skincare ritual with this premium multi-product collection from the Caudalie Premier Cru range.',
-    price: 6499, compareAt: 7499,
-    image: 'product-06.jpg', w: 736, h: 730, pos: '50% 50%',
-    alt: 'Caudalie Premier Cru collection of jars, serum and cream in deep purple packaging',
+    id: 'p06', name: 'Signature Gift Collection', brand: 'VESTRA',
+    collectionLabel: 'LUXURY', collections: ['premium', 'bundles'],
+    size: '', type: 'Luxury Gift Set', isBundle: true,
+    desc: 'A beautifully boxed set with a full-size eau de parfum and matching body mist. The perfect gift for someone special.',
+    price: 4499, compareAt: 5499,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWFkOWJmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2RiMDhhIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMjUwIiBjeT0iODI4IiByeD0iMTA1LjQiIHJ5PSIxOC4wIiBmaWxsPSIjMmIxZDE0IiBvcGFjaXR5PSIuMTgiLz4KPHJlY3QgeD0iMjIyLjAiIHk9IjM2Ni4wIiB3aWR0aD0iNTYuMCIgaGVpZ2h0PSI0MC4wIiBmaWxsPSIjYjg5YTc0Ii8+CjxyZWN0IHg9IjIwOC4wIiB5PSIyNTYuMCIgd2lkdGg9Ijg0LjAiIGhlaWdodD0iMTEwLjAiIHJ4PSIxMi4wIiBmaWxsPSIjNGEzNDI0Ii8+CjxyZWN0IHg9IjIwOC4wIiB5PSIyNTYuMCIgd2lkdGg9IjIzLjUyMDAwMDAwMDAwMDAwMyIgaGVpZ2h0PSIxMTAuMCIgcng9IjEyLjAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNjUuMCIgeT0iNDAwLjAiIHdpZHRoPSIxNzAuMCIgaGVpZ2h0PSI0MjAuMCIgcng9IjI4LjAiIGZpbGw9IiNlMmM5YTAiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIxNzguNiIgeT0iNDI1LjIiIHdpZHRoPSIxNy4wIiBoZWlnaHQ9IjM2OS42IiByeD0iOC41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMTk5LjAiIHk9IjU0Mi44IiB3aWR0aD0iMTAyLjAiIGhlaWdodD0iMTUxLjIiIHJ4PSI2LjAiIGZpbGw9IiNmYmY2ZWUiIG9wYWNpdHk9Ii45MiIvPjx0ZXh0IHg9IjI1MCIgeT0iNjI2LjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE2LjAiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+PC9nPjxnPgo8ZWxsaXBzZSBjeD0iNDkwIiBjeT0iODI4IiByeD0iMTA1LjQiIHJ5PSIxOC4wIiBmaWxsPSIjMmIxZDE0IiBvcGFjaXR5PSIuMTgiLz4KPHJlY3QgeD0iNDYyLjAiIHk9IjM2Ni4wIiB3aWR0aD0iNTYuMCIgaGVpZ2h0PSI0MC4wIiBmaWxsPSIjYjg5YTc0Ii8+CjxyZWN0IHg9IjQ0OC4wIiB5PSIyNTYuMCIgd2lkdGg9Ijg0LjAiIGhlaWdodD0iMTEwLjAiIHJ4PSIxMi4wIiBmaWxsPSIjNGEzNDI0Ii8+CjxyZWN0IHg9IjQ0OC4wIiB5PSIyNTYuMCIgd2lkdGg9IjIzLjUyMDAwMDAwMDAwMDAwMyIgaGVpZ2h0PSIxMTAuMCIgcng9IjEyLjAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSI0MDUuMCIgeT0iNDAwLjAiIHdpZHRoPSIxNzAuMCIgaGVpZ2h0PSI0MjAuMCIgcng9IjI4LjAiIGZpbGw9IiNjZmFlODUiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSI0MTguNiIgeT0iNDI1LjIiIHdpZHRoPSIxNy4wIiBoZWlnaHQ9IjM2OS42IiByeD0iOC41IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iNDM5LjAiIHk9IjU0Mi44IiB3aWR0aD0iMTAyLjAiIGhlaWdodD0iMTUxLjIiIHJ4PSI2LjAiIGZpbGw9IiNmYmY2ZWUiIG9wYWNpdHk9Ii45MiIvPjx0ZXh0IHg9IjQ5MCIgeT0iNjI2LjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjE2LjAiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+PC9nPjx0ZXh0IHg9IjM2Ny41IiB5PSI5NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iNiIgZmlsbD0iIzdhNWEzZiI+R0lGVCBDT0xMRUNUSU9OPC90ZXh0Pjwvc3ZnPg==', w: 735, h: 985, pos: '50% 50%',
+    alt: 'VESTRA Signature Gift Collection with two bottles',
     badge: 'LIMITED OFFER', hover: 'shine', enter: 'clip', bestseller: true
   },
-
-  /* ---- Added products: real Egyptian market prices (no reference price, so no fake discount badge) ---- */
   {
-    id: 'p07', name: 'Effaclar Purifying Foaming Gel', brand: 'La Roche-Posay',
-    collectionLabel: 'FACE CARE', collections: ['face'],
-    size: '400ml', type: '', isBundle: false,
-    desc: 'A soap-free, paraben-free foaming gel cleanser for oily skin. Non-comedogenic, tested on acne-prone skin and formulated with an optimized pH.',
-    price: 1017, compareAt: 0,
-    image: 'product-07.jpg', w: 736, h: 1104, pos: '50% 45%',
-    alt: 'La Roche-Posay Effaclar Purifying Foaming Gel cleanser bottle resting in blue water and foam',
+    id: 'p07', name: 'Jasmin Blanc', brand: 'VESTRA',
+    collectionLabel: 'WOMEN', collections: ['women'],
+    size: '50ml', type: '', isBundle: false,
+    desc: 'A fresh, creamy white floral with jasmine, orange blossom and a soft musky dry-down.',
+    price: 1399, compareAt: 0,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjhlZmUyIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTlkOGJkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMjQuNzUiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMTYuNzUiIHk9IjMzNS43IiB3aWR0aD0iMTAxLjUiIGhlaWdodD0iNTguMCIgZmlsbD0iI2I4OWE3NCIvPgo8cmVjdCB4PSIyOTEuMzc1IiB5PSIxNzYuMiIgd2lkdGg9IjE1Mi4yNSIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiM3YTVhM2YiLz4KPHJlY3QgeD0iMjkxLjM3NSIgeT0iMTc2LjIiIHdpZHRoPSI0Mi42MyIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxODYuMjUiIHk9IjM4NS4wIiB3aWR0aD0iMzYyLjUiIGhlaWdodD0iNDM1LjAiIHJ4PSIxNzQuMCIgZmlsbD0iI2YyZTRjZiIgb3BhY2l0eT0iLjkzIi8+CjxyZWN0IHg9IjIxNS4yNSIgeT0iNDExLjEiIHdpZHRoPSIzNi4yNSIgaGVpZ2h0PSIzODIuOCIgcng9IjE4LjEyNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjI1OC43NSIgeT0iNTMyLjkiIHdpZHRoPSIyMTcuNSIgaGVpZ2h0PSIxNTYuNiIgcng9IjguNyIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMzY3LjUiIHk9IjU4OS40NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYyNC4yNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjAuMyIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiM3YTVhM2YiPkpBU01JTiBCTEFOQzwvdGV4dD48L2c+PHRleHQgeD0iMzY3LjUiIHk9Ijk0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSI2IiBmaWxsPSIjN2E1YTNmIj5FQVUgREUgUEFSRlVNPC90ZXh0Pjwvc3ZnPg==', w: 735, h: 985, pos: '50% 50%',
+    alt: 'Jasmin Blanc 50ml eau de parfum bottle',
     badge: '', hover: 'blur', enter: 'up', bestseller: false
   },
   {
-    id: 'p08', name: 'Anthelios UVMune 400 Dermo-Pediatrics Invisible Spray SPF50+', brand: 'La Roche-Posay',
-    collectionLabel: 'SUN CARE', collections: ['face', 'body'],
-    size: '200ml', type: '', isBundle: false,
-    desc: 'A very high protection invisible sunscreen spray with ultra-long UVA protection, designed for children’s sensitive and atopy-prone skin. Water, sweat and sand resistant.',
-    price: 1250, compareAt: 0,
-    image: 'product-08.jpg', w: 736, h: 985, pos: '50% 55%',
-    alt: 'La Roche-Posay Anthelios UVMune 400 Dermo-Pediatrics Invisible Spray SPF50+ on sand with seashells',
+    id: 'p08', name: 'Citrus Aqua Fresh', brand: 'VESTRA',
+    collectionLabel: 'MEN', collections: ['men', 'unisex'],
+    size: '100ml', type: '', isBundle: false,
+    desc: 'A bright and energising scent of bergamot, sea salt and light woods. Ideal for daily wear and warm days.',
+    price: 1299, compareAt: 0,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWVmMGU0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDlkM2I2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMzMuNzQiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjEuMSIgeT0iMzIxLjIiIHdpZHRoPSI5Mi44IiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMjk3LjkiIHk9IjE2MS43IiB3aWR0aD0iMTM5LjIiIGhlaWdodD0iMTU5LjUiIHJ4PSIxNy40IiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjI5Ny45IiB5PSIxNjEuNyIgd2lkdGg9IjM4Ljk3NiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNzkuMCIgeT0iMzcwLjUiIHdpZHRoPSIzNzcuMCIgaGVpZ2h0PSI0NDkuNSIgcng9IjQ5LjMiIGZpbGw9IiNhOWNmZDIiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIyMDkuMTYiIHk9IjM5Ny40NyIgd2lkdGg9IjM3LjciIGhlaWdodD0iMzk1LjU2IiByeD0iMTguODUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyNTQuNCIgeT0iNTIzLjMzIiB3aWR0aD0iMjI2LjIiIGhlaWdodD0iMTYxLjgyIiByeD0iOC43IiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSIzNjcuNSIgeT0iNTgxLjc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYxNy43MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5DSVRSVVMgQVFVQTwvdGV4dD48L2c+PHRleHQgeD0iMzY3LjUiIHk9Ijk0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSI2IiBmaWxsPSIjN2E1YTNmIj5GUkVTSDwvdGV4dD48L3N2Zz4=', w: 735, h: 985, pos: '50% 50%',
+    alt: 'Citrus Aqua Fresh 100ml bottle in light blue glass',
     badge: '', hover: 'zoom', enter: 'scale', bestseller: false
   },
   {
-    id: 'p09', name: 'Anthelios Invisible Fluid SPF50+', brand: 'La Roche-Posay',
-    collectionLabel: 'SUN CARE', collections: ['face'],
-    size: '50ml', type: '', isBundle: false,
-    desc: 'An ultra-protective, ultra-resistant invisible fluid sunscreen with Shaka Protect Tech. Fragrance-free and designed for daily facial sun protection.',
-    price: 1070, compareAt: 0,
-    image: 'product-09.jpg', w: 736, h: 1104, pos: '50% 50%',
-    alt: 'La Roche-Posay Anthelios SPF50+ invisible fluid resting on sand with seashells and a pearl necklace',
+    id: 'p09', name: 'Vanilla Musk Body Mist', brand: 'VESTRA',
+    collectionLabel: 'WOMEN', collections: ['women'],
+    size: '250ml', type: '', isBundle: false,
+    desc: 'A soft, cosy body mist with warm vanilla and clean musk for a light, all-day fragrance.',
+    price: 799, compareAt: 0,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjZlOGRhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTZjYmIwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMjQuNzUiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMTYuNzUiIHk9IjMzNS43IiB3aWR0aD0iMTAxLjUiIGhlaWdodD0iNTguMCIgZmlsbD0iI2I4OWE3NCIvPgo8cmVjdCB4PSIyOTEuMzc1IiB5PSIxNzYuMiIgd2lkdGg9IjE1Mi4yNSIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiM3YTVhM2YiLz4KPHJlY3QgeD0iMjkxLjM3NSIgeT0iMTc2LjIiIHdpZHRoPSI0Mi42MyIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxODYuMjUiIHk9IjM4NS4wIiB3aWR0aD0iMzYyLjUiIGhlaWdodD0iNDM1LjAiIHJ4PSIxNzQuMCIgZmlsbD0iI2VmZDNjMiIgb3BhY2l0eT0iLjkzIi8+CjxyZWN0IHg9IjIxNS4yNSIgeT0iNDExLjEiIHdpZHRoPSIzNi4yNSIgaGVpZ2h0PSIzODIuOCIgcng9IjE4LjEyNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjI1OC43NSIgeT0iNTMyLjkiIHdpZHRoPSIyMTcuNSIgaGVpZ2h0PSIxNTYuNiIgcng9IjguNyIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMzY3LjUiIHk9IjU4OS40NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYyNC4yNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjAuMyIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiM3YTVhM2YiPlZBTklMTEEgTVVTSzwvdGV4dD48L2c+PHRleHQgeD0iMzY3LjUiIHk9Ijk0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGxldHRlci1zcGFjaW5nPSI2IiBmaWxsPSIjN2E1YTNmIj5CT0RZIE1JU1Q8L3RleHQ+PC9zdmc+', w: 735, h: 985, pos: '50% 50%',
+    alt: 'Vanilla Musk Body Mist 250ml bottle',
     badge: '', hover: 'shine', enter: 'blur', bestseller: false
   },
   {
-    id: 'p10', name: 'Madagascar Centella Ampoule Foam', brand: 'SKIN1004',
-    collectionLabel: 'FACE CARE', collections: ['face'],
-    size: '125ml', type: '', isBundle: false,
-    desc: 'A gentle foaming face cleanser made with pure Centella from Madagascar, for a soft and comfortable everyday cleanse.',
-    price: 1200, compareAt: 0,
-    image: 'product-10.jpg', w: 736, h: 1104, pos: '50% 50%',
-    alt: 'SKIN1004 Madagascar Centella Ampoule Foam tube on creamy swipes',
-    badge: '', hover: 'rotate', enter: 'rot', bestseller: false
+    id: 'p10', name: 'His & Hers Duo Set', brand: 'VESTRA',
+    collectionLabel: 'GIFT SETS', collections: ['bundles', 'women', 'men'],
+    size: '', type: '2-Piece Duo Set', isBundle: true,
+    desc: 'Two matching 50ml fragrances, one for her and one for him. A thoughtful gift for couples.',
+    price: 2999, compareAt: 3599,
+    image: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZWZlMGM4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDZiOThmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMjUwIiBjeT0iODI4IiByeD0iMTYxLjIiIHJ5PSIxOC4wIiBmaWxsPSIjMmIxZDE0IiBvcGFjaXR5PSIuMTgiLz4KPHJlY3QgeD0iMjE4LjAiIHk9IjQ3Ni4wIiB3aWR0aD0iNjQuMCIgaGVpZ2h0PSI0MC4wIiBmaWxsPSIjYjg5YTc0Ii8+CjxyZWN0IHg9IjIwMi4wIiB5PSIzNjYuMCIgd2lkdGg9Ijk2LjAiIGhlaWdodD0iMTEwLjAiIHJ4PSIxMi4wIiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjIwMi4wIiB5PSIzNjYuMCIgd2lkdGg9IjI2Ljg4MDAwMDAwMDAwMDAwMyIgaGVpZ2h0PSIxMTAuMCIgcng9IjEyLjAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxMjAuMCIgeT0iNTEwLjAiIHdpZHRoPSIyNjAuMCIgaGVpZ2h0PSIzMTAuMCIgcng9IjM0LjAiIGZpbGw9IiNkN2I4OTAiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIxNDAuOCIgeT0iNTI4LjYiIHdpZHRoPSIyNi4wIiBoZWlnaHQ9IjI3Mi44IiByeD0iMTMuMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjE3Mi4wIiB5PSI2MTUuNCIgd2lkdGg9IjE1Ni4wIiBoZWlnaHQ9IjExMS42IiByeD0iNi4wIiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSIyNTAiIHk9IjY3Ny40IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNi4wIiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iIzJiMWQxNCI+VkVTVFJBPC90ZXh0PjwvZz48Zz4KPGVsbGlwc2UgY3g9IjQ5MCIgY3k9IjgyOCIgcng9IjEwNS40IiByeT0iMTguMCIgZmlsbD0iIzJiMWQxNCIgb3BhY2l0eT0iLjE4Ii8+CjxyZWN0IHg9IjQ2Mi4wIiB5PSIzNjYuMCIgd2lkdGg9IjU2LjAiIGhlaWdodD0iNDAuMCIgZmlsbD0iI2I4OWE3NCIvPgo8cmVjdCB4PSI0NDguMCIgeT0iMjU2LjAiIHdpZHRoPSI4NC4wIiBoZWlnaHQ9IjExMC4wIiByeD0iMTIuMCIgZmlsbD0iIzRhMzQyNCIvPgo8cmVjdCB4PSI0NDguMCIgeT0iMjU2LjAiIHdpZHRoPSIyMy41MjAwMDAwMDAwMDAwMDMiIGhlaWdodD0iMTEwLjAiIHJ4PSIxMi4wIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMjIiLz4KPHJlY3QgeD0iNDA1LjAiIHk9IjQwMC4wIiB3aWR0aD0iMTcwLjAiIGhlaWdodD0iNDIwLjAiIHJ4PSIyOC4wIiBmaWxsPSIjY2ZhZTg1IiBvcGFjaXR5PSIuOTMiLz4KPHJlY3QgeD0iNDE4LjYiIHk9IjQyNS4yIiB3aWR0aD0iMTcuMCIgaGVpZ2h0PSIzNjkuNiIgcng9IjguNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjQzOS4wIiB5PSI1NDIuOCIgd2lkdGg9IjEwMi4wIiBoZWlnaHQ9IjE1MS4yIiByeD0iNi4wIiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSI0OTAiIHk9IjYyNi44IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNi4wIiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iIzJiMWQxNCI+VkVTVFJBPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPkhJUyAmYW1wOyBIRVJTIERVTzwvdGV4dD48L3N2Zz4=', w: 735, h: 985, pos: '50% 50%',
+    alt: 'VESTRA His and Hers duo of two fragrance bottles',
+    badge: 'SPECIAL OFFER', hover: 'rotate', enter: 'rot', bestseller: false
   }
-
-  /* ---- Waiting for a confirmed EGP price (uncomment and set `price`) ----
-  , {
-    id: 'p11', name: 'Gentle Foaming Cleanser', brand: 'Ashri',
-    collectionLabel: 'FACE CARE', collections: ['face'],
-    size: '120ml', type: '', isBundle: false,
-    desc: 'A gentle foaming cleanser suitable for all skin types, including sensitive skin.',
-    price: 0, compareAt: 0,
-    image: 'product-11.jpg', w: 735, h: 913, pos: '50% 50%',
-    alt: 'Ashri Gentle Foaming Cleanser tube covered in foam held in a hand',
-    badge: '', hover: 'tilt', enter: 'left', bestseller: false
-  },
-  {
-    id: 'p12', name: 'Everyday Nourishing Body Wash', brand: 'frank body',
-    collectionLabel: 'BODY CARE', collections: ['body'],
-    size: '360ml', type: '', isBundle: false,
-    desc: 'A creamy body wash with oat extract to comfort dry, needy skin.',
-    price: 0, compareAt: 0,
-    image: 'product-12.jpg', w: 736, h: 1308, pos: '50% 55%',
-    alt: 'frank body Everyday Nourishing Body Wash bottle inside a creamy splash',
-    badge: '', hover: 'slide', enter: 'up', bestseller: false
-  }
-  ---- */
 ];
 
 /* Collections shown in "Shop by collection" (order = display order). */
 let COLLECTIONS = [
-  { id: 'body',         name: 'BODY CARE',            short: 'Body Care',   img: 'product-01.jpg', pos: '50% 38%', w: 735, h: 985 },
-  { id: 'face',         name: 'FACE CARE',            short: 'Face Care',   img: 'product-03.jpg', pos: '50% 46%', w: 736, h: 1308 },
-  { id: 'serums',       name: 'SERUMS & TREATMENTS',  short: 'Serums',      img: 'product-04.jpg', pos: '50% 60%', w: 736, h: 1311 },
-  { id: 'lip',          name: 'LIP CARE',             short: 'Lip Care',    img: 'product-02.jpg', pos: '50% 34%', w: 736, h: 1109 },
-  { id: 'moisturizers', name: 'MOISTURIZERS',         short: 'Moisturizers',img: 'product-06.jpg', pos: '50% 50%', w: 736, h: 730 },
-  { id: 'bundles',      name: 'SKINCARE BUNDLES',     short: 'Bundles',     img: 'product-05.jpg', pos: '50% 50%', w: 736, h: 920 }
-];
+  { id: 'women', name: 'WOMEN', short: 'Women', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjNlNmQ2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTNjZGIxIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMjQuNzUiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMTYuNzUiIHk9IjMzNS43IiB3aWR0aD0iMTAxLjUiIGhlaWdodD0iNTguMCIgZmlsbD0iI2I4OWE3NCIvPgo8cmVjdCB4PSIyOTEuMzc1IiB5PSIxNzYuMiIgd2lkdGg9IjE1Mi4yNSIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiM0YTM0MjQiLz4KPHJlY3QgeD0iMjkxLjM3NSIgeT0iMTc2LjIiIHdpZHRoPSI0Mi42MyIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxODYuMjUiIHk9IjM4NS4wIiB3aWR0aD0iMzYyLjUiIGhlaWdodD0iNDM1LjAiIHJ4PSIxNzQuMCIgZmlsbD0iI2U4YzRjMCIgb3BhY2l0eT0iLjkzIi8+CjxyZWN0IHg9IjIxNS4yNSIgeT0iNDExLjEiIHdpZHRoPSIzNi4yNSIgaGVpZ2h0PSIzODIuOCIgcng9IjE4LjEyNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjI1OC43NSIgeT0iNTMyLjkiIHdpZHRoPSIyMTcuNSIgaGVpZ2h0PSIxNTYuNiIgcng9IjguNyIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMzY3LjUiIHk9IjU4OS40NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYyNC4yNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMjAuMyIgbGV0dGVyLXNwYWNpbmc9IjIiIGZpbGw9IiM3YTVhM2YiPlJPU0Ugw4lDTEFUPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPkVBVSBERSBQQVJGVU08L3RleHQ+PC9zdmc+', pos: '50% 55%', w: 735, h: 985 },
+  { id: 'men', name: 'MEN', short: 'Men', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZTZkOWM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2RiNTk0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMzMuNzQiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjEuMSIgeT0iMzIxLjIiIHdpZHRoPSI5Mi44IiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMjk3LjkiIHk9IjE2MS43IiB3aWR0aD0iMTM5LjIiIGhlaWdodD0iMTU5LjUiIHJ4PSIxNy40IiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjI5Ny45IiB5PSIxNjEuNyIgd2lkdGg9IjM4Ljk3NiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNzkuMCIgeT0iMzcwLjUiIHdpZHRoPSIzNzcuMCIgaGVpZ2h0PSI0NDkuNSIgcng9IjQ5LjMiIGZpbGw9IiM0ZjYxNzMiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIyMDkuMTYiIHk9IjM5Ny40NyIgd2lkdGg9IjM3LjciIGhlaWdodD0iMzk1LjU2IiByeD0iMTguODUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyNTQuNCIgeT0iNTIzLjMzIiB3aWR0aD0iMjI2LjIiIGhlaWdodD0iMTYxLjgyIiByeD0iOC43IiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSIzNjcuNSIgeT0iNTgxLjc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYxNy43MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5OT0lSIFbDiVRJVkVSPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPlBPVVIgSE9NTUU8L3RleHQ+PC9zdmc+', pos: '50% 55%', w: 735, h: 985 },
+  { id: 'unisex', name: 'UNISEX', short: 'Unisex', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjFlM2NjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZGNjMjliIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIyMzMuNzQiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjEuMSIgeT0iMzIxLjIiIHdpZHRoPSI5Mi44IiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMjk3LjkiIHk9IjE2MS43IiB3aWR0aD0iMTM5LjIiIGhlaWdodD0iMTU5LjUiIHJ4PSIxNy40IiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjI5Ny45IiB5PSIxNjEuNyIgd2lkdGg9IjM4Ljk3NiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxNzkuMCIgeT0iMzcwLjUiIHdpZHRoPSIzNzcuMCIgaGVpZ2h0PSI0NDkuNSIgcng9IjQ5LjMiIGZpbGw9IiNjOThmNGEiIG9wYWNpdHk9Ii45MyIvPgo8cmVjdCB4PSIyMDkuMTYiIHk9IjM5Ny40NyIgd2lkdGg9IjM3LjciIGhlaWdodD0iMzk1LjU2IiByeD0iMTguODUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyNTQuNCIgeT0iNTIzLjMzIiB3aWR0aD0iMjI2LjIiIGhlaWdodD0iMTYxLjgyIiByeD0iOC43IiBmaWxsPSIjZmJmNmVlIiBvcGFjaXR5PSIuOTIiLz48dGV4dCB4PSIzNjcuNSIgeT0iNTgxLjc2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzQuOCIgbGV0dGVyLXNwYWNpbmc9IjQiIGZpbGw9IiMyYjFkMTQiPlZFU1RSQTwvdGV4dD4KPHRleHQgeD0iMzY3LjUiIHk9IjYxNy43MjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5BTUJFUiBOVUlUPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPlVOSVNFWDwvdGV4dD48L3N2Zz4=', pos: '50% 55%', w: 735, h: 985 },
+  { id: 'oud', name: 'OUD & ORIENTAL', short: 'Oud', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZDhiZjlkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjg5YTc0Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MjgiIHJ4PSIxNTIuODMiIHJ5PSIyNi4wOTk5OTk5OTk5OTk5OTgiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMjYuOSIgeT0iMTYxLjciIHdpZHRoPSI4MS4yIiBoZWlnaHQ9IjU4LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMzA2LjYiIHk9IjIuMTk5OTk5OTk5OTk5OTg4NiIgd2lkdGg9IjEyMS44MDAwMDAwMDAwMDAwMSIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNjOWE1N2IiLz4KPHJlY3QgeD0iMzA2LjYiIHk9IjIuMTk5OTk5OTk5OTk5OTg4NiIgd2lkdGg9IjM0LjEwNDAwMDAwMDAwMDAwNiIgaGVpZ2h0PSIxNTkuNSIgcng9IjE3LjQiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIyNDQuMjUiIHk9IjIxMS4wIiB3aWR0aD0iMjQ2LjUiIGhlaWdodD0iNjA5LjAiIHJ4PSI0MC42IiBmaWxsPSIjM2EyYTFlIiBvcGFjaXR5PSIuOTMiLz4KPHJlY3QgeD0iMjYzLjk3IiB5PSIyNDcuNTQiIHdpZHRoPSIyNC42NTAwMDAwMDAwMDAwMDIiIGhlaWdodD0iNTM1LjkyIiByeD0iMTIuMzI1MDAwMDAwMDAwMDAxIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMjkzLjU1IiB5PSI0MTguMDYiIHdpZHRoPSIxNDcuOSIgaGVpZ2h0PSIyMTkuMjM5OTk5OTk5OTk5OTgiIHJ4PSI4LjciIGZpbGw9IiNmYmY2ZWUiIG9wYWNpdHk9Ii45MiIvPjx0ZXh0IHg9IjM2Ny41IiB5PSI0OTcuMjI5OTk5OTk5OTk5OTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM0LjgiIGxldHRlci1zcGFjaW5nPSI0IiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+Cjx0ZXh0IHg9IjM2Ny41IiB5PSI1NDUuOTUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIwLjMiIGxldHRlci1zcGFjaW5nPSIyIiBmaWxsPSIjN2E1YTNmIj5PVUQgUk9ZQUxFPC90ZXh0PjwvZz48dGV4dCB4PSIzNjcuNSIgeT0iOTQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIyMiIgbGV0dGVyLXNwYWNpbmc9IjYiIGZpbGw9IiM3YTVhM2YiPklOVEVOU0U8L3RleHQ+PC9zdmc+', pos: '50% 55%', w: 735, h: 985 },
+  { id: 'bundles', name: 'GIFT SETS', short: 'Gift Sets', img: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3MzUgOTg1IiB3aWR0aD0iNzM1IiBoZWlnaHQ9Ijk4NSI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjFlNmQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTBjOWE4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI3MzUiIGhlaWdodD0iOTg1IiBmaWxsPSJ1cmwoI2cpIi8+PGNpcmNsZSBjeD0iMzY3LjUiIGN5PSI0NzAiIHI9IjI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjI4Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTUwIiByPSI5MCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CjxnPgo8ZWxsaXBzZSBjeD0iMjEwIiBjeT0iODA4IiByeD0iODkuNTkiIHJ5PSIxNS4yOTk5OTk5OTk5OTk5OTkiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIxODYuMiIgeT0iNDE0LjEiIHdpZHRoPSI0Ny42IiBoZWlnaHQ9IjM0LjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMTc0LjMiIHk9IjMyMC42IiB3aWR0aD0iNzEuNCIgaGVpZ2h0PSI5My41IiByeD0iMTAuMiIgZmlsbD0iIzRhMzQyNCIvPgo8cmVjdCB4PSIxNzQuMyIgeT0iMzIwLjYiIHdpZHRoPSIxOS45OTIwMDAwMDAwMDAwMDQiIGhlaWdodD0iOTMuNSIgcng9IjEwLjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIxMzcuNzUiIHk9IjQ0My4wIiB3aWR0aD0iMTQ0LjUiIGhlaWdodD0iMzU3LjAiIHJ4PSIyMy44IiBmaWxsPSIjZDliZDk0IiBvcGFjaXR5PSIuOTMiLz4KPHJlY3QgeD0iMTQ5LjMxIiB5PSI0NjQuNDIiIHdpZHRoPSIxNC40NTAwMDAwMDAwMDAwMDEiIGhlaWdodD0iMzE0LjE2IiByeD0iNy4yMjUwMDAwMDAwMDAwMDA1IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMzUiLz4KPHJlY3QgeD0iMTY2LjY1IiB5PSI1NjQuMzgiIHdpZHRoPSI4Ni43IiBoZWlnaHQ9IjEyOC41MTk5OTk5OTk5OTk5OCIgcng9IjUuMSIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMjEwIiB5PSI2MzUuNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjEzLjYiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+PC9nPjxnPgo8ZWxsaXBzZSBjeD0iMzY3LjUiIGN5PSI4MzgiIHJ4PSIxNTUuMCIgcnk9IjE4LjAiIGZpbGw9IiMyYjFkMTQiIG9wYWNpdHk9Ii4xOCIvPgo8cmVjdCB4PSIzMzIuNSIgeT0iNDk2LjAiIHdpZHRoPSI3MC4wIiBoZWlnaHQ9IjQwLjAiIGZpbGw9IiNiODlhNzQiLz4KPHJlY3QgeD0iMzE1LjAiIHk9IjM4Ni4wIiB3aWR0aD0iMTA1LjAiIGhlaWdodD0iMTEwLjAiIHJ4PSIxMi4wIiBmaWxsPSIjNGEzNDI0Ii8+CjxyZWN0IHg9IjMxNS4wIiB5PSIzODYuMCIgd2lkdGg9IjI5LjQwMDAwMDAwMDAwMDAwMiIgaGVpZ2h0PSIxMTAuMCIgcng9IjEyLjAiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIyNDIuNSIgeT0iNTMwLjAiIHdpZHRoPSIyNTAuMCIgaGVpZ2h0PSIzMDAuMCIgcng9IjEyMC4wIiBmaWxsPSIjZDliZDk0IiBvcGFjaXR5PSIuOTMiLz4KPHJlY3QgeD0iMjYyLjUiIHk9IjU0OC4wIiB3aWR0aD0iMjUuMCIgaGVpZ2h0PSIyNjQuMCIgcng9IjEyLjUiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii4zNSIvPgo8cmVjdCB4PSIyOTIuNSIgeT0iNjMyLjAiIHdpZHRoPSIxNTAuMCIgaGVpZ2h0PSIxMDguMCIgcng9IjYuMCIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iMzY3LjUiIHk9IjY5Mi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iR2VvcmdpYSxzZXJpZiIgZm9udC1zaXplPSIxNi4wIiBsZXR0ZXItc3BhY2luZz0iMyIgZmlsbD0iIzJiMWQxNCI+VkVTVFJBPC90ZXh0PjwvZz48Zz4KPGVsbGlwc2UgY3g9IjUyNSIgY3k9IjgwOCIgcng9IjEzNy4wMiIgcnk9IjE1LjI5OTk5OTk5OTk5OTk5OSIgZmlsbD0iIzJiMWQxNCIgb3BhY2l0eT0iLjE4Ii8+CjxyZWN0IHg9IjQ5Ny44IiB5PSI1MDcuNiIgd2lkdGg9IjU0LjQiIGhlaWdodD0iMzQuMCIgZmlsbD0iI2I4OWE3NCIvPgo8cmVjdCB4PSI0ODQuMiIgeT0iNDE0LjEiIHdpZHRoPSI4MS42IiBoZWlnaHQ9IjkzLjUiIHJ4PSIxMC4yIiBmaWxsPSIjMmIxZDE0Ii8+CjxyZWN0IHg9IjQ4NC4yIiB5PSI0MTQuMSIgd2lkdGg9IjIyLjg0OCIgaGVpZ2h0PSI5My41IiByeD0iMTAuMiIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjIyIi8+CjxyZWN0IHg9IjQxNC41IiB5PSI1MzYuNSIgd2lkdGg9IjIyMS4wIiBoZWlnaHQ9IjI2My41IiByeD0iMjguOSIgZmlsbD0iI2M5YTU3YiIgb3BhY2l0eT0iLjkzIi8+CjxyZWN0IHg9IjQzMi4xOCIgeT0iNTUyLjMxIiB3aWR0aD0iMjIuMSIgaGVpZ2h0PSIyMzEuODgiIHJ4PSIxMS4wNSIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjM1Ii8+CjxyZWN0IHg9IjQ1OC43IiB5PSI2MjYuMDkiIHdpZHRoPSIxMzIuNiIgaGVpZ2h0PSI5NC44NiIgcng9IjUuMSIgZmlsbD0iI2ZiZjZlZSIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iNTI1IiB5PSI2NzguNzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjEzLjYiIGxldHRlci1zcGFjaW5nPSIzIiBmaWxsPSIjMmIxZDE0Ij5WRVNUUkE8L3RleHQ+PC9nPjx0ZXh0IHg9IjM2Ny41IiB5PSI5NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjIyIiBsZXR0ZXItc3BhY2luZz0iNiIgZmlsbD0iIzdhNWEzZiI+RElTQ09WRVJZIFNFVDwvdGV4dD48L3N2Zz4=', pos: '50% 55%', w: 735, h: 985 }
+]
 /* =====================================================================
    2b. JSONBIN CATALOG  — products / collections / settings are loaded from the database.
    The built-in lists above are only a safety net if the database cannot be reached.
@@ -1825,7 +1798,7 @@ async function updateOrderCustomer(ref, v) {
   throw new Error('Update could not be confirmed');
 }
 await loadCatalog();
-let FILTERS = [{ id: 'all', short: 'All' }, ...COLLECTIONS, { id: 'premium', short: 'Premium', name: 'PREMIUM SKINCARE' }];
+let FILTERS = [{ id: 'all', short: 'All' }, ...COLLECTIONS, { id: 'premium', short: 'Luxury', name: 'LUXURY' }];
 
 /* Testimonials — placeholders until you have real customer reviews.
    Replace the entries below and set placeholder:false (the "sample" tag then disappears). */
@@ -1909,7 +1882,7 @@ function fadeImgs(root = document) {
   });
 }
 // Broken image fallback (keeps layout + brand feel if a file is missing)
-const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D8F4"/><stop offset="1" stop-color="#F6B6D0"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><text x="200" y="260" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="34" letter-spacing="8" fill="#51245F">VESTRA</text></svg>');
+const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0E4D2"/><stop offset="1" stop-color="#E3CDB1"/></linearGradient></defs><rect width="400" height="500" fill="url(#g)"/><text x="200" y="260" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="34" letter-spacing="8" fill="#4A3424">VESTRA</text></svg>');
 document.addEventListener('error', e => {
   const img = e.target;
   if (img && img.tagName === 'IMG' && img.src !== FALLBACK && !img.dataset.fb) { img.dataset.fb = '1'; img.src = FALLBACK; img.classList.add('is-in'); console.warn('[VESTRA] image failed to load:', img.getAttribute('src')); }
@@ -1950,14 +1923,14 @@ const countIn = id => PRODUCTS.filter(p => p.collections.includes(id)).length;
 function renderHeroStats() {
   const maxD = Math.max(0, ...PRODUCTS.map(pctOff));
   $('#heroStats').innerHTML =
-    `<div><b>${PRODUCTS.length}</b><span>Curated essentials</span></div>` +
+    `<div><b>${PRODUCTS.length}</b><span>Curated fragrances</span></div>` +
     (maxD ? `<div><b>Up to ${maxD}%</b><span>Off selected sets</span></div>` : '') +
     `<div><b>${Math.max(1, Object.keys(PAYNAME).filter(payOn).length)}</b><span>${Object.keys(PAYNAME).filter(payOn).length === 1 ? 'Way' : 'Ways'} to pay</span></div>`;
 }
 function renderCollections() {
   const sec = $('#collections'); if (sec) sec.hidden = !COLLECTIONS.length;
   const sub = $('#collections .sec-sub'), NW = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
-  if (sub) sub.textContent = `${NW[COLLECTIONS.length] || COLLECTIONS.length} edit${COLLECTIONS.length === 1 ? '' : 's'}, one ritual. Tap a collection to jump straight to the products inside.`;
+  if (sub) sub.textContent = `${NW[COLLECTIONS.length] || COLLECTIONS.length} edit${COLLECTIONS.length === 1 ? '' : 's'}, one signature. Tap a collection to jump straight to the products inside.`;
   const rvs = ['rot', 'up', 'scale', 'blur', 'left', 'tilt'];
   $('#collGrid').innerHTML = COLLECTIONS.map((c, i) => {
     const n = countIn(c.id);
@@ -2013,7 +1986,7 @@ function renderBest() {
 }
 function renderStats() {
   const maxD = Math.max(0, ...PRODUCTS.map(pctOff));
-  const items = [[PRODUCTS.length, '', 'Curated essentials'], [COLLECTIONS.length, '', 'Collections'], [maxD, '%', 'Max. offer']];
+  const items = [[PRODUCTS.length, '', 'Curated fragrances'], [COLLECTIONS.length, '', 'Collections'], [maxD, '%', 'Max. offer']];
   $('#stats').innerHTML = items.map(([n, s, l]) => `<div class="stat rv" data-rv="up"><b data-count="${n}" data-suffix="${s}">${n}${s}</b><span>${l}</span></div>`).join('');
 }
 
@@ -2157,12 +2130,12 @@ function scrollToSel(sel) {
   const top = el.getBoundingClientRect().top + window.scrollY - 66;
   window.scrollTo({ top: Math.max(0, top), behavior: 'instant' });
 }
-const NAV_TARGET = { home: '#home', all: '#shop', body: '#shop', face: '#shop', serums: '#shop', lip: '#shop', bundles: '#bundles', about: '#about', collections: '#collections', best: '#best', reviews: '#reviews' };
+const NAV_TARGET = { home: '#home', all: '#shop', women: '#shop', men: '#shop', unisex: '#shop', oud: '#shop', bundles: '#bundles', about: '#about', collections: '#collections', best: '#best', reviews: '#reviews' };
 function navigate(key) {
   const target = NAV_TARGET[key] || '#home';
   if (current) closeLayer(true);
   pageTransition(() => {
-    if (['all', 'body', 'face', 'serums', 'lip'].includes(key)) { state.query = ''; $('#shopSearch').value = ''; setFilter(key); }
+    if (['all', 'women', 'men', 'unisex', 'oud'].includes(key)) { state.query = ''; $('#shopSearch').value = ''; setFilter(key); }
     scrollToSel(target);
   });
 }
@@ -2210,12 +2183,12 @@ function totalsHTML(t) {
   <div class="tot disc"><span>Discounts</span><b>${t.savings > 0 ? '-' : ''}${fmt(t.savings)}</b></div>
   <div class="tot final"><span>Total</span><b>${fmt(t.total)}</b></div>`;
 }
-const emptyArt = `<svg class="art" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6B6D0"/><stop offset="1" stop-color="#51245F"/></linearGradient></defs><circle cx="80" cy="80" r="70" fill="#E9D8F4"/><path d="M42 62h76l-7 62H49z" fill="url(#eg)"/><path d="M62 62v-8a18 18 0 0 1 36 0v8" fill="none" stroke="#51245F" stroke-width="7" stroke-linecap="round"/><circle cx="118" cy="38" r="9" fill="#F6B6D0"/><circle cx="36" cy="110" r="6" fill="#fff"/></svg>`;
+const emptyArt = `<svg class="art" viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3CDB1"/><stop offset="1" stop-color="#4A3424"/></linearGradient></defs><circle cx="80" cy="80" r="70" fill="#F0E4D2"/><path d="M42 62h76l-7 62H49z" fill="url(#eg)"/><path d="M62 62v-8a18 18 0 0 1 36 0v8" fill="none" stroke="#4A3424" stroke-width="7" stroke-linecap="round"/><circle cx="118" cy="38" r="9" fill="#E3CDB1"/><circle cx="36" cy="110" r="6" fill="#fff"/></svg>`;
 function renderCart() {
   const body = $('#cartBody'), foot = $('#cartFoot'), t = totals();
   $('[data-cart-count-text]').textContent = `${t.count} item${t.count === 1 ? '' : 's'}`;
   if (!cart.length) {
-    body.innerHTML = `<div class="empty">${emptyArt}<h3>Your bag is empty</h3><p>Your ritual starts with a single essential. Discover something you will love.</p><button class="btn btn-primary" data-action="shop-now">Shop now ${svgI('right', 'i go')}</button></div>`;
+    body.innerHTML = `<div class="empty">${emptyArt}<h3>Your bag is empty</h3><p>Your signature starts with a single scent. Discover one you will love.</p><button class="btn btn-primary" data-action="shop-now">Shop now ${svgI('right', 'i go')}</button></div>`;
     foot.innerHTML = ''; foot.hidden = true; return;
   }
   foot.hidden = false;
@@ -2367,7 +2340,7 @@ function renderAccount() {
     : prof ? `<div class="ord"><div><b>${esc(prof.name)}</b><small>${esc(prof.email)} · ${esc(prof.phone)}</small><small>${esc(prof.address)}, ${esc(prof.city)}</small></div><button type="button" class="lnk" data-action="acct-edit" style="align-self:flex-start">Edit</button></div>`
     : `<p class="fine">Add your details once and they will be filled in at checkout.</p><button type="button" class="btn btn-ghost" style="color:var(--purple)" data-action="acct-edit">Add my details</button>`;
   $('#acctBody').innerHTML = `<h2 id="acctTitle">My account</h2>
-    <p style="color:rgba(40,19,47,.75)">${prof ? `Welcome back, <b>${esc(prof.name)}</b>.` : 'Guest checkout is on — no sign-up needed.'} Your details, wishlist and orders are kept on this device.</p>
+    <p style="color:rgba(43,29,20,.75)">${prof ? `Welcome back, <b>${esc(prof.name)}</b>.` : 'Guest checkout is on — no sign-up needed.'} Your details, wishlist and orders are kept on this device.</p>
     ${notifHTML}
     <h3>Saved details</h3>
     ${detailsHTML}
@@ -2542,8 +2515,8 @@ function waCustomerLink(o) {
   const phone = intlPhone(o.customer.phone); if (!phone) return '';
   const first = o.customer.name.split(/\s+/)[0], total = fmt(o.totals.total);
   const txt = o.payment === 'cod'
-    ? `Hello ${first} 🌸, thank you for your VESTRA SKINCARE order ${o.ref} ✨ (${total}, Cash on Delivery 💕). We are processing your order 🎀 and will contact you shortly to confirm delivery 💖`
-    : `Hello ${first} 🌸, thank you for your VESTRA SKINCARE order ${o.ref} ✨ (${total}). To process it 🎀, please pay via ${o.payLabel} to ${CONFIG.paymentNumber} 💕 and send us the payment confirmation here 💖`;
+    ? `Hello ${first} 🤍, thank you for your VESTRA perfume order ${o.ref} ✨ (${total}, Cash on Delivery 💕). We are preparing your order 🎀 and will contact you shortly to confirm delivery 💖`
+    : `Hello ${first} 🤍, thank you for your VESTRA perfume order ${o.ref} ✨ (${total}). To process it 🎀, please pay via ${o.payLabel} to ${CONFIG.paymentNumber} 💕 and send us the payment confirmation here 💖`;
   const link = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(txt);
   return link.length <= 500 ? link : 'https://wa.me/' + phone;
 }
@@ -2561,7 +2534,7 @@ function notifyOwner(o) {
       `<b>Date:</b> ${h(o.date)}`, phone ? `<b>WhatsApp:</b> <a href="https://wa.me/${phone}">https://wa.me/${phone}</a>` : ''].filter(Boolean).join('\n');
     let msg = build();
     while (msg.length > 1024 && list.length > 1) { list.pop(); list[list.length - 1] += ' …'; msg = build(); }
-    const body = new URLSearchParams({ token: P.token, user: P.user, title: 'NEW VESTRA SKINCARE ORDER', message: msg.slice(0, 1024), html: '1', priority: '1', sound: 'cashregister' });
+    const body = new URLSearchParams({ token: P.token, user: P.user, title: 'NEW VESTRA PERFUME ORDER', message: msg.slice(0, 1024), html: '1', priority: '1', sound: 'cashregister' });
     const wa = waCustomerLink(o); if (wa) { body.set('url', wa); body.set('url_title', 'Contact customer on WhatsApp'); }
     // no-cors: simple form POST that works from any page; the response is opaque but the alert is delivered.
     fetch(P.url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(err => { console.warn('[VESTRA] pushover failed', err); try { localStorage.removeItem(key); } catch (e) { /* noop */ } });
@@ -2592,8 +2565,8 @@ function showConfirmation(o) {
     left: ic('<path d="M19 12H5M11 6l-6 6 6 6"/>')
   };
   const navLink = ([k, t]) => `<a href="${NAV_TARGET[k] || '#home'}" data-action="nav" data-nav="${k}">${t}</a>`;
-  const navL = [['all', 'Shop All'], ['body', 'Body Care'], ['face', 'Face Care']].map(navLink).join('');
-  const navR = [['serums', 'Serums'], ['lip', 'Lip Care'], ['bundles', 'Bundles']].map(navLink).join('');
+  const navL = [['all', 'Shop All'], ['women', 'Women'], ['men', 'Men']].map(navLink).join('');
+  const navR = [['unisex', 'Unisex'], ['oud', 'Oud'], ['bundles', 'Gift Sets']].map(navLink).join('');
 
   const count = o.items.reduce((s, i) => s + i.qty, 0);
   const placed = new Date(o.date);
@@ -2639,9 +2612,9 @@ function showConfirmation(o) {
         <button type="button" class="vc-back" data-action="close-checkout" aria-label="Back to shop">${ICON.left}<span>Shop</span></button>
         <nav class="vc-nav" aria-label="Shop">${navL}</nav>
       </div>
-      <a class="vc-brand" href="#home" data-action="nav" data-nav="home" aria-label="VESTRA Beauty &amp; Skincare, home">
+      <a class="vc-brand" href="#home" data-action="nav" data-nav="home" aria-label="VESTRA Perfumes &amp; Fragrances, home">
         <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 16l20 34 20-34" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="32" cy="9" r="5" fill="#C4A184"/></svg>
-        <span class="vc-word">VESTRA</span><span class="vc-tag">Beauty &amp; Skincare</span>
+        <span class="vc-word">VESTRA</span><span class="vc-tag">Perfumes &amp; Fragrances</span>
       </a>
       <nav class="vc-nav r" aria-label="More">${navR}</nav>
     </header>
@@ -2695,7 +2668,7 @@ function showConfirmation(o) {
       </div>
     </div>
 
-    <footer class="vc-foot"><p>Your Beauty. Your Ritual.</p><b>VESTRA</b></footer>
+    <footer class="vc-foot"><p>Wear Your Signature.</p><b>VESTRA</b></footer>
   </div>`;
 
   // Copy order number, with a small "Copied" confirmation
@@ -2739,7 +2712,7 @@ $('#nlForm').addEventListener('submit', async e => {
   try {
     if (CONFIG.newsletterEndpoint) { const r = await fetch(CONFIG.newsletterEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: v }) }); if (!r.ok) throw new Error(r.status); }
     list.push(v.toLowerCase()); store.set(KEYS.news, list);
-    msg.textContent = 'Welcome to the ritual. Thank you for subscribing!'; msg.classList.add('ok'); input.value = '';
+    msg.textContent = 'Welcome to VESTRA. Thank you for subscribing!'; msg.classList.add('ok'); input.value = '';
   } catch (err) { msg.textContent = 'Something went wrong. Please try again.'; msg.classList.add('err'); }
 });
 
@@ -2949,7 +2922,7 @@ function applySettingsUI() {
 }
 function rerenderCatalog() {
   byId = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
-  FILTERS = [{ id: 'all', short: 'All' }, ...COLLECTIONS, { id: 'premium', short: 'Premium', name: 'PREMIUM SKINCARE' }];
+  FILTERS = [{ id: 'all', short: 'All' }, ...COLLECTIONS, { id: 'premium', short: 'Luxury', name: 'LUXURY' }];
   if (!FILTERS.some(f => f.id === state.filter)) state.filter = 'all';
   wish = wish.filter(id => byId[id]); store.set(KEYS.wish, wish);
   const before = JSON.stringify(cart);
@@ -2990,7 +2963,7 @@ async function refreshMyOrders() {
       if (paid && !o.paid) { toast({ text: `Payment confirmed for order <b>${esc(o.ref)}</b>`, icon: 'check' }); pushNotif(o.ref, `Payment confirmed for your order ${o.ref}.`); }
       if (was !== track) {
         toast({ text: `Order <b>${esc(o.ref)}</b>: ${TRACK_LABEL[track]}`, icon: track === 'Shipped' ? 'bag' : 'check' });
-        const msg = { Processing: `Your order ${o.ref} is being prepared.`, Shipped: `Good news! Your order ${o.ref} has been shipped.`, Delivered: `Your order ${o.ref} was delivered. Enjoy your ritual!`, Cancelled: `Your order ${o.ref} was cancelled.` }[track];
+        const msg = { Processing: `Your order ${o.ref} is being prepared.`, Shipped: `Good news! Your order ${o.ref} has been shipped.`, Delivered: `Your order ${o.ref} was delivered. Enjoy your fragrance!`, Cancelled: `Your order ${o.ref} was cancelled.` }[track];
         if (msg) pushNotif(o.ref, msg);
       }
       if (ship && ship !== (o.shipInfo || '')) pushNotif(o.ref, `Shipping details for order ${o.ref}: ${ship}`);
@@ -3021,7 +2994,7 @@ function init() {
   const soc = $('#soc'), net = { instagram: 'IG', facebook: 'FB', tiktok: 'TT' };
   const links = Object.entries(CONFIG.social).filter(([, u]) => u);
   soc.innerHTML = links.map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="VESTRA on ${k}">${net[k] || k}</a>`).join(''); soc.hidden = !links.length;
-  $('#soSugg').innerHTML = ['Serum', 'Lip', 'Coconut', 'Bundle', 'Caudalie', 'The Ordinary'].map(s => `<button type="button" class="chip" data-sugg="${s}">${s}</button>`).join('');
+  $('#soSugg').innerHTML = ['Rose', 'Oud', 'Musk', 'Amber', 'Gift set', 'Men'].map(s => `<button type="button" class="chip" data-sugg="${s}">${s}</button>`).join('');
   $('#soSugg').addEventListener('click', e => { const b = e.target.closest('[data-sugg]'); if (!b) return; $('#soInput').value = b.dataset.sugg; renderSearch(b.dataset.sugg); });
   renderSearch('');
   $('#coMain').insertAdjacentHTML('afterend', '<div class="conf" id="coConf" hidden></div>');
