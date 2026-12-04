@@ -2540,11 +2540,21 @@ function intlPhone(raw) {
 }
 function waCustomerLink(o) {
   const phone = intlPhone(o.customer.phone); if (!phone) return '';
-  const first = o.customer.name.split(/\s+/)[0], total = fmt(o.totals.total);
-  const txt = o.payment === 'cod'
-    ? `Hello ${first}, thank you for your VESTRA SKINCARE order ${o.ref} (${total}, Cash on Delivery). We are processing your order and will contact you shortly to confirm delivery.`
-    : `Hello ${first}, thank you for your VESTRA SKINCARE order ${o.ref} (${total}). To process it, please pay via ${o.payLabel} to ${CONFIG.paymentNumber} and send us the payment confirmation here.`;
-  const link = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(txt);
+  const txt = [
+    "🎀 Your Order Has Arrived at VESTRA! 💗",
+    "",
+    "Hey gorgeous! ✨💕",
+    "",
+    "We've received your order successfully! 🛍️",
+    "",
+    "Your beautiful picks are now in our hands, and we're getting everything ready for you. 🎀🤍",
+    "",
+    "Thank you for choosing VESTRA! We truly appreciate your love and trust. 🌷",
+    "",
+    "Stay fabulous! 💗✨",
+  ].join('\n');
+  // Spaces are sent as + to keep the link within Pushover's URL length limit.
+  const link = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + encodeURIComponent(txt).replace(/%20/g, '+');
   return link.length <= 500 ? link : 'https://wa.me/' + phone;
 }
 function notifyOwner(o) {
@@ -2555,14 +2565,13 @@ function notifyOwner(o) {
     const h = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     const phone = intlPhone(o.customer.phone);
     let list = o.items.map(i => `• ${i.qty} × ${h(i.name)} — ${fmt(i.price * i.qty)}`);
-    const intro = ["Hey gorgeous! ✨💕", "", "We've received your order successfully! 🛍️", "", "Your beautiful picks are now in our hands, and we're getting everything ready for you. 🎀🤍", "", "Thank you for choosing VESTRA! We truly appreciate your love and trust. 🌷", "", "Stay fabulous! 💗✨"].join('\n');
-    const build = () => [intro + '\n', `<b>Order ID:</b> ${h(o.ref)}`, `<b>Customer:</b> ${h(o.customer.name)}`, `<b>Phone:</b> ${h(o.customer.phone)}`,
+    const build = () => [`<b>Order ID:</b> ${h(o.ref)}`, `<b>Customer:</b> ${h(o.customer.name)}`, `<b>Phone:</b> ${h(o.customer.phone)}`,
       `<b>Address:</b> ${h(o.customer.address)}, ${h(o.customer.city)}`, '<b>Products:</b>', ...list,
       `<b>Total:</b> ${fmt(o.totals.total)}`, `<b>Payment:</b> ${h(o.payLabel)}${o.payment === 'cod' ? '' : ' (awaiting payment)'}`,
       `<b>Date:</b> ${h(o.date)}`, phone ? `<b>WhatsApp:</b> <a href="https://wa.me/${phone}">https://wa.me/${phone}</a>` : ''].filter(Boolean).join('\n');
     let msg = build();
     while (msg.length > 1024 && list.length > 1) { list.pop(); list[list.length - 1] += ' …'; msg = build(); }
-    const body = new URLSearchParams({ token: P.token, user: P.user, title: '🎀 Your Order Has Arrived at VESTRA! 💗', message: msg.slice(0, 1024), html: '1', priority: '1', sound: 'cashregister' });
+    const body = new URLSearchParams({ token: P.token, user: P.user, title: 'NEW VESTRA SKINCARE ORDER', message: msg.slice(0, 1024), html: '1', priority: '1', sound: 'cashregister' });
     const wa = waCustomerLink(o); if (wa) { body.set('url', wa); body.set('url_title', 'Contact customer on WhatsApp'); }
     // no-cors: simple form POST that works from any page; the response is opaque but the alert is delivered.
     fetch(P.url, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(err => { console.warn('[VESTRA] pushover failed', err); try { localStorage.removeItem(key); } catch (e) { /* noop */ } });
