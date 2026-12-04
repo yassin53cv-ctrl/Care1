@@ -2540,22 +2540,26 @@ function intlPhone(raw) {
 }
 function waCustomerLink(o) {
   const phone = intlPhone(o.customer.phone); if (!phone) return '';
-  const txt = [
-    "🎀 Your Order Has Arrived at VESTRA! 💗",
+  const text = name => [
+    `Hello${name ? ' ' + name : ''} 🎀`,
     "",
-    "Hey gorgeous! ✨💕",
+    "Thank you for your order from VESTRA 💗",
     "",
-    "We've received your order successfully! 🛍️",
+    "We've received it successfully 🌸",
+    "Our team is now reviewing it 🛍️",
     "",
-    "Your beautiful picks are now in our hands, and we're getting everything ready for you. 🎀🤍",
+    "We'll contact you as soon as there's an update 💌",
     "",
-    "Thank you for choosing VESTRA! We truly appreciate your love and trust. 🌷",
-    "",
-    "Stay fabulous! 💗✨",
+    "VESTRA — Your Style, Your Signature ✨🤍",
   ].join('\n');
-  // Spaces are sent as + to keep the link within Pushover's URL length limit.
-  const link = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + encodeURIComponent(txt).replace(/%20/g, '+');
-  return link.length <= 500 ? link : 'https://wa.me/' + phone;
+  // Pushover limits the link to 512 characters: use the full name, and shorten it only if the link would not fit.
+  const words = String(o.customer.name || '').trim().split(/\s+/);
+  for (const name of [words.join(' '), words.slice(0, 2).join(' '), words[0], '']) {
+    // Spaces are sent as + to keep the link short.
+    const link = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + encodeURIComponent(text(name)).replace(/%20/g, '+');
+    if (link.length <= 512) return link;
+  }
+  return 'https://wa.me/' + phone;
 }
 function notifyOwner(o) {
   const P = CONFIG.pushover; if (!P || !P.token || !P.user) return;
